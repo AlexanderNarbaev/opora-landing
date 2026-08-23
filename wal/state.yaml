@@ -1,14 +1,32 @@
-# GLOBAL WAL — 2026-08-10
+# GLOBAL WAL — 2026-08-23
 session:
-  id: "20260810-131006"
-  status: "init"
-  started: "2026-08-10T13:10:06+03:00"
+  id: "20260823-4cta-pages"
+  status: "done"
+  started: "2026-08-23T20:05:00+03:00"
 artifacts:
-  changed: []
+  changed:
+    - "index.html (пересобран: общий обзор + 4 карточки ЦА + Фаза 0 + цифры; data-view витрины и track-bar удалены)"
+    - "investor.html (новая страница ЦА)"
+    - "government.html (новая страница ЦА)"
+    - "business.html (новая страница ЦА)"
+    - "citizen.html (новая страница ЦА)"
+    - "documents.html (навигация и футер приведены к новой структуре; мёртвые якоря убраны)"
+    - "sitemap.xml (+4 страницы, lastmod 2026-08-23)"
+    - "style.css (+классы: aud-card, tbl, callout, hero--page, page-section, doc-card__step, doc-card__type--html/pdf, form-note, metrics__note)"
+    - "assets/js/site.js (новый: мобильное меню, smooth scroll, mailto-форма)"
   staged: false
 protected:
   - "config/secrets.env"
   - "migrations/"
   - ".opencode/agents/"
-decisions: []
-next: []
+  - "script.js (не изменён: на нём documents.html; его дубль прототипа конфликтует с prototype.js, поэтому на 5 новых/обновлённых страницах используется site.js)"
+  - "assets/js/prototype.js (не изменён)"
+  - "_config.yml (не изменён)"
+decisions:
+  - "Форма контакта — честный mailto (тема → subject), без фейковой отправки; реализовано в assets/js/site.js"
+  - "script.js не подключён к index.html: в нём задвоена логика прототипа (двойные обработчики с prototype.js); для index и страниц ЦА написан site.js"
+  - "Локальный jekyll build не выполнен: gem-окружение сломано (нет eventmachine, нет ruby-dev для native gems). Страницы без front matter — Jekyll копирует их как статику; проверено рендерингом через python http.server + браузер"
+  - "Канон Фазы 0 (100+ млн, 12–18 мес, 50 брендов/10 тыс., LOI 5–10) и финцифры v4.5 проставлены во всех текстах; цифровой рубль/ЦФА — только как нарратив Фазы 2+"
+next:
+  - "Закоммитить и запушить (по команде владельца), проверить деплой GitHub Pages + GitVerse Pages"
+  - "При появлении бэкенда формы — заменить mailto на POST, сохранив поля и темы"
