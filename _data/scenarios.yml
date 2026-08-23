@@ -2,8 +2,8 @@
 
 - id: A
   name: Базовый (реалистичный)
-  npv: 4.5 млрд ₽
-  irr: 32%
+  npv: 2.8 млрд ₽
+  irr: 28%
   payback: 4.2 года
   multiplier: 1.7×
   probability: 35%
@@ -73,7 +73,7 @@
 - id: H
   name: Международный прорыв
   npv: 15.0 млрд ₽
-  irr: "60%+"
+  irr: "55%+"
   payback: 2.0 года
   multiplier: 3.0×
   probability: 2%

@@ -69,7 +69,6 @@ opora-landing/
 ├── index.md                  # Главная (Hero→Проблема→Модули→Финансы→Roadmap→Команда→CTA)
 ├── modules.md                # Все модули с описаниями
 ├── investors.md              # Финмодель, 8 сценариев, инвестиционные показатели
-├── demo.md                   # Как работает платформа
 ├── contacts.md               # Контакты и форма связи
 └── .github/workflows/
     └── github-pages.yml      # CI/CD деплой

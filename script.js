@@ -356,14 +356,14 @@
     if (demoImage && demoDots) {
         var TOUR_DATA = {
             investor: [
-                { src: 'assets/screenshots/investor-1.png', caption: '1/5 · Дашборд: NPV 4.5 млрд, IRR 32%', hotspot: [70, 15] },
+                { src: 'assets/screenshots/investor-1.png', caption: '1/5 · Дашборд: NPV 2,8 млрд, IRR 28%', hotspot: [70, 15] },
                 { src: 'assets/screenshots/investor-2.png', caption: '2/5 · Краудфандинг 2.0: токены участия', hotspot: [60, 40] },
                 { src: 'assets/screenshots/investor-3.png', caption: '3/5 · Инвестиции: ЦФА, доходность', hotspot: [80, 50] },
                 { src: 'assets/screenshots/investor-4.png', caption: '4/5 · Смарт-контракты: NDA + подписание', hotspot: [70, 60] },
-                { src: 'assets/screenshots/investor-5.png', caption: '5/5 · Сводка: 20 сервисов, окупаемость 4.2 года', hotspot: [30, 80] }
+                { src: 'assets/screenshots/investor-5.png', caption: '5/5 · Сводка: 20 сервисов, окупаемость 5,0 лет', hotspot: [30, 80] }
             ],
             government: [
-                { src: 'assets/screenshots/government-1.png', caption: '1/4 · Дашборд: 20 сервисов, 200K+ брендов', hotspot: [50, 20] },
+                { src: 'assets/screenshots/government-1.png', caption: '1/4 · Дашборд: 20 сервисов, 50K+ брендов к 2031', hotspot: [50, 20] },
                 { src: 'assets/screenshots/government-2.png', caption: '2/4 · Прослеживаемость: блокчейн-аудит', hotspot: [40, 50] },
                 { src: 'assets/screenshots/government-3.png', caption: '3/4 · Верификация брендов через ГИСП', hotspot: [70, 30] },
                 { src: 'assets/screenshots/government-4.png', caption: '4/4 · Интеграция: ЕСИА, ФНС, Мой налог', hotspot: [60, 40] }
