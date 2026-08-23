@@ -2,7 +2,7 @@
 // Использует MediaRecorder API + холст + screenshot кадры.
 
 import puppeteer from 'puppeteer-core';
-import { execSync } from 'child_process';
+import { spawn } from 'child_process';
 import { writeFileSync } from 'fs';
 
 const URL = 'http://localhost:18091/index.html';
@@ -13,8 +13,7 @@ async function run() {
   console.log('═══ Запись видео прототипа ═══');
 
   // Запуск HTTP-сервера
-  const httpServer = execSync('which python3').toString().trim();
-  const proc = require('child_process').spawn(
+  const proc = spawn(
     'python3',
     ['-m', 'http.server', '18091'],
     { cwd: '/home/alexandr-narbaev/Projects/opora-landing', stdio: 'ignore', detached: true }
