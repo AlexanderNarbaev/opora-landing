@@ -166,10 +166,18 @@
       var byName = findBrandByName(query);
       if (byName) inn = byName;
     }
-    var brand = BRANDS[inn] || {
-      name: query, grade: 'silver', region: '—', ogrn: '—', established: '—',
-      products: 0, status: 'Не найден', esia: '—', honest: '—'
-    };
+    var brand = BRANDS[inn];
+    if (!brand) {
+      // Честный ответ демо: в пилотном наборе бренда нет (не имитируем верификацию)
+      verifyResult.innerHTML =
+        '<div class="proto-placeholder">' +
+          '<div class="proto-placeholder__icon">⌕</div>' +
+          '<p>Бренд «' + escapeHtml(query) + '» не входит в пилотный набор демо (53 бренда). ' +
+          'Полный список - во вкладке «Каталог», а примеры для проверки - под полем ввода.</p>' +
+        '</div>';
+      if (verifySteps) verifySteps.setAttribute('hidden', '');
+      return;
+    }
     var gradeKey = GRADE_RANK[brand.grade] ? brand.grade : 'silver';
     var gradeLabel = GRADE_LABEL[gradeKey];
     var note = brand.note
