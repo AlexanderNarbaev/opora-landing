@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Главная
-description: «Опора» — национальная платформа верификации и&nbsp;лояльности для&nbsp;российских брендов. Проверка через ГИСП/«Честный знак»/ФНС, кешбэк до 7% баллами.
+description: «Опора» — концепция платформы верификации и лояльности для российских брендов. Лендинг, прототип и сценарии развития.
 ---
 
 <!-- ── HERO ── -->
@@ -9,6 +9,7 @@ description: «Опора» — национальная платформа ве
   <div class="container">
     <div class="hero-content">
       <h1>Национальная платформа верификации и&nbsp;лояльности для&nbsp;российских брендов</h1>
+      <p>На сайте представлены концепция, демонстрационный прототип и прогнозные сценарии.</p>
       <p class="hero-subtitle">
         «Опора» — это <strong>2 ядра MVP для запуска</strong>: верификация отечественности
         и&nbsp;программа лояльности с&nbsp;баллами. Кооперация — в&nbsp;roadmap.
@@ -60,7 +61,7 @@ description: «Опора» — национальная платформа ве
       <div class="dev-stat"><strong>94</strong> Vitest-теста</div>
       <div class="dev-stat"><strong>DDD</strong> export-service</div>
       <div class="dev-stat">CSP + audit ✅</div>
-      <div class="dev-stat"><a href="https://github.com/AlexanderNarbaev/opora" style="color:#2EC4B6">Репозиторий →</a></div>
+      <div class="dev-stat"><a href="https://github.com/AlexanderNarbaev/opora-landing" style="color:#2EC4B6">Репозиторий лендинга →</a></div>
     </div>
   </div>
 </section>
