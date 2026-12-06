@@ -35,6 +35,16 @@ exclude:
   - vendor/
   - .gitignore
   - .github/
+  - .trash-node_modules.bak/
+  - infra/
+  - memory/
+  - opencode.json
+  - opencode.json.bak
+  - opencode.json.pre-v10.bak
+  - opencode.json.pre-v3.1.1.bak
+  - opencode.json.pre-v3.1.bak
+  - specs/
+  - wal/
 
 # Страницы по умолчанию
 defaults:

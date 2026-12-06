@@ -76,7 +76,7 @@ description: Свяжитесь с командой проекта «Опора�
           </p>
           <p class="text-secondary" style="font-size: 0.875rem; margin-top: 1rem;">
             Также вы можете создать issue в
-            <a href="https://github.com/AlexanderNarbaev/opora/issues" target="_blank" rel="noopener">репозитории проекта</a>
+            <a href="https://github.com/AlexanderNarbaev/opora-landing/issues" target="_blank" rel="noopener">репозиторий лендинга</a>
             для технических вопросов и предложений.
           </p>
         </div>
