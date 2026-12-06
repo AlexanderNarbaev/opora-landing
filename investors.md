@@ -4,6 +4,9 @@ title: Инвесторам
 description: Инвестиционное предложение платформы «Опора» — национальной цифровой экосистемы. NPV 2,8 млрд руб., IRR 28%, окупаемость 5 лет.
 ---
 
+> Финансовые сценарии показывают прогнозы на основе допущений. Они не подтверждают фактическую выручку, привлечение инвестиций или коммерческие результаты.
+
+
 <h1 class="section-title">Инвестиционное предложение</h1>
 <p class="section-subtitle">
   Готовая к внедрению национальная цифровая экосистема с подготовленным кодом, документацией и GR-обвязкой.
@@ -302,6 +305,6 @@ alexander.narbayev@yandex.ru · +7 999 452-33-98 · Telegram, MAX, WhatsApp · �
 <span class="cta-card__icon">💻</span>
 <h3 class="cta-card__title">GitHub</h3>
 <p class="cta-card__desc">Исходный код, документация, CI/CD. Открытый репозиторий для технического due diligence.</p>
-<a href="https://github.com/AlexanderNarbaev/opora" target="_blank" rel="noopener" class="btn btn-outline">Перейти в репозиторий</a>
+<a href="https://github.com/AlexanderNarbaev/opora-landing" target="_blank" rel="noopener" class="btn btn-outline">Открыть репозиторий лендинга</a>
 </div>
 </div>

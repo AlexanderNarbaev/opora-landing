@@ -60,8 +60,8 @@ description: Свяжитесь с командой проекта «Опора�
           </div>
           <div>
             <h4>GitHub</h4>
-            <a href="https://github.com/AlexanderNarbaev/opora" target="_blank" rel="noopener">
-              github.com/AlexanderNarbaev/opora
+            <a href="https://github.com/AlexanderNarbaev/opora-landing" target="_blank" rel="noopener">
+              github.com/AlexanderNarbaev/opora-landing
             </a>
           </div>
         </div>

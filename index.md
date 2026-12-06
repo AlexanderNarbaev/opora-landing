@@ -60,7 +60,7 @@ description: «Опора» — национальная платформа ве
       <div class="dev-stat"><strong>94</strong> Vitest-теста</div>
       <div class="dev-stat"><strong>DDD</strong> export-service</div>
       <div class="dev-stat">CSP + audit ✅</div>
-      <div class="dev-stat"><a href="https://github.com/AlexanderNarbaev/opora" style="color:#2EC4B6">Репозиторий →</a></div>
+      <div class="dev-stat"><a href="https://github.com/AlexanderNarbaev/opora-landing" style="color:#2EC4B6">Репозиторий лендинга →</a></div>
     </div>
   </div>
 </section>
