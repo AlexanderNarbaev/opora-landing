@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Производителям и магазинам | Опора</title>
-  <meta name="description" content="Сыроварня хочет выйти за пределы своего района. Магазину нужен местный поставщик. В прототипе можно проверить производителя и посмотреть, как обе стороны дают согласие на знакомство.">
+  <meta name="description" content="Сыроварня хочет выйти за пределы своего района. Магазину нужен местный поставщик. Проверьте производителя и попробуйте принять первую партию за магазин.">
   <meta name="theme-color" content="#182f60">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Производителям и магазинам | Опора">
-  <meta property="og:description" content="Сыроварня хочет выйти за пределы своего района. Магазину нужен местный поставщик. В прототипе можно проверить производителя и посмотреть, как обе стороны дают согласие на знакомство.">
+  <meta property="og:description" content="Сыроварня хочет выйти за пределы своего района. Магазину нужен местный поставщик. Проверьте производителя и попробуйте принять первую партию за магазин.">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="assets/css/pilot.css">
   <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/shipments.js"></script>
 </head>
 <body class="pilot audience-page">
 <a class="skip-link" href="#main-content">Перейти к содержанию</a>
@@ -36,10 +37,10 @@
       <div>
         <span class="eyebrow progress">Бизнесу · Готовим пилот</span>
         <h1>Как найти магазины <em>для своих товаров</em></h1>
-        <p>Сыроварня хочет выйти за пределы своего района. Магазину нужен местный поставщик. В прототипе можно проверить производителя и посмотреть, как обе стороны дают согласие на знакомство.</p>
+        <p>Сыроварня хочет выйти за пределы своего района. Магазину нужен местный поставщик. Проверьте производителя и попробуйте принять первую партию за магазин.</p>
         <div class="actions">
           <a id="tryExample" href="index.html?demo=verify-cheese#proto-verify" class="action primary">Открыть карточку</a>
-          <a href="#docs" class="action ghost">К материалам</a>
+          <a href="#delivery" class="action ghost">Сверить поставку</a>
         </div>
       </div>
       <div class="sample">
@@ -53,6 +54,43 @@
         </dl>
       </div>
     </div>
+  </section>
+  <section class="wrap block" id="delivery" aria-labelledby="shipmentHeading">
+    <div class="delivery-intro">
+      <div>
+        <span class="eyebrow">Кооперация · Учебный пример</span>
+        <h2 id="shipmentHeading">Первая поставка в магазин</h2>
+        <p>Сыроварня и магазин уже договорились. Отправьте партию и укажите, сколько упаковок принял магазин.</p>
+      </div>
+      <button type="button" id="batchReset" class="action ghost" hidden>Сначала</button>
+    </div>
+    <div class="batch-example" id="batchExample" hidden>
+      <div class="batch-board">
+        <div class="batch-route"><strong>Сыры на Дону</strong><span aria-hidden="true">→</span><strong>Соседи</strong></div>
+        <div class="batch-lots" id="batchLots" aria-hidden="true"></div>
+        <dl>
+          <div><dt>Отправили</dt><dd id="batchSent">—</dd></div>
+          <div><dt>Приняли</dt><dd id="batchIn">—</dd></div>
+          <div><dt>Разница</dt><dd id="batchDelta">—</dd></div>
+        </dl>
+      </div>
+      <div class="batch-desk">
+        <div role="status" aria-atomic="true">
+          <span id="batchRole"></span>
+          <h3 id="batchTitle" tabindex="-1"></h3>
+          <p id="batchHelp"></p>
+        </div>
+        <form id="batchForm" autocomplete="off">
+          <label id="batchInput" hidden>Приняли, упаковок
+            <input type="number" inputmode="numeric" required min="0" max="1000000" step="1" value="22" id="batchCount" disabled>
+          </label>
+          <button type="submit" class="action" id="batchAction"></button>
+        </form>
+        <button type="button" id="batchCancel" hidden>Отменить от имени сыроварни</button>
+      </div>
+    </div>
+    <noscript><p>Для интерактивного примера включите JavaScript. Если магазин принял 22 упаковки из 24, поставщик увидит расхождение и сможет подтвердить количество после сверки.</p></noscript>
+    <p class="lab-foot">Пример работает на вашем устройстве. Количество указывают сами участники. Оплату и накладные они проверяют отдельно.</p>
   </section>
   <section id="value" class="reading">
     <div class="wrap block split">
