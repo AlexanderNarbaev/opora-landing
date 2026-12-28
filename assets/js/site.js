@@ -54,9 +54,13 @@
             var target = document.querySelector(href);
             if (target) {
                 e.preventDefault();
-                var offset = window.innerWidth <= 768 ? 56 : 120;
+                var offset = nav ? nav.offsetHeight + 12 : 12;
+                if (a.id === 'openDemo' && !document.querySelector('#walkthrough').hidden) {
+                    target = document.querySelector('#walkthrough');
+                    target.querySelector('button[aria-pressed="true"]').focus({ preventScroll: true });
+                }
                 var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-                window.scrollTo({ top: top, behavior: 'smooth' });
+                window.scrollTo({ top: top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
             }
         });
     });
@@ -75,11 +79,11 @@
             var topic = form.elements.topic.value || 'Другое';
             var message = (form.elements.message.value || '').trim();
 
-            var subject = 'Опора — ' + topic;
+            var subject = 'Опора. ' + topic;
             var body = 'Имя: ' + name + '\n'
                 + 'Контакт: ' + contact + '\n'
                 + 'Тема: ' + topic + '\n\n'
-                + message + '\n\n—\nОтправлено с лендинга opora.digital';
+                + message + '\n\n—\nПисьмо со страницы проекта';
 
             var mailto = 'mailto:' + CONTACT_EMAIL
                 + '?subject=' + encodeURIComponent(subject)

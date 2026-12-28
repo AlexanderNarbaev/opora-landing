@@ -1,407 +1,159 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="«Опора» — концепция верификации и лояльности для российских брендов, демонстрационный прототип и цели пилота.">
-    <meta name="keywords" content="российские бренды, верификация, баллы лояльности, МСП, малый бизнес, отечественные товары, ГИСП, Честный знак, проверенные производители">
-    <meta name="theme-color" content="#233370">
-    <meta name="author" content="АО «НП «Опора»">
-    <meta name="robots" content="index, follow">
-    <meta name="language" content="ru">
-
-    <link rel="canonical" href="https://opora.digital/">
-
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Опора - национальная платформа доверия российских брендов">
-    <meta property="og:description" content="«Опора» — концепция верификации и лояльности для российских брендов, демонстрационный прототип и цели пилота.">
-    <meta property="og:url" content="https://opora.digital/">
-    <meta property="og:image" content="https://opora.digital/assets/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Опора - национальная платформа доверия российских брендов">
-    <meta property="og:locale" content="ru_RU">
-    <meta property="og:site_name" content="Опора">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Опора - национальная платформа доверия российских брендов">
-    <meta name="twitter:description" content="«Опора» — концепция верификации и лояльности для российских брендов, демонстрационный прототип и цели пилота.">
-    <meta name="twitter:image" content="https://opora.digital/assets/og-image.png">
-    <meta name="twitter:image:alt" content="Опора - национальная платформа доверия российских брендов">
-
-    <title>Опора - национальная платформа доверия российских брендов</title>
-    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Опора",
-      "legalName": "АО «НП «Опора»",
-      "url": "https://opora.digital",
-      "logo": "https://opora.digital/assets/logo.png",
-      "description": "Национальная платформа доверия российских брендов: верификация по госреестрам и баллы лояльности.",
-      "foundingDate": "2026-07",
-      "address": { "@type": "PostalAddress", "addressCountry": "RU", "addressLocality": "Москва" },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "customer service",
-        "telephone": "+7 999 452-33-98",
-        "email": "alexander.narbayev@yandex.ru",
-        "availableLanguage": "Russian"
-      }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Опора",
-      "url": "https://opora.digital",
-      "description": "Национальная платформа доверия российских брендов",
-      "inLanguage": "ru",
-      "publisher": { "@type": "Organization", "name": "Опора" }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://opora.digital/" },
-        { "@type": "ListItem", "position": 2, "name": "Инвесторам", "item": "https://opora.digital/investor.html" },
-        { "@type": "ListItem", "position": 3, "name": "Государству", "item": "https://opora.digital/government.html" },
-        { "@type": "ListItem", "position": 4, "name": "Бизнесу", "item": "https://opora.digital/business.html" },
-        { "@type": "ListItem", "position": 5, "name": "Гражданам", "item": "https://opora.digital/citizen.html" },
-        { "@type": "ListItem", "position": 6, "name": "Документы", "item": "https://opora.digital/documents.html" }
-      ]
-    }
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172f60">
+  <title>Опора | Платформа для местных производителей и покупателей</title>
+  <meta name="description" content="Как проверить производителя, получить баллы за покупку и найти партнёров в регионе. Прототип платформы и план пилота для предпринимателей, покупателей, регионов и инвесторов.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Опора | Местные бренды ближе к покупателю">
+  <meta property="og:description" content="Откройте прототип и узнайте, что мы хотим проверить вместе с бизнесом и регионами.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/css/pilot.css">
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/prototype.js"></script>
+  <script defer src="assets/js/pitch.js"></script>
+  <script defer src="assets/js/walkthrough.js"></script>
 </head>
-<body>
-
-<a href="#main-content" class="skip-link">Перейти к содержимому</a>
-
-<!-- Navigation -->
-<nav class="nav" id="nav">
-    <div class="nav__container">
-        <a href="index.html" class="nav__logo">
-            <img src="assets/logo.svg" alt="Опора" class="nav__logo-img" width="32" height="32">
-            <span class="nav__logo-text">ОПОРА</span>
-        </a>
-        <button class="nav__toggle" id="navToggle" aria-label="Меню" aria-expanded="false" aria-controls="navLinks">
-            <span></span><span></span><span></span>
-        </button>
-        <ul class="nav__links" id="navLinks">
-            <li><a href="index.html">Главная</a></li>
-            <li><a href="investor.html">Инвесторам</a></li>
-            <li><a href="government.html">Государству</a></li>
-            <li><a href="business.html">Бизнесу</a></li>
-            <li><a href="citizen.html">Гражданам</a></li>
-            <li><a href="documents.html">Документы</a></li>
-            <li><a href="#contact" class="nav__cta">Связаться</a></li>
-        </ul>
-    </div>
+<body class="pilot">
+<a class="skip-link" href="#main-content">Перейти к содержанию</a>
+<nav id="nav" aria-label="Основное меню">
+  <div class="wrap bar">
+    <a href="#hero" class="wordmark"><img src="assets/logo.svg" width="36" height="41" alt="">Опора</a>
+    <button class="nav__toggle" id="navToggle" aria-label="Меню" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <ul id="navLinks" class="nav__links">
+      <li><a href="#solution">Как работает</a></li>
+      <li><a href="#audience">Участникам</a></li>
+      <li><a href="#phase0">Пилот</a></li>
+      <li><a href="#numbers">Инвесторам</a></li>
+      <li><a href="documents.html">Документы</a></li>
+    </ul>
+    <a class="action talk" href="#contact">Связаться</a>
+  </div>
 </nav>
-
 <main id="main-content" tabindex="-1">
-
-<!-- ====== HERO ====== -->
-<section class="hero" id="hero">
-    <div class="hero__bg">
-        <div class="hero__grid"></div>
+  <section id="hero">
+    <div class="wrap intro">
+      <div>
+        <span class="eyebrow progress">Готовим пилот</span>
+        <h1>Местные бренды <br><em>ближе к покупателю</em></h1>
+        <p>В прототипе можно проверить происхождение товара, получить баллы за покупку и познакомить производителя с магазином. Вместе с регионами хотим выяснить, что помогает малому бизнесу расти.</p>
+        <div class="actions">
+          <a class="action primary" href="#solution" id="openDemo">Открыть прототип <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <button class="action ghost" id="showPitch" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>Презентация</button>
+        </div>
+      </div>
+      <img class="town" src="assets/images/pilot-town.svg" alt="Пекарня, покупатель и город на одной карте" width="640" height="516" fetchpriority="high">
     </div>
-    <div class="hero__container">
-        <div class="hero__badge">Национальная цифровая экосистема</div>
-        <h1 class="hero__title">
-            Инфраструктура доверия<br>
-            <span class="hero__title-accent">российских брендов</span>
-        </h1>
-        <p class="hero__subtitle">
-            Концепция «Опоры» предусматривает проверку брендов по госреестрам и баллы лояльности. На сайте доступен демонстрационный прототип. Цель пилота Фазы 0 — 50 брендов и 10 000 пользователей за 12–18 месяцев.
-        </p>
-        <div class="hero__actions">
-            <a href="#prototype" class="btn btn--primary">Попробовать прототип</a>
-            <a href="#audience" class="btn btn--outline">Выберите вашу роль</a>
-        </div>
-
-        <div class="hero__stats">
-            <div class="hero__stat">
-                <span class="hero__stat-number">2</span>
-                <span class="hero__stat-label">ядра MVP: верификация и лояльность</span>
-            </div>
-            <div class="hero__stat">
-                <span class="hero__stat-number">50 / 10 000</span>
-                <span class="hero__stat-label">брендов / пользователей — цели пилота Фазы 0</span>
-            </div>
-            <div class="hero__stat">
-                <span class="hero__stat-number">1,26 трлн ₽</span>
-                <span class="hero__stat-label">TAM целевого рынка</span>
-            </div>
-        </div>
+  </section>
+  <section class="targets" aria-label="Цели пилота">
+    <div class="wrap">
+      <h2>Ориентиры <br>пилота</h2>
+      <p><b>от 50</b> проверенных брендов</p>
+      <p><b>от 10 000</b> регистраций</p>
+      <p><b>12-18 мес.</b> срок пилота</p>
     </div>
-</section>
-
-<!-- ====== AUDIENCE ROUTER ====== -->
-<section class="page-section page-section--gray" id="audience">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Для кого платформа</span>
-            <h2 class="section-title">Четыре роли - четыре страницы</h2>
-            <p class="section-desc">У каждой аудитории свой вопрос к «Опоре». Выберите свою роль - там аргументы, цифры и документы под вашу задачу.</p>
-        </div>
-        <div class="aud__grid">
-            <div class="aud-card">
-                <span class="aud-card__badge">Инвесторам</span>
-                <h3 class="aud-card__title">Инфраструктура доверия с гос-якорем</h3>
-                <p class="aud-card__desc">NPV 2,8 млрд ₽ (базовый сценарий, 10 лет, WACC 20%), IRR 28%, LTV/CAC 9×. Фаза 0 покупает не выручку, а доказательства: пилот, LOI брендов, внимание ведомств.</p>
-                <div class="aud-card__metric">IRR 28%</div>
-                <div class="aud-card__metric-label">базовый сценарий · верхняя граница 55%+</div>
-                <a href="investor.html" class="aud-card__link">Инвестиционная страница</a>
-            </div>
-            <div class="aud-card">
-                <span class="aud-card__badge">Государству</span>
-                <h3 class="aud-card__title">Подлинность - по госреестрам</h3>
-                <p class="aud-card__desc">Верификация брендов по ГИСП, ФНС и «Честному знаку», грейдирование по открытым критериям, измеримые метрики пилота. ГЧП по ФЗ-224 - целевая форма Фазы 2 и далее, сейчас - рабочая группа и гранты.</p>
-                <div class="aud-card__metric">50 брендов</div>
-                <div class="aud-card__metric-label">и 10 000 пользователей - метрики пилота</div>
-                <a href="government.html" class="aud-card__link">Страница для ведомств</a>
-            </div>
-            <div class="aud-card">
-                <span class="aud-card__badge">Бизнесу</span>
-                <h3 class="aud-card__title">Грейд доверия и комиссия 2%</h3>
-                <p class="aud-card__desc">Верификация по госреестрам за 24 часа, знак «Золото/Серебро/Бронза», баллы лояльности для ваших покупателей. Комиссия 2% против 15-25% маркетплейсов; на 12 месяцах пилота - 0%.</p>
-                <div class="aud-card__metric">0%</div>
-                <div class="aud-card__metric-label">комиссия на 12 месяцев пилота</div>
-                <a href="business.html" class="aud-card__link">Страница для брендов</a>
-            </div>
-            <div class="aud-card">
-                <span class="aud-card__badge">Гражданам</span>
-                <h3 class="aud-card__title">Проверенное - и с баллами</h3>
-                <p class="aud-card__desc">Проверка подлинности товара по госреестрам до покупки и баллы за покупки у верифицированных брендов. Балл работает как скидка на следующие покупки.</p>
-                <div class="aud-card__metric">до 7%</div>
-                <div class="aud-card__metric-label">баллами за покупку проверенного</div>
-                <a href="citizen.html" class="aud-card__link">Страница для покупателей</a>
-            </div>
-        </div>
+  </section>
+  <section class="wrap block" id="solution">
+    <div class="lab-intro">
+      <span class="eyebrow">Как работает платформа</span>
+      <h2>Одна покупка в трёх кабинетах</h2>
+      <p id="problem">Проведите покупку и возврат. Переключайтесь между кабинетами, чтобы увидеть, кому доступны баллы, сумма продаж и сведения о повторных покупках.</p>
     </div>
-</section>
-
-<!-- ====== PROBLEM ====== -->
-<section class="problem-solution" id="problem">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Зачем это нужно</span>
-            <h2 class="section-title">6,8 миллиона предпринимателей. Три общие проблемы.</h2>
-            <p class="section-desc">Малый и средний бизнес - это свыше 20% ВВП России. Но большинство предпринимателей не могут достучаться до покупателей, доказать качество товара и найти партнёров.</p>
+    <div id="walkthrough" hidden>
+      <div class="lab-toolbar">
+        <div role="group" aria-label="Выберите кабинет">
+          <button type="button" data-role="brand" aria-pressed="true">Бренд</button>
+          <button type="button" data-role="buyer" aria-pressed="false">Покупатель</button>
+          <button type="button" data-role="region" aria-pressed="false">Регион</button>
         </div>
-
-        <div class="problems__grid">
-            <div class="problem-card">
-                <div class="problem-card__icon">
-                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#233370" stroke-width="2" stroke-dasharray="4 4"/><path d="M16 32L24 16L32 32" stroke="#233370" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="19" y1="27" x2="29" y2="27" stroke="#233370" stroke-width="2" stroke-linecap="round"/></svg>
-                </div>
-                <h3 class="problem-card__title">Хороший товар - невидимый товар</h3>
-                <p class="problem-card__text">80% малых брендов просто не находят своих покупателей. Полки маркетплейсов забиты, реклама стоит дорого, а до федеральных сетей небольшому производителю не добраться.</p>
-                <div class="problem-card__stat">
-                    <span class="problem-card__stat-num">80%</span>
-                    <span class="problem-card__stat-text">малых брендов невидимы для покупателей</span>
-                </div>
+        <button type="button" id="restartDemo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>Сначала</button>
+      </div>
+      <div class="lab-stage" id="demoSheet">
+        <div class="lab-paper">
+          <div class="lab-identity">
+            <div class="lab-icon">
+              <svg viewBox="0 0 64 64" aria-hidden="true" id="cheeseIcon">
+                <path d="m8 28 28-17c10 3 18 10 20 20L8 34Z" fill="#ffdf92"/>
+                <path d="m8 32 48-3v18L8 52Z" fill="#e9a044"/>
+                <path d="m8 28 48-3v6L8 36Z" fill="#ffcb64"/>
+                <g fill="#bb6a24"><circle cx="21" cy="43" r="3"/><circle cx="46" cy="38" r="4"/><circle cx="35" cy="46" r="2"/></g>
+                <ellipse cx="36" cy="21" rx="5" ry="2.4" fill="#edaf4e"/>
+              </svg>
+              <svg viewBox="0 0 64 64" aria-hidden="true" id="chartIcon" hidden>
+                <path fill="#177d79" d="M12 31h10v20H12zm15-16h10v36H27zm15 8h10v28H42z"/>
+              </svg>
             </div>
-            <div class="problem-card">
-                <div class="problem-card__icon">
-                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#2EC4B6" stroke-width="2" stroke-dasharray="4 4"/><path d="M24 14V26L30 30" stroke="#2EC4B6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="3" fill="#2EC4B6"/></svg>
-                </div>
-                <h3 class="problem-card__title">«Сделано в России» - а точно?</h3>
-                <p class="problem-card__text">Доля российских брендов в ритейле - всего 35%. А как отличить настоящее от подделки? Единой системы проверки нет. Покупатель не знает, кому верить. Производитель не может доказать.</p>
-                <div class="problem-card__stat">
-                    <span class="problem-card__stat-num">35%</span>
-                    <span class="problem-card__stat-text">доля российских брендов в ритейле</span>
-                </div>
-            </div>
-            <div class="problem-card">
-                <div class="problem-card__icon">
-                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#4CAF76" stroke-width="2" stroke-dasharray="4 4"/><circle cx="18" cy="20" r="4" stroke="#4CAF76" stroke-width="2"/><circle cx="30" cy="20" r="4" stroke="#4CAF76" stroke-width="2"/><circle cx="24" cy="32" r="4" stroke="#4CAF76" stroke-width="2"/><line x1="21" y1="23" x2="22" y2="29" stroke="#4CAF76" stroke-width="1.5"/><line x1="27" y1="23" x2="26" y2="29" stroke="#4CAF76" stroke-width="1.5"/></svg>
-                </div>
-                <h3 class="problem-card__title">Каждый сам за себя</h3>
-                <p class="problem-card__text">85% предпринимателей работают в одиночку. Нет общей площадки для B2B-сделок, совместных закупок и логистики. Малый бизнес теряет эффект масштаба, который есть у крупных игроков.</p>
-                <div class="problem-card__stat">
-                    <span class="problem-card__stat-num">85%</span>
-                    <span class="problem-card__stat-text">МСП без доступа к B2B-каналам</span>
-                </div>
-            </div>
+            <div><span id="demoLabel"></span><h3 id="demoName"></h3></div>
+          </div>
+          <dl id="demoRows"></dl>
         </div>
+        <div class="lab-guide">
+          <span class="lab-index" id="demoIndex"></span>
+          <progress id="demoProgress" max="7" value="1" aria-label="Ход примера"></progress>
+          <div role="status" aria-atomic="true"><h3 id="demoTitle"></h3><p id="demoHint"></p></div>
+          <button type="button" class="action" id="advanceDemo"></button>
+        </div>
+      </div>
+      <p class="lab-foot">Учебный пример. Имена и покупки вымышлены. Все действия остаются в этой вкладке. <a href="#prototype">Перейти к каталогу и расчёту баллов</a></p>
     </div>
-</section>
-
-<!-- ====== SOLUTION CARDS ====== -->
-<section class="solution" id="solution">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Решение</span>
-            <h2 class="section-title">Одна платформа - два ядра</h2>
-            <p class="section-desc">Мы не строим ещё один маркетплейс. MVP - два ядра: верификация брендов и баллы лояльности. «Кооперация» работает как постоянный кросс-слой поверх них.</p>
-        </div>
-        <div class="dual-cards">
-            <div class="dual-card">
-                <div class="dual-card__num">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="8 12 11 15 16 9"/></svg>
-                </div>
-                <h3 class="dual-card__title">Верификация брендов</h3>
-                <p>Автоматическая проверка через ГИСП, ФНС и «Честный знак». Три уровня: Золото, Серебро, Бронза - по открытым критериям. Покупатель сразу видит, кому можно доверять. Производитель получает знак качества.</p>
-            </div>
-            <div class="dual-card">
-                <div class="dual-card__num">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><circle cx="16" cy="14" r="6"/></svg>
-                </div>
-                <h3 class="dual-card__title">Кооперация как кросс-слой</h3>
-                <p>AI-матчинг B2B-партнёров по верифицированным карточкам — планируемый модуль. Сокращение срока поиска с 6 месяцев до 14 дней — целевой сценарий. В Фазе 0 - через рабочую группу и контакты участников пилота.</p>
-            </div>
-            <div class="dual-card">
-                <div class="dual-card__num">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg>
-                </div>
-                <h3 class="dual-card__title">Баллы лояльности до 7%</h3>
-                <p>Баллы за покупку верифицированного отечественного - с привязкой к происхождению, чего нет у банковских программ. Основная механика - «балл как скидка» на следующую покупку (без НДС).</p>
-            </div>
-        </div>
+    <noscript>Сыроварня подтверждает происхождение товара. Покупатель получает баллы по чеку. Региону доступны только сводные показатели.</noscript>
+  </section>
+  <section class="band" id="audience">
+    <div class="wrap split block">
+      <div><span class="eyebrow">Участникам</span><h2>Кому пригодится «Опора»</h2><p>Расскажите, какую задачу в вашем городе стоит проверить в пилоте.</p></div>
+      <div class="roles">
+        <a href="business.html"><h3>Предпринимателям</h3><p>Показать своё производство и найти магазины для сбыта. Для самозанятых предусмотрен отдельный профиль.</p></a>
+        <a href="citizen.html"><h3>Покупателям</h3><p>Узнать происхождение товара и разобраться, как начисляют и списывают баллы.</p></a>
+        <a href="government.html"><h3>Регионам и ведомствам</h3><p>Предложить площадку для пилота и согласовать, как оценивать эффект по сводным данным.</p></a>
+        <a href="investor.html"><h3>Инвесторам</h3><p>Изучить расчёты и условия перехода от пилота к расширению программы.</p></a>
+      </div>
     </div>
-</section>
-
-<!-- ====== PHASE 0 ====== -->
-<section class="page-section page-section--gray" id="phase0">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Фаза 0 · Пилот</span>
-            <h2 class="section-title">12-18 месяцев, чтобы доказать</h2>
-            <p class="section-desc">Фаза 0 покупает не выручку, а доказательства: верификация по госреестрам плюс баллы лояльности возвращают покупателя малому производителю. Бюджет - 100+ млн ₽, команда - 7-8 человек (CTO, 4-5 разработчиков, BD, юрист).</p>
-        </div>
-        <div class="dual-cards">
-            <div class="dual-card">
-                <div class="dual-card__num">Q1</div>
-                <h3 class="dual-card__title">Деньги, юрформа, команда</h3>
-                <p>Регистрация АО «НП «Опора», ИТ-аккредитация, заявка на товарный знак. CTO - месяц 1, первые разработчики - месяцы 2-3. Грантовые заявки: РФРИТ, Сколково «Старт», ФАСИ.</p>
-            </div>
-            <div class="dual-card">
-                <div class="dual-card__num">Q2</div>
-                <h3 class="dual-card__title">MVP пилота</h3>
-                <p>Верификация по ГИСП/ФНС/«Честному знаку» на реальных данных. Механика «балл как скидка» и юридическое заключение по НДФЛ (обязательный gate до первой выплаты). Первые 10 брендов верифицированы.</p>
-            </div>
-            <div class="dual-card">
-                <div class="dual-card__num">Q3</div>
-                <h3 class="dual-card__title">Пилот в поле</h3>
-                <p>Не менее 50 верифицированных брендов и 10 000 пользователей, первые выплаты по баллам (после юр-gate). Рабочая группа: состав согласован, первое заседание проведено. Виджет «Проверено Опорой» на сайтах брендов.</p>
-            </div>
-            <div class="dual-card">
-                <div class="dual-card__num">Q4</div>
-                <h3 class="dual-card__title">Доказательства и решение</h3>
-                <p>Дашборд метрик, 5-10 подписанных LOI брендов, не менее 3 встреч с ведомствами с протокольным следом. Пакет Фазы 1 (финмодель, term sheet) и решение go/no-go.</p>
-            </div>
-        </div>
-        <div class="callout">
-            <strong>Честно о рамке:</strong> цифровой рубль и ЦФА - нарратив Фазы 2 и далее, а не механика пилота. ГЧП по ФЗ-224 - целевая форма Фазы 2 и далее; в Фазе 0 - рабочая группа и гранты. Песочница для самозанятых в Фазу 0 не входит. Резерв Q5-Q6 тратится на один сорванный квартал, не на два.
-        </div>
-    </div>
-</section>
-
-<!-- ====== NUMBERS ====== -->
-<section class="economics" id="numbers">
-    <div class="container">
-        <div class="section-header section-header--light">
-            <span class="section-tag section-tag--light">Цифры</span>
-            <h2 class="section-title section-title--light">Канонические цифры проекта</h2>
-            <p class="section-desc section-desc--light">Финансовый канон v4.5. Каждая цифра - с версией и горизонтом. Детали - в финансовой модели и на странице для инвесторов.</p>
-        </div>
-
-        <div class="metrics__grid">
-            <div class="metric-card">
-                <div class="metric-card__value">2,8 <span>млрд ₽</span></div>
-                <div class="metric-card__label">NPV (базовый, 10 лет)</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-card__value">28%</div>
-                <div class="metric-card__label">IRR (верхняя граница 55%+)</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-card__value">9×</div>
-                <div class="metric-card__label">LTV/CAC</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-card__value">20%</div>
-                <div class="metric-card__label">WACC</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-card__value">1,26 <span>трлн ₽</span></div>
-                <div class="metric-card__label">TAM целевого рынка</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-card__value">10-12,5 <span>млрд ₽</span></div>
-                <div class="metric-card__label">Бюджет на 5 лет</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-card__value">8,5 <span>млрд ₽</span></div>
-                <div class="metric-card__label">NPV сценария D «Прорывной» (IRR 45%, 3,0 года)</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-card__value">2%</div>
-                <div class="metric-card__label">Комиссия платформы (0% на 12 мес. пилота)</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ====== PROTOTYPE (кликабельный MVP) ====== -->
-<section class="section section-gray" id="prototype">
-  <div class="container">
-    <h2 class="section-title">Попробуйте MVP прямо сейчас</h2>
-    <p class="section-subtitle">
-      Два сценария, на которых строится запуск:
-      <strong>верификация бренда</strong> и
-      <strong>баллы лояльности</strong>.
-      Кликните, чтобы увидеть, как это работает.
-    </p>
-
-    <div class="proto-tabs" role="tablist">
-      <button class="proto-tab proto-tab--active" data-tab="verify" role="tab" aria-selected="true">
+  </section>
+  <section class="wrap block" id="prototype">
+    <span class="eyebrow">Интерактивный прототип</span>
+    <h2>Проверка бренда и баллы</h2>
+    <p class="demo-note">В прототипе используются учебные данные. Он не обращается к госреестрам и не проводит платежи. Названия компаний служат примерами. Их участие в пилоте не подтверждено.</p>
+    <noscript>Для интерактивных примеров включите JavaScript.</noscript>
+    <div class="proto-tabs" role="tablist" aria-label="Сценарии прототипа">
+      <button class="proto-tab proto-tab--active" id="tab-verify" data-tab="verify" aria-controls="proto-verify" role="tab" aria-selected="true">
         <span class="proto-tab__icon" aria-hidden="true">✓</span>
-        Верификация бренда
+        Проверка бренда
       </button>
-      <button class="proto-tab" data-tab="points" role="tab" aria-selected="false">
+      <button class="proto-tab" id="tab-points" data-tab="points" aria-controls="proto-points" role="tab" aria-selected="false">
         <span class="proto-tab__icon" aria-hidden="true">★</span>
         Баллы лояльности
       </button>
-      <button class="proto-tab" data-tab="catalog" role="tab" aria-selected="false">
+      <button class="proto-tab" id="tab-catalog" data-tab="catalog" aria-controls="proto-catalog" role="tab" aria-selected="false">
         <span class="proto-tab__icon" aria-hidden="true">▤</span>
         Каталог
       </button>
     </div>
 
-    <!-- ── Сценарий 1: Верификация ── -->
-    <div class="proto-panel proto-panel--active" id="proto-verify" role="tabpanel">
+    <div class="proto-panel proto-panel--active" id="proto-verify" aria-labelledby="tab-verify" role="tabpanel">
       <div class="proto-grid">
         <div class="proto-input">
-          <h3 class="proto-panel__title">Проверьте бренд</h3>
-          <p class="proto-panel__hint">Введите ИНН или название производителя. Демо ищет совпадения в подготовленном наборе из 53 карточек, полный список во вкладке «Каталог».</p>
-          <div class="proto-form" style="position: relative;">
-            <input type="text" class="proto-input__field" id="verifyInput" placeholder="Например: 7707083893 или Сбер" autocomplete="off" />
+          <h3 class="proto-panel__title">Найдите производителя</h3>
+          <p class="proto-panel__hint">Выберите пример или введите название из учебного каталога.</p>
+          <div class="proto-form">
+            <input type="text" class="proto-input__field" id="verifyInput" aria-label="ИНН или название бренда" placeholder="Например: 7707083893 или Сбер" autocomplete="off" />
             <button class="proto-btn proto-btn--primary" id="verifyBtn">Проверить</button>
             <div class="proto-suggest" id="verifySuggest" hidden></div>
           </div>
           <div class="proto-examples">
             <span class="proto-examples__label">Примеры:</span>
-            <button class="proto-chip" data-inn="7707083893" data-name="Сбер">Сбер (GOLD)</button>
-            <button class="proto-chip" data-inn="7728168971" data-name="Вкусно — и точка">Вкусно — и точка (GOLD)</button>
-            <button class="proto-chip" data-inn="9999000007" data-name="Ивантеевская">Ивантеевская (BRONZE ⚠️)</button>
-            <button class="proto-chip" data-inn="9999000004" data-name="Павлово-Посадский">Павлово-Посадский (SILVER)</button>
-            <button class="proto-chip" data-inn="9999100004" data-name="Тульский">Тульский пряник (GOLD)</button>
+            <button class="proto-chip" data-inn="7707083893" data-name="Сбер">Сбер</button>
+            <button class="proto-chip" data-inn="7728168971" data-name="Вкусно — и точка">Вкусно — и точка</button>
+            <button class="proto-chip" data-inn="9999000007" data-name="Ивантеевская">Ивантеевская</button>
+            <button class="proto-chip" data-inn="9999000004" data-name="Павлово-Посадский">Павлово-Посадский</button>
+            <button class="proto-chip" data-inn="9999100004" data-name="Тульский">Тульский пряник</button>
           </div>
         </div>
 
-        <div class="proto-result" id="verifyResult">
+        <div class="proto-result" id="verifyResult" aria-live="polite">
           <div class="proto-placeholder">
             <div class="proto-placeholder__icon">⌕</div>
             <p>Результат проверки появится здесь</p>
@@ -412,7 +164,7 @@
       <div class="proto-steps" id="verifySteps" hidden>
         <div class="proto-step" data-step="gis">
           <span class="proto-step__icon">1</span>
-          <span class="proto-step__label">ГИСП - реестр производственных площадок</span>
+          <span class="proto-step__label">ГИСП. Сведения о производстве</span>
           <span class="proto-step__status">Ожидание</span>
         </div>
         <div class="proto-step" data-step="fns">
@@ -427,31 +179,30 @@
         </div>
         <div class="proto-step" data-step="grade">
           <span class="proto-step__icon">★</span>
-          <span class="proto-step__label">Грейдирование - расчёт доверия</span>
+          <span class="proto-step__label">Уровень локализации</span>
           <span class="proto-step__status">Ожидание</span>
         </div>
       </div>
     </div>
 
-    <!-- ── Сценарий 2: Баллы лояльности ── -->
-    <div class="proto-panel" id="proto-points" role="tabpanel" hidden>
+    <div class="proto-panel" id="proto-points" aria-labelledby="tab-points" role="tabpanel" hidden>
       <div class="proto-grid">
         <div class="proto-wallet">
           <h3 class="proto-panel__title">Кошелёк покупателя</h3>
-          <p class="proto-panel__hint">Купите товар российского бренда - получите кешбэк баллами. Потратьте баллы у партнёров.</p>
+          <p class="proto-panel__hint">Начислите баллы за условную покупку и посмотрите, как изменится баланс.</p>
 
           <div class="proto-balance">
             <div class="proto-balance__label">Ваш баланс</div>
-            <div class="proto-balance__value" id="pointsBalance">0</div>
+            <div class="proto-balance__value" id="pointsBalance" aria-live="polite">0</div>
             <div class="proto-balance__unit">баллов</div>
           </div>
 
           <div class="proto-actions">
             <button class="proto-btn proto-btn--primary" id="pointsEarn">
-              + Купить товар (1500 ₽)
+              Покупка на 1 500 ₽
             </button>
             <button class="proto-btn proto-btn--secondary" id="pointsSpend">
-              − Потратить 100 баллов
+              Потратить 100 баллов
             </button>
           </div>
 
@@ -480,173 +231,118 @@
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- ── Сценарий 3: Каталог ── -->
-      <div class="proto-panel" id="proto-catalog" role="tabpanel" hidden>
-        <div class="catalog-block">
-          <h3 class="proto-panel__title">Каталог верифицированных брендов</h3>
-          <p class="proto-panel__hint">50 брендов (2 реальных и 48 демо) с грейдированием Золото/Серебро/Бронза. Реальные публичные данные (Сбер, Вкусно — и точка) и 48 демо-брендов с вымышленными ИНН в формате 9999xxxxxxxx.</p>
-          <input type="search" id="catalogSearch" class="catalog-search" placeholder="Поиск: название, ИНН, отрасль, регион…" autocomplete="off" />
-          <div class="proto-filterbar" id="catalogFilter">
-            <button class="proto-filter proto-filter--active" data-grade-filter="all">Все</button>
-            <button class="proto-filter" data-grade-filter="gold">Золото</button>
-            <button class="proto-filter" data-grade-filter="silver">Серебро</button>
-            <button class="proto-filter" data-grade-filter="bronze">Бронза</button>
-          </div>
-          <div class="catalog-grid" id="catalogGrid">Загрузка…</div>
+    <div class="proto-panel" id="proto-catalog" aria-labelledby="tab-catalog" role="tabpanel" hidden>
+      <div class="catalog-block">
+        <h3 class="proto-panel__title">Учебный каталог</h3>
+        <p class="proto-panel__hint">Найдите пример по названию, региону или отрасли. Выберите карточку, чтобы увидеть ход проверки.</p>
+        <input type="search" id="catalogSearch" aria-label="Поиск в учебном каталоге" class="catalog-search" placeholder="Поиск: название, ИНН, отрасль, регион…" autocomplete="off" />
+        <div class="proto-filterbar" id="catalogFilter">
+          <button class="proto-filter proto-filter--active" data-grade-filter="all">Все</button>
+          <button class="proto-filter" data-grade-filter="gold">Золото</button>
+          <button class="proto-filter" data-grade-filter="silver">Серебро</button>
+          <button class="proto-filter" data-grade-filter="bronze">Бронза</button>
         </div>
+        <div class="catalog-grid" id="catalogGrid">Загрузка…</div>
       </div>
-
     </div>
-  </div>
-</section>
-
-<!-- ====== CONTACT ====== -->
-<section class="contact" id="contact">
-    <div class="container">
-        <div class="contact__inner">
-            <div class="contact__info">
-                <span class="section-tag">Контакты</span>
-                <h2 class="section-title">Напишите нам</h2>
-                <p class="contact__text">
-                    Мы открыты к диалогу с инвесторами, государственными структурами,
-                    брендами и предпринимателями. Если вам интересна платформа для 6,3 млн
-                    субъектов МСП - давайте поговорим.
-                </p>
-                <div class="contact__channels">
-                    <p class="contact__channels-title">Каналы связи</p>
-                    <div class="contact__channel-item">
-                        <span class="contact__channel-name">Телефон</span>
-                        <a href="tel:+79994523398" class="contact__channel-value">+7 999 452-33-98</a>
-                    </div>
-                    <div class="contact__channel-item">
-                        <span class="contact__channel-name">Email</span>
-                        <a href="mailto:alexander.narbayev@yandex.ru" class="contact__channel-value">alexander.narbayev@yandex.ru</a>
-                    </div>
-                    <div class="contact__channel-item">
-                        <span class="contact__channel-name">Telegram</span>
-                        <a href="https://t.me/Alex_Narbaev" target="_blank" rel="noopener noreferrer" class="contact__channel-value">@Alex_Narbaev</a>
-                    </div>
-                    <div class="contact__channel-item">
-                        <span class="contact__channel-name">MAX / WhatsApp</span>
-                        <a href="tel:+79994523398" class="contact__channel-value">+7 999 452-33-98</a>
-                    </div>
-                    <div class="contact__channel-item">
-                        <span class="contact__channel-name">Ответ</span>
-                        <span class="contact__channel-value">В течение 48 часов</span>
-                    </div>
-                </div>
-                <div class="contact__details">
-                    <div class="contact__detail">
-                        <span class="contact__detail-label">Проект</span>
-                        <span class="contact__detail-value">АО «НП «Опора» (регистрация - Q1 Фазы 0)</span>
-                    </div>
-                    <div class="contact__detail">
-                        <span class="contact__detail-label">Статус</span>
-                        <span class="contact__detail-value">Фаза 0: пилот</span>
-                    </div>
-                    <div class="contact__detail">
-                        <span class="contact__detail-label">Этап</span>
-                        <span class="contact__detail-value contact__detail-value--success">Поиск инвестора и гранты</span>
-                    </div>
-                </div>
-            </div>
-            <form class="contact__form js-mailto-form" id="contactForm">
-                <div class="form-group">
-                    <label for="name" class="form-label">Имя</label>
-                    <input type="text" id="name" name="name" class="form-input" placeholder="Ваше имя" required autocomplete="name">
-                </div>
-                <div class="form-group">
-                    <label for="contact" class="form-label">Email или телефон</label>
-                    <input type="text" id="contact" name="contact" class="form-input" placeholder="email@example.com или +7 ..." required autocomplete="email">
-                </div>
-                <div class="form-group">
-                    <label for="topic" class="form-label">Тема</label>
-                    <select id="topic" name="topic" class="form-input" required>
-                        <option value="" disabled selected>Выберите тему</option>
-                        <option value="Инвестиции">Инвестиции</option>
-                        <option value="Гранты и господдержка">Гранты и господдержка</option>
-                        <option value="Бренд-партнёрство / LOI">Бренд-партнёрство / LOI</option>
-                        <option value="Пилот в регионе">Пилот в регионе</option>
-                        <option value="Интеграция/API">Интеграция/API</option>
-                        <option value="Пресса">Пресса</option>
-                        <option value="Другое">Другое</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="message" class="form-label">Сообщение</label>
-                    <textarea id="message" name="message" class="form-input form-textarea" placeholder="Расскажите о вашем интересе к проекту" rows="4" required></textarea>
-                </div>
-                <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
-                <div class="form-status" role="status" aria-live="polite"></div>
-                <p class="form-note">Форма открывает письмо в вашем почтовом клиенте (mailto) - серверной обработки пока нет. Если клиент не открылся, напишите напрямую: alexander.narbayev@yandex.ru.</p>
-            </form>
-        </div>
+  </section>
+  <section class="band" id="phase0">
+    <div class="wrap block split">
+      <div>
+        <span class="eyebrow">План пилота</span>
+        <h2>Как измерить пользу</h2>
+        <p>Два чека могут выдать за один визит. Предлагаем считать покупки одного бренда в разные дни месяца. Сравним, как часто за товаром возвращаются участники программы и покупатели без баллов.</p>
+      </div>
+      <ol class="milestones">
+        <li><h3>До запуска</h3><p>Согласовать финансирование, доступ к источникам и правила выплат. Определить, как учитывать возвраты.</p></li>
+        <li><h3>Во время пилота</h3><p>Проверить не менее 50 брендов и привлечь от 10 000 пользователей. Сверить начисления с чеками и провести первые выплаты.</p></li>
+        <li><h3>К концу пилота</h3><p>Сопоставить повторные покупки и расходы. Рассчитываем получить от брендов от 5 до 10 писем о намерениях.</p></li>
+      </ol>
     </div>
-</section>
-
-<!-- ====== FOOTER ====== -->
-<footer class="footer">
-    <div class="container">
-        <div class="footer__inner">
-            <div class="footer__brand">
-                <img src="assets/logo.svg" alt="Опора" class="nav__logo-img" width="32" height="32">
-                <span class="nav__logo-text">ОПОРА</span>
-                <p class="footer__tagline">Покупайте своё. Продавайте своё.</p>
-            </div>
-            <div class="footer__links">
-                <div class="footer__col">
-                    <h4 class="footer__heading">Аудитории</h4>
-                    <ul>
-                        <li><a href="investor.html">Инвесторам</a></li>
-                        <li><a href="government.html">Государству</a></li>
-                        <li><a href="business.html">Бизнесу</a></li>
-                        <li><a href="citizen.html">Гражданам</a></li>
-                    </ul>
-                </div>
-                <div class="footer__col">
-                    <h4 class="footer__heading">Проект</h4>
-                    <ul>
-                        <li><a href="#problem">Проблема</a></li>
-                        <li><a href="#phase0">Фаза 0</a></li>
-                        <li><a href="#numbers">Цифры</a></li>
-                        <li><a href="#prototype">Прототип MVP</a></li>
-                    </ul>
-                </div>
-                <div class="footer__col">
-                    <h4 class="footer__heading">Материалы</h4>
-                    <ul>
-                        <li><a href="documents.html">Каталог документов</a></li>
-                        <li><a href="pdfs/one-pager.html">One-Pager</a></li>
-                        <li><a href="pdfs/investor-memo.html">Инвестмеморандум</a></li>
-                        <li><a href="pdfs/concept.html">Концепция проекта</a></li>
-                        <li><a href="pdfs/financial-model.html">Финансовая модель</a></li>
-                    </ul>
-                </div>
-                <div class="footer__col">
-                    <h4 class="footer__heading">Контакты</h4>
-                    <ul>
-                        <li>Нарбаев Александр Ягмурович</li>
-                        <li>Основатель и гендиректор АО «НП «Опора»</li>
-                        <li><a href="tel:+79994523398">+7 999 452-33-98</a></li>
-                        <li>Telegram, MAX, WhatsApp: +7 999 452-33-98</li>
-                        <li><a href="mailto:alexander.narbayev@yandex.ru">alexander.narbayev@yandex.ru</a></li>
-                        <li><a href="#contact">Обратная связь</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <div class="footer__bottom">
-            <p>&copy; 2026 АО «НП «Опора». Все права защищены.</p>
-            <p class="footer__disclaimer">Проект находится на стадии Фазы 0 (пилот). Информация носит ознакомительный характер и не является публичной офертой.</p>
-        </div>
+  </section>
+  <section id="numbers" class="wrap block split">
+    <div>
+      <span class="eyebrow">Инвесторам</span>
+      <h2>Более 100 млн руб. на пилот</h2>
+      <p>Ищем партнёров, готовых финансировать разработку платформы и испытания вместе с производителями. Решение о расширении проекта примем по результатам пилота.</p>
+      <a class="action primary" href="investor.html">Условия и риски</a>
     </div>
-</footer>
-
+    <div class="model">
+      <h3>Расчёты для всей платформы</h3>
+      <dl>
+        <div><dt>Бюджет за пять лет</dt><dd>от 10 до 12,5 млрд руб.</dd></div>
+        <div><dt>Чистая приведённая стоимость (NPV)</dt><dd>2,8 млрд руб.</dd></div>
+        <div><dt>Внутренняя норма доходности (IRR)</dt><dd>28%</dd></div>
+        <div><dt>Стоимость капитала (WACC)</dt><dd>20%</dd></div>
+        <div><dt>Доход от клиента к затратам на привлечение (LTV/CAC)</dt><dd>9×</dd></div>
+        <div><dt>Потенциальный рынок (TAM)</dt><dd>1,26 трлн руб.</dd></div>
+      </dl>
+      <p>Прогноз основан на базовом сценарии финансовой модели v4.5. Фактическая доходность пока неизвестна.</p>
+    </div>
+  </section>
+  <section id="contact" class="band">
+    <div class="wrap block split">
+      <div>
+        <span class="eyebrow">Контакты</span>
+        <h2>Обсудить пилот</h2>
+        <p>Напишите, в каком регионе вы работаете и чем хотите заняться вместе.</p>
+        <address>
+          <strong>Нарбаев Александр Ягмурович</strong>
+          <span>Основатель проекта</span>
+          <a href="mailto:alexander.narbayev@yandex.ru">alexander.narbayev@yandex.ru</a>
+          <a href="tel:+79994523398">+7 999 452-33-98</a>
+        </address>
+      </div>
+      <form class="contact__form js-mailto-form" id="contactForm">
+          <div class="form-group">
+              <label for="name" class="form-label">Имя</label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="Ваше имя" required autocomplete="name">
+          </div>
+          <div class="form-group">
+              <label for="replyTo" class="form-label">Email или телефон</label>
+              <input type="text" id="replyTo" name="contact" class="form-input" placeholder="email@example.com или +7 ..." required autocomplete="email">
+          </div>
+          <div class="form-group">
+              <label for="topic" class="form-label">Тема</label>
+              <select id="topic" name="topic" class="form-input" required>
+                  <option value="" disabled selected>Выберите тему</option>
+                  <option value="Инвестиции">Инвестиции</option>
+                  <option value="Гранты и господдержка">Гранты и господдержка</option>
+                  <option value="Участие бренда">Участие бренда</option>
+                  <option value="Пилот в регионе">Пилот в регионе</option>
+                  <option value="Подключение сервиса">Подключение сервиса</option>
+                  <option value="Пресса">Пресса</option>
+                  <option value="Другое">Другое</option>
+              </select>
+          </div>
+          <div class="form-group">
+              <label for="message" class="form-label">Сообщение</label>
+              <textarea id="message" name="message" class="form-input form-textarea" placeholder="Расскажите о вашем интересе к проекту" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Открыть письмо</button>
+          <div class="form-status" role="status" aria-live="polite"></div>
+          <p class="form-note">Форма создаст черновик в вашей почтовой программе. Проверьте текст и отправьте письмо сами.</p>
+      </form>
+    </div>
+  </section>
 </main>
-
-<script src="assets/js/site.js" defer></script>
-<!-- Интерактивный прототип MVP (верификация + баллы лояльности) -->
-<script src="assets/js/prototype.js" defer></script>
+<footer class="wrap end">
+  <a href="#hero" class="wordmark"><img src="assets/logo.svg" width="30" height="34" alt="">Опора</a>
+  <p>«Опора» служит рабочим названием до выбора торговой марки.</p>
+  <a href="documents.html">Материалы проекта</a>
+</footer>
+<dialog id="pitch" aria-label="Презентация проекта">
+  <header><strong>Опора</strong><button id="closePitch" aria-label="Закрыть презентацию">Закрыть</button></header>
+  <div aria-live="polite">
+    <article><span>Идея</span><h2>Местные бренды ближе к покупателю</h2><p>Пекарня ищет магазины, готовые каждое утро брать свежий хлеб. Покупатель хочет знать, кто его испёк. На платформе можно будет найти партнёра и проверить производителя.</p></article>
+    <article hidden><span>Пример</span><h2>Хлеб из местной пекарни</h2><p>Пекарня указывает место производства. После проверки покупатель видит регион и долю локализации. За покупку по чеку он получает баллы.</p></article>
+    <article hidden><span>Участники</span><h2>Какие данные получит регион</h2><p>Региональный центр поддержки увидит, у скольких покупателей за месяц было два или больше чеков одного бренда. В сводке нет имён покупателей и сумм продаж.</p></article>
+    <article hidden><span>Цели пилота</span><h2>50 брендов и 10 000 регистраций</h2><p>За 12-18 месяцев хотим выяснить, как часто люди возвращаются к производителю и сколько ему стоит повторная покупка.</p></article>
+    <article hidden><span>Партнёрство</span><h2>Ищем партнёров для пилота</h2><p>Бюджет пилота превышает 100 млн руб. Обсудим финансирование, участие производителей и площадки в регионах.</p><p>Нарбаев Александр Ягмурович<br>alexander.narbayev@yandex.ru<br>+7 999 452-33-98</p></article>
+  </div>
+  <div class="pitch-controls"><button id="previous">Назад</button><span id="counter"></span><button id="next">Далее</button></div>
+</dialog>
 </body>
 </html>
