@@ -66,11 +66,47 @@
   </section>
   <section id="manifest" class="band">
     <div class="wrap block split">
-      <div><span class="eyebrow">Выбор покупателя</span><h2>Что узнают другие</h2><p>В учебном примере используются вымышленные покупки. Для показа не нужны ваши чеки и контакты.</p></div>
+      <div><span class="eyebrow">Выбор покупателя</span><h2>Что узнают другие</h2><p>В учебном примере используются вымышленные покупки. Для показа не нужны ваши чеки и контакты.</p>
+        <a hidden href="#data-choice" id="tryData" class="text-link">Попробовать пример</a>
+      </div>
       <div class="explain">
         <div id="review"><h3>Отзыв после покупки</h3><p>На стенде сервис проверяет, есть ли товар в чеке. Когда модератор проверит текст, посетители увидят отзыв и оценку. Низкая оценка тоже может попасть в каталог.</p></div>
         <div id="privacy"><h3>Отчёт для региона</h3><p>Регион получает сводку без имён и отдельных чеков. Если в группе мало покупателей, подробная разбивка скрыта.</p></div>
         <div id="join"><h3>Как принять участие</h3><p>Пока можно попробовать учебный кошелёк и предложить магазин в своём городе. Обмен баллов на скидки и условия участия реальных покупателей ещё предстоит согласовать.</p></div>
+      </div>
+    </div>
+  </section>
+  <section hidden class="wrap block split" id="data-choice" aria-labelledby="choice-title">
+    <div>
+      <span class="eyebrow">Учебный пример</span>
+      <h2 id="choice-title">Баллы за данные</h2>
+      <p>В примере производитель оплатил сводку по категориям покупок. Выберите, что разрешит покупатель. Затем проверьте, сколько баллов он получит за участие.</p>
+      <p>Программа пока не запущена. Выбор останется на этой странице. Баланс за покупки в учебном кошельке не изменится.</p>
+    </div>
+    <div class="choice-panel">
+      <fieldset>
+        <legend>Что можно делать с данными</legend>
+        <label>
+          <input type="checkbox" autocomplete="off">
+          <span><b>Анализ покупок</b>Посчитать, как часто покупатель возвращается в магазин.</span>
+        </label>
+        <label>
+          <input type="checkbox" autocomplete="off">
+          <span><b>Подбор предложений</b>Подобрать скидки по категориям товаров из чеков.</span>
+        </label>
+        <label>
+          <input type="checkbox" id="shareTotals" autocomplete="off">
+          <span><b>Платная передача статистики</b>Включить покупки в сводку для производителя без имён и отдельных чеков.</span>
+        </label>
+      </fieldset>
+      <div class="choice-result">
+        <span>За один заказ на сводку</span>
+        <output id="trialBalance" role="status" aria-label="Начислено в примере">0 баллов</output>
+        <p id="trialNote">Для расчёта включите платную передачу статистики.</p>
+        <div class="actions">
+          <button type="button" class="action" id="trialCredit" disabled>Показать начисление</button>
+          <button type="button" class="action" id="trialReset">Начать сначала</button>
+        </div>
       </div>
     </div>
   </section>

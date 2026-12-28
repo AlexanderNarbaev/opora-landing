@@ -46,6 +46,36 @@
         });
     }
 
+    // This example never reads the wallet, persistent storage or visitor data.
+    var trial = document.getElementById('data-choice');
+    if (trial) {
+        var share = document.getElementById('shareTotals');
+        var credit = document.getElementById('trialCredit');
+        var credited = false;
+        function showTrial() {
+            credit.disabled = !share.checked || credited;
+            document.getElementById('trialBalance').textContent = credited ? '50 баллов' : '0 баллов';
+            document.getElementById('trialNote').textContent = credited
+                ? (share.checked ? 'Заказ уже учтён. Попробуйте отозвать разрешение.' : 'Разрешение отозвано. Начисленные баллы остались.')
+                : (share.checked ? 'Теперь можно проверить расчёт.' : 'Для расчёта включите платную передачу статистики.');
+        }
+        function resetTrial() {
+            trial.querySelectorAll('input').forEach(function (input) { input.checked = false; });
+            credited = false;
+            showTrial();
+        }
+        share.addEventListener('change', showTrial);
+        credit.addEventListener('click', function () {
+            if (!share.checked || credited) return;
+            credited = true;
+            showTrial();
+        });
+        document.getElementById('trialReset').addEventListener('click', resetTrial);
+        window.addEventListener('pageshow', resetTrial);
+        trial.hidden = false;
+        document.getElementById('tryData').hidden = false;
+    }
+
     /* ---- Smooth scroll for same-page anchor links ---- */
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
         a.addEventListener('click', function (e) {
