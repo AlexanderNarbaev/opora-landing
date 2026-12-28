@@ -1,409 +1,141 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Опора для покупателей: проверка подлинности российского товара по госреестрам (ГИСП, ФНС, Честный знак) и баллы до 7% за покупки у верифицированных брендов. Балл работает как скидка на следующую покупку.">
-    <meta name="keywords" content="проверка бренда, подлинность товара, российские товары, баллы лояльности, скидки, Честный знак, ГИСП, Опора">
-    <meta name="theme-color" content="#233370">
-    <meta name="author" content="АО «НП «Опора»">
-    <meta name="robots" content="index, follow">
-    <meta name="language" content="ru">
-
-    <link rel="canonical" href="https://opora.digital/citizen.html">
-
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Опора для покупателей - покупайте проверенное российское и получайте баллы">
-    <meta property="og:description" content="Подлинность каждого бренда проверена по госреестрам. Баллы до 7% за покупки у верифицированных брендов работают как скидка на следующие покупки.">
-    <meta property="og:url" content="https://opora.digital/citizen.html">
-    <meta property="og:image" content="https://opora.digital/assets/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:locale" content="ru_RU">
-    <meta property="og:site_name" content="Опора">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Опора для покупателей - проверенное российское с баллами">
-    <meta name="twitter:description" content="Проверка подлинности по госреестрам. Баллы до 7% - как скидка на следующие покупки.">
-    <meta name="twitter:image" content="https://opora.digital/assets/og-image.png">
-
-    <title>Гражданам - Опора: проверка подлинности товаров и баллы-скидки</title>
-    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://opora.digital/" },
-        { "@type": "ListItem", "position": 2, "name": "Гражданам", "item": "https://opora.digital/citizen.html" }
-      ]
-    }
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Покупателям | Опора</title>
+  <meta name="description" content="Проверьте, кто сделал сыр, а затем добавьте учебный чек. В кошельке видно, сколько баллов принесли продукты и что изменится при возврате.">
+  <meta name="theme-color" content="#182f60">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Покупателям | Опора">
+  <meta property="og:description" content="Проверьте, кто сделал сыр, а затем добавьте учебный чек. В кошельке видно, сколько баллов принесли продукты и что изменится при возврате.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/css/pilot.css">
+  <script defer src="assets/js/site.js"></script>
 </head>
-<body>
-
-<a href="#main-content" class="skip-link">Перейти к содержимому</a>
-
-<!-- Navigation -->
-<nav class="nav" id="nav">
-    <div class="nav__container">
-        <a href="index.html" class="nav__logo">
-            <img src="assets/logo.svg" alt="Опора" class="nav__logo-img" width="32" height="32">
-            <span class="nav__logo-text">ОПОРА</span>
-        </a>
-        <button class="nav__toggle" id="navToggle" aria-label="Меню" aria-expanded="false" aria-controls="navLinks">
-            <span></span><span></span><span></span>
-        </button>
-        <ul class="nav__links" id="navLinks">
-            <li><a href="index.html">Главная</a></li>
-            <li><a href="investor.html">Инвесторам</a></li>
-            <li><a href="government.html">Государству</a></li>
-            <li><a href="business.html">Бизнесу</a></li>
-            <li><a href="citizen.html">Гражданам</a></li>
-            <li><a href="documents.html">Документы</a></li>
-            <li><a href="#contact" class="nav__cta">Связаться</a></li>
-        </ul>
-    </div>
+<body class="pilot audience-page">
+<a class="skip-link" href="#main-content">Перейти к содержанию</a>
+<nav id="nav" aria-label="Основное меню">
+  <div class="wrap bar">
+    <a href="index.html" class="wordmark"><img src="assets/logo.svg" width="36" height="41" alt="">Опора</a>
+    <button class="nav__toggle" id="navToggle" aria-label="Меню" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <ul id="navLinks" class="nav__links">
+      <li><a href="business.html">Бизнесу</a></li>
+      <li><a href="citizen.html" aria-current="page">Покупателям</a></li>
+      <li><a href="government.html">Регионам</a></li>
+      <li><a href="investor.html">Инвесторам</a></li>
+      <li><a href="documents.html">Документы</a></li>
+    </ul>
+    <a class="action talk" href="#contact">Связаться</a>
+  </div>
 </nav>
-
 <main id="main-content" tabindex="-1">
-
-<!-- ====== HERO ====== -->
-<section class="hero hero--page" id="hero">
-    <div class="hero__bg">
-        <div class="hero__grid"></div>
+  <section id="hero">
+    <div class="wrap block audience-intro">
+      <div>
+        <span class="eyebrow progress">Покупателям · Готовим пилот</span>
+        <h1>Откуда товар <em>и за что дают баллы</em></h1>
+        <p>Проверьте, кто сделал сыр, а затем добавьте учебный чек. В кошельке видно, сколько баллов принесли продукты и что изменится при возврате.</p>
+        <div class="actions">
+          <a id="tryExample" href="index.html?demo=points#proto-points" class="action primary">Разобрать чек</a>
+          <a href="#docs" class="action ghost">К материалам</a>
+        </div>
+      </div>
+      <div class="sample">
+        <span>Учебный чек на 530 ₽</span>
+        <strong>26 баллов</strong>
+        <p>За сыр и хлеб от двух производителей</p>
+        <dl>
+          <div><dt>Сыр · 400 ₽</dt><dd>+20</dd></div>
+          <div><dt>Две буханки · 120 ₽</dt><dd>+6</dd></div>
+          <div><dt>Пакет · 10 ₽</dt><dd>0</dd></div>
+        </dl>
+      </div>
     </div>
-    <div class="hero__container">
-        <div class="hero__badge">Для покупателей</div>
-        <h1 class="hero__title">
-            Покупайте проверенное российское -<br>
-            <span class="hero__title-accent">и получайте баллы</span>
-        </h1>
-        <p class="hero__subtitle">
-            Подлинность каждого бренда проверена по государственным реестрам: ГИСП, ФНС, «Честный знак». За покупки у верифицированных брендов начисляются баллы, которые работают как скидка на следующие покупки.
-        </p>
-        <div class="hero__actions">
-            <a href="#how" class="btn btn--primary">Как это работает</a>
-            <a href="index.html#prototype" class="btn btn--outline">Проверить бренд (прототип)</a>
-        </div>
-
-        <div class="hero__stats">
-            <div class="hero__stat">
-                <span class="hero__stat-number">до 7%</span>
-                <span class="hero__stat-label">баллами за покупку проверенного</span>
-            </div>
-            <div class="hero__stat">
-                <span class="hero__stat-number">1 балл - 1 ₽</span>
-                <span class="hero__stat-label">скидки на следующую покупку</span>
-            </div>
-            <div class="hero__stat">
-                <span class="hero__stat-number">3</span>
-                <span class="hero__stat-label">госреестра проверки каждого бренда</span>
-            </div>
-        </div>
+  </section>
+  <section id="how" class="reading">
+    <div class="wrap block split">
+      <div><span class="eyebrow">Покупка</span><h2>Как проверить начисление</h2><p>В прототипе у обоих производителей ставка 5%. Для расчёта складываем покупки одного бренда в пределах чека.</p></div>
+      <div class="explain">
+        <div id="passport"><h3>Узнать производителя</h3><p>На ценнике есть QR-код. В паспорте товара указаны цена и производитель. В карточке бренда можно узнать, какую долю производства в России подтвердил учебный реестр.</p></div>
+        <div id="points"><h3>Проверить сумму</h3><p>Баллы начисляются от 100 ₽ у одного производителя. Две буханки по 60 ₽ вместе дают 6 баллов. Если одну вернуть, за вторую баллы уже не положены. Повторно за тот же чек баллы не начисляем.</p></div>
+        <div id="gift"><h3>Заказать награду</h3><p>В учебном кошельке награда стоит 10 баллов. Заказ можно отменить до выдачи. Если сначала вернуть всю покупку, появится долг в 10 баллов. Отмена заказа его погасит.</p></div>
+      </div>
     </div>
-</section>
-
-<!-- ====== ПРОВЕРКА ПОДЛИННОСТИ ====== -->
-<section class="page-section" id="how">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Доверие</span>
-            <h2 class="section-title">Не значок, а проверяемый критерий</h2>
-            <p class="section-desc">«Сделано в России» на упаковке ничего не доказывает. Грейд «Опоры» - доказывает: он выставляется по данным государственных реестров, а не по заявлению бренда.</p>
-        </div>
-        <div class="dual-cards">
-            <div class="dual-card">
-                <div class="dual-card__num">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="8 12 11 15 16 9"/></svg>
-                </div>
-                <h3 class="dual-card__title">Три источника проверки</h3>
-                <p>ГИСП - реестр российской промышленной продукции. ФНС - статус юрлица и налоговая дисциплина. «Честный знак» - валидность маркировки. Подделка не пройдёт все три фильтра.</p>
-            </div>
-            <div class="dual-card">
-                <div class="dual-card__num">★</div>
-                <h3 class="dual-card__title">Грейд виден до покупки</h3>
-                <p>«Золото» - не менее 80% добавленной стоимости создано в России, «Серебро» - от 50%, «Бронза» - от 30%. Вы видите, за что платите, ещё до того, как открыли кошелёк.</p>
-            </div>
-            <div class="dual-card">
-                <div class="dual-card__num">↺</div>
-                <h3 class="dual-card__title">Грейд пересматривается</h3>
-                <p>Верификация - не разовая грамота. Качество упало - грейд понижается публично. Бренд, экономящий на качестве ради маржи, получает метку риска.</p>
-            </div>
-        </div>
-        <div class="callout">
-            Попробуйте сами: на главной странице работает <a href="index.html#prototype">кликабельный прототип</a> - проверьте бренд по ИНН и посмотрите, как устроено грейдирование.
-        </div>
+  </section>
+  <section id="manifest" class="band">
+    <div class="wrap block split">
+      <div><span class="eyebrow">Выбор покупателя</span><h2>Что узнают другие</h2><p>В учебном примере используются вымышленные покупки. Для показа не нужны ваши чеки и контакты.</p></div>
+      <div class="explain">
+        <div id="review"><h3>Отзыв после покупки</h3><p>На стенде сервис проверяет, есть ли товар в чеке. Когда модератор проверит текст, посетители увидят отзыв и оценку. Низкая оценка тоже может попасть в каталог.</p></div>
+        <div id="privacy"><h3>Отчёт для региона</h3><p>Регион получает сводку без имён и отдельных чеков. Если в группе мало покупателей, подробная разбивка скрыта.</p></div>
+        <div id="join"><h3>Как принять участие</h3><p>Пока можно попробовать учебный кошелёк и предложить магазин в своём городе. Обмен баллов на скидки и условия участия реальных покупателей ещё предстоит согласовать.</p></div>
+      </div>
     </div>
-</section>
-
-<!-- ====== БАЛЛЫ-СКИДКИ ====== -->
-<section class="page-section page-section--gray" id="points">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Баллы лояльности</span>
-            <h2 class="section-title">Баллы, которые работают как скидка</h2>
-            <p class="section-desc">Начисление - за покупки у верифицированных брендов. Списание - скидкой на следующие покупки. Простая механика без звёздочек в правилах.</p>
-        </div>
-        <div class="dual-cards">
-            <div class="dual-card">
-                <div class="dual-card__num">7%</div>
-                <h3 class="dual-card__title">До 7% за покупку проверенного</h3>
-                <p>Баллы начисляются именно за верифицированные российские товары - такой привязки к происхождению нет ни у банковских программ, ни у маркетплейсов.</p>
-            </div>
-            <div class="dual-card">
-                <div class="dual-card__num">1=1</div>
-                <h3 class="dual-card__title">1 балл - 1 рубль скидки</h3>
-                <p>Прозрачный курс без обесценивания на выводе. Баллы гасятся скидкой у брендов платформы - вы видите цену балла до покупки, а не после.</p>
-            </div>
-            <div class="dual-card">
-                <div class="dual-card__num">§</div>
-                <h3 class="dual-card__title">Юридически аккуратно</h3>
-                <p>Балл - это скидка на следующую покупку, а не денежная выплата и не доход. Такая механика не создаёт у покупателя налоговых обязательств и не требует от него никаких действий.</p>
-            </div>
-        </div>
+  </section>
+  <section class="wrap block split" id="docs">
+    <div>
+      <span class="eyebrow">Библиотека проекта</span>
+      <h2>Материалы для встречи</h2>
+      <p>По названию открывается веб-версия. Кнопка PDF откроет файл для печати. В ранних материалах встречаются другие сроки и условия. Актуальный план собран на <a class="text-link" href="index.html#phase0">странице пилота</a>.</p>
     </div>
-</section>
-
-<!-- ====== КАК УЧАСТВОВАТЬ ====== -->
-<section class="page-section" id="join">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Участие</span>
-            <h2 class="section-title">Как участвовать</h2>
-            <p class="section-desc">Пилот Фазы 0 - 50 верифицированных брендов. Оставьте контакт - сообщим о запуске первыми.</p>
-        </div>
-        <div class="dual-cards dual-cards--3col">
-            <div class="dual-card">
-                <div class="dual-card__num">1</div>
-                <h3 class="dual-card__title">Регистрация</h3>
-                <p>Оставьте email или телефон через форму ниже - пришлём приглашение на запуск пилота. Никаких платежей: для покупателей платформа бесплатна.</p>
-            </div>
-            <div class="dual-card">
-                <div class="dual-card__num">2</div>
-                <h3 class="dual-card__title">Покупки у верифицированных брендов</h3>
-                <p>Выбирайте товары с грейдом в каталоге пилота. Каждый бренд проверен по госреестрам - вы точно знаете происхождение товара.</p>
-            </div>
-            <div class="dual-card">
-                <div class="dual-card__num">3</div>
-                <h3 class="dual-card__title">Баллы в скидки</h3>
-                <p>За каждую покупку начисляются баллы. Тратятся как скидка на следующие покупки у брендов платформы - без ограничений по времени.</p>
-            </div>
-        </div>
-        <div class="callout callout--warn">
-            <strong>Честно о старте:</strong> пилот - это 50 брендов, а не миллион товаров. Ассортимент и доставка на старте уступают маркетплейсам - мы это не скрываем. Мы начинаем с тех, кому важно покупать проверенное российское, - и растём от них.
-        </div>
+    <ul class="reading-list">
+        <li><a href="pdfs/one-pager-citizen.html">Для покупателя</a><a class="format" href="pdfs/pdf/one-pager-citizen.pdf" aria-label="PDF. Для покупателя">PDF</a></li>
+        <li><a href="pdfs/one-pager.html">Проект на одной странице</a><a class="format" href="pdfs/pdf/one-pager.pdf" aria-label="PDF. Проект на одной странице">PDF</a></li>
+        <li><a href="pdfs/concept.html">Концепция платформы</a><a class="format" href="pdfs/pdf/concept.pdf" aria-label="PDF. Концепция платформы">PDF</a></li>
+    </ul>
+  </section>
+  <section id="contact" class="band">
+    <div class="wrap block split">
+      <div>
+        <span id="footer-cta" class="eyebrow">Контакты</span>
+        <h2>Обсудить пилот</h2>
+        <p>Расскажите, где вы покупаете местные товары и какую информацию о них хотите видеть. Не прикладывайте чеки.</p>
+        <address>
+          <strong>Нарбаев Александр Ягмурович</strong>
+          <span>Основатель проекта</span>
+          <a href="mailto:alexander.narbayev@yandex.ru">alexander.narbayev@yandex.ru</a>
+          <a href="tel:+79994523398">+7 999 452-33-98</a>
+        </address>
+      </div>
+      <form class="contact__form js-mailto-form" id="contactForm">
+          <div class="form-group">
+              <label for="name" class="form-label">Имя</label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="Ваше имя" required autocomplete="name">
+          </div>
+          <div class="form-group">
+              <label for="replyTo" class="form-label">Email или телефон</label>
+              <input type="text" id="replyTo" name="contact" class="form-input" placeholder="email@example.com или +7 ..." required autocomplete="email">
+          </div>
+          <div class="form-group">
+              <label for="topic" class="form-label">Тема</label>
+              <select id="topic" name="topic" class="form-input" required>
+                  <option value="" disabled>Выберите тему</option>
+                  <option value="Инвестиции">Инвестиции</option>
+                  <option value="Гранты и господдержка">Гранты и господдержка</option>
+                  <option value="Участие бренда">Участие бренда</option>
+                  <option value="Пилот в регионе">Пилот в регионе</option>
+                  <option value="Подключение сервиса">Подключение сервиса</option>
+                  <option value="Пресса">Пресса</option>
+                  <option value="Другое" selected>Другое</option>
+              </select>
+          </div>
+          <div class="form-group">
+              <label for="message" class="form-label">Сообщение</label>
+              <textarea id="message" name="message" class="form-input form-textarea" placeholder="Расскажите о вашем интересе к проекту" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Открыть письмо</button>
+          <div class="form-status" role="status" aria-live="polite"></div>
+          <p class="form-note">Форма создаст черновик в вашей почтовой программе. Проверьте текст и отправьте письмо сами.</p>
+      </form>
     </div>
-</section>
-
-<!-- ====== ЭТИЧЕСКИЙ МАНИФЕСТ ====== -->
-<section class="page-section page-section--gray" id="manifest">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Этический манифест</span>
-            <h2 class="section-title">Не кнут и не пряник</h2>
-            <p class="section-desc">Принципы, по которым платформа обращается с покупателями и брендами.</p>
-        </div>
-        <div class="dual-cards dual-cards--3col">
-            <div class="dual-card">
-                <div class="dual-card__num">×</div>
-                <h3 class="dual-card__title">Не кнут и не пряник</h3>
-                <p>Мы не наказываем за покупку импортного и не подкупаем за покупку российского. Баллы - это благодарность за доверие к проверенному, а не инструмент стыда.</p>
-            </div>
-            <div class="dual-card">
-                <div class="dual-card__num">Q</div>
-                <h3 class="dual-card__title">Качество важнее патриотизма</h3>
-                <p>Грейд отражает происхождение и качество, а не лояльность «своим». Плохой российский товар не получит «Золото» - иначе грейд ничего не стоит.</p>
-            </div>
-            <div class="dual-card">
-                <div class="dual-card__num">!</div>
-                <h3 class="dual-card__title">Метка риска за деградацию</h3>
-                <p>Бренд, который растит маржу за счёт снижения качества, получает публичную метку риска и теряет грейд. Доверие покупателя дороже отчётности бренда.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ====== DOCUMENTS ====== -->
-<section class="docs" id="docs">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Документы</span>
-            <h2 class="section-title">Почитать подробнее</h2>
-            <p class="section-desc">От короткой брошюры - к полной концепции проекта.</p>
-        </div>
-        <div class="docs__grid">
-            <div class="doc-card">
-                <span class="doc-card__step">Шаг 1 · Кратко</span>
-                <div class="doc-card__badges">
-                    <a href="pdfs/one-pager-citizen.html" class="doc-card__type doc-card__type--html">HTML</a>
-                    <a href="pdfs/pdf/one-pager-citizen.pdf" class="doc-card__type doc-card__type--pdf" download>PDF</a>
-                </div>
-                <h3 class="doc-card__title">One-Pager для покупателей</h3>
-                <p class="doc-card__desc">«Опора» простыми словами: как проверяются бренды, как начисляются баллы, как защищены ваши данные.</p>
-                <span class="doc-card__audience">Для первого знакомства</span>
-            </div>
-            <div class="doc-card">
-                <span class="doc-card__step">Шаг 2 · Детально</span>
-                <div class="doc-card__badges">
-                    <a href="pdfs/concept.html" class="doc-card__type doc-card__type--html">HTML</a>
-                    <a href="pdfs/pdf/concept.pdf" class="doc-card__type doc-card__type--pdf" download>PDF</a>
-                </div>
-                <h3 class="doc-card__title">Концепция проекта</h3>
-                <p class="doc-card__desc">Зачем нужна «Опора»: проблема невидимых брендов, кризис доверия к «отечественности» и как платформа их решает.</p>
-                <span class="doc-card__audience">Для вдумчивого чтения</span>
-            </div>
-            <div class="doc-card">
-                <span class="doc-card__step">Полный пакет</span>
-                <div class="doc-card__badges">
-                    <a href="pdfs/one-pager.html" class="doc-card__type doc-card__type--html">HTML</a>
-                    <a href="pdfs/pdf/one-pager.pdf" class="doc-card__type doc-card__type--pdf" download>PDF</a>
-                </div>
-                <h3 class="doc-card__title">One-Pager проекта</h3>
-                <p class="doc-card__desc">Общий обзор платформы: проблема, решение, экономика, дорожная карта - для всех аудиторий сразу.</p>
-                <span class="doc-card__audience">Полная картина</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ====== CTA ====== -->
-<section class="footer-cta" id="footer-cta">
-    <div class="container">
-        <div class="footer-cta__inner">
-            <div class="footer-cta__content">
-                <h2 class="footer-cta__title">Узнайте о запуске пилота<br>первыми</h2>
-                <p class="footer-cta__desc">Оставьте контакт - пришлём одно письмо, когда каталог из 50 проверенных брендов откроется.</p>
-            </div>
-            <a href="#contact" class="btn btn--lg">Сообщить о запуске</a>
-        </div>
-    </div>
-</section>
-
-<!-- ====== CONTACT ====== -->
-<section class="contact" id="contact">
-    <div class="container">
-        <div class="contact__inner">
-            <div class="contact__info">
-                <span class="section-tag">Контакты</span>
-                <h2 class="section-title">Остались вопросы?</h2>
-                <p class="contact__text">
-                    Спросите о баллах, проверке брендов или защите данных -
-                    отвечаем в течение 48 часов.
-                </p>
-                <div class="contact__channels">
-                    <p class="contact__channels-title">Каналы связи</p>
-                    <div class="contact__channel-item">
-                        <span class="contact__channel-name">Телефон</span>
-                        <a href="tel:+79994523398" class="contact__channel-value">+7 999 452-33-98</a>
-                    </div>
-                    <div class="contact__channel-item">
-                        <span class="contact__channel-name">Email</span>
-                        <a href="mailto:alexander.narbayev@yandex.ru" class="contact__channel-value">alexander.narbayev@yandex.ru</a>
-                    </div>
-                    <div class="contact__channel-item">
-                        <span class="contact__channel-name">Telegram / MAX / WhatsApp</span>
-                        <a href="tel:+79994523398" class="contact__channel-value">+7 999 452-33-98</a>
-                    </div>
-                </div>
-            </div>
-            <form class="contact__form js-mailto-form" id="contactForm">
-                <div class="form-group">
-                    <label for="name" class="form-label">Имя</label>
-                    <input type="text" id="name" name="name" class="form-input" placeholder="Ваше имя" required autocomplete="name">
-                </div>
-                <div class="form-group">
-                    <label for="contact" class="form-label">Email или телефон</label>
-                    <input type="text" id="contact" name="contact" class="form-input" placeholder="email@example.com или +7 ..." required autocomplete="email">
-                </div>
-                <div class="form-group">
-                    <label for="topic" class="form-label">Тема</label>
-                    <select id="topic" name="topic" class="form-input" required>
-                        <option value="" disabled selected>Выберите тему</option>
-                        <option value="Инвестиции">Инвестиции</option>
-                        <option value="Гранты и господдержка">Гранты и господдержка</option>
-                        <option value="Бренд-партнёрство / LOI">Бренд-партнёрство / LOI</option>
-                        <option value="Пилот в регионе">Пилот в регионе</option>
-                        <option value="Интеграция/API">Интеграция/API</option>
-                        <option value="Пресса">Пресса</option>
-                        <option value="Другое">Другое</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="message" class="form-label">Сообщение</label>
-                    <textarea id="message" name="message" class="form-input form-textarea" placeholder="Ваш вопрос или «сообщите о запуске»" rows="4" required></textarea>
-                </div>
-                <button type="submit" class="btn btn--primary btn--full">Отправить</button>
-                <div class="form-status" role="status" aria-live="polite"></div>
-                <p class="form-note">Форма открывает письмо в вашем почтовом клиенте (mailto) - серверной обработки пока нет. Если клиент не открылся, напишите напрямую: alexander.narbayev@yandex.ru.</p>
-            </form>
-        </div>
-    </div>
-</section>
-
-<!-- ====== FOOTER ====== -->
-<footer class="footer">
-    <div class="container">
-        <div class="footer__inner">
-            <div class="footer__brand">
-                <img src="assets/logo.svg" alt="Опора" class="nav__logo-img" width="32" height="32">
-                <span class="nav__logo-text">ОПОРА</span>
-                <p class="footer__tagline">Покупайте своё. Продавайте своё.</p>
-            </div>
-            <div class="footer__links">
-                <div class="footer__col">
-                    <h4 class="footer__heading">Аудитории</h4>
-                    <ul>
-                        <li><a href="index.html">Главная</a></li>
-                        <li><a href="investor.html">Инвесторам</a></li>
-                        <li><a href="government.html">Государству</a></li>
-                        <li><a href="business.html">Бизнесу</a></li>
-                    </ul>
-                </div>
-                <div class="footer__col">
-                    <h4 class="footer__heading">Покупателю</h4>
-                    <ul>
-                        <li><a href="#how">Проверка подлинности</a></li>
-                        <li><a href="#points">Баллы-скидки</a></li>
-                        <li><a href="#join">Как участвовать</a></li>
-                        <li><a href="#manifest">Манифест</a></li>
-                    </ul>
-                </div>
-                <div class="footer__col">
-                    <h4 class="footer__heading">Материалы</h4>
-                    <ul>
-                        <li><a href="documents.html">Каталог документов</a></li>
-                        <li><a href="pdfs/one-pager-citizen.html">One-Pager для покупателей</a></li>
-                        <li><a href="pdfs/concept.html">Концепция проекта</a></li>
-                        <li><a href="index.html#prototype">Прототип MVP</a></li>
-                    </ul>
-                </div>
-                <div class="footer__col">
-                    <h4 class="footer__heading">Контакты</h4>
-                    <ul>
-                        <li>Нарбаев Александр Ягмурович</li>
-                        <li>Основатель и гендиректор АО «НП «Опора»</li>
-                        <li><a href="tel:+79994523398">+7 999 452-33-98</a></li>
-                        <li><a href="mailto:alexander.narbayev@yandex.ru">alexander.narbayev@yandex.ru</a></li>
-                        <li><a href="#contact">Обратная связь</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <div class="footer__bottom">
-            <p>&copy; 2026 АО «НП «Опора». Все права защищены.</p>
-            <p class="footer__disclaimer">Проект находится на стадии Фазы 0 (пилот). Баллы являются скидкой на следующую покупку, а не денежной выплатой.</p>
-        </div>
-    </div>
-</footer>
-
+  </section>
 </main>
-
-<script src="assets/js/site.js" defer></script>
+<footer class="wrap end">
+  <a href="index.html" class="wordmark"><img src="assets/logo.svg" width="30" height="34" alt="">Опора</a>
+  <p>«Опора» служит рабочим названием до выбора торговой марки.</p>
+  <a href="documents.html">Материалы проекта</a>
+</footer>
 </body>
 </html>

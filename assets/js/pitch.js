@@ -30,6 +30,7 @@
       show(keys[event.key]);
     });
     dialog.addEventListener('close', () => open.focus());
+    if (new URLSearchParams(location.search).get('demo') === 'pitch') open.click();
   }
 
   const tabs = [...document.querySelectorAll('.proto-tab')];

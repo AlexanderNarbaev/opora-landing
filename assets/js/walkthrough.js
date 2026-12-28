@@ -106,5 +106,10 @@
   })
   reset.addEventListener('click', restart)
   restart()
+  if (new URLSearchParams(location.search).get('demo') === 'region') {
+    stage = 5
+    role = 'region'
+    render()
+  }
   root.hidden = false
 })()
