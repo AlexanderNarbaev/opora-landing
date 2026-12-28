@@ -36,7 +36,7 @@ cat > /tmp/landing-scenario.js << 'EOF'
 const scenarios = [
   // [wait-ms, click-selector, before-screenshot-tag]
   { 'wait': 500,  'click': null, 'tag': '01-hero' },
-  { 'wait': 1000, 'click': '.proto-chip[data-inn="7707083893"]', 'tag': '02-verify-sber' }, // клик "Сбер GOLD"
+  { 'wait': 1000, 'click': '.proto-chip[data-inn="7700000001"]', 'tag': '02-verify-cheese' },
   { 'wait': 2500, 'click': null, 'tag': '03-verify-result' }, // анимация проверки
   { 'wait': 800,  'click': '.proto-tab[data-tab="points"]', 'tag': '04-points-tab' },
   { 'wait': 500,  'click': '#pointsEarn', 'tag': '05-points-1p' },
@@ -60,7 +60,7 @@ import json
 
 frames = [
   {'wait': 500,  'click': None,                                 'tag': '01-hero'},
-  {'wait': 1000, 'click': '.proto-chip[data-inn="7707083893"]',  'tag': '02-verify-sber'},
+  {'wait': 1000, 'click': '.proto-chip[data-inn="7700000001"]',  'tag': '02-verify-cheese'},
   {'wait': 2500, 'click': None,                                  'tag': '03-verify-result'},
   {'wait': 800,  'click': '.proto-tab[data-tab="points"]',    'tag': '04-points-tab'},
   {'wait': 500,  'click': '#pointsEarn',                       'tag': '05-points-1p'},

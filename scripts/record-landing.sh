@@ -62,12 +62,12 @@ $BROWSER --headless --disable-gpu --no-sandbox --hide-scrollbars \
   --user-data-dir="$USER_DATA_DIR" \
   --window-size=$WIDTH,$HEIGHT \
   --virtual-time-budget=5000 \
-  --screenshot="$OUT_DIR/02-verify-sber.png" \
-  "$URL_BASE?demo=verify-sber" 2>/dev/null
-ls -la "$OUT_DIR/02-verify-sber.png" 2>/dev/null | awk '{print "  → "$5" bytes"}'
+  --screenshot="$OUT_DIR/02-verify-cheese.png" \
+  "$URL_BASE?demo=verify-cheese" 2>/dev/null
+ls -la "$OUT_DIR/02-verify-cheese.png" 2>/dev/null | awk '{print "  → "$5" bytes"}'
 
-# Снимок 3: таб Баллы (после 2 покупок)
-echo "[3/5] Таб Баллы (после покупок)"
+# Points after posting the sample receipt
+echo "[3/5] Баллы за учебный чек"
 $BROWSER --headless --disable-gpu --no-sandbox --hide-scrollbars \
   --disable-dev-shm-usage --disable-features=SingletonLock \
   --user-data-dir="$USER_DATA_DIR" \

@@ -116,7 +116,7 @@
   <section class="wrap block" id="prototype">
     <span class="eyebrow">Интерактивный прототип</span>
     <h2>Проверка бренда и баллы</h2>
-    <p class="demo-note">В прототипе используются учебные данные. Он не обращается к госреестрам и не проводит платежи. Названия компаний служат примерами. Их участие в пилоте не подтверждено.</p>
+    <p class="demo-note">Выберите производителя и посчитайте баллы или разберите чек с товарами двух брендов. Все карточки вымышлены. Этот пример работает без связи с госреестрами и банками.</p>
     <noscript>Для интерактивных примеров включите JavaScript.</noscript>
     <div class="proto-tabs" role="tablist" aria-label="Сценарии прототипа">
       <button class="proto-tab proto-tab--active" id="tab-verify" data-tab="verify" aria-controls="proto-verify" role="tab" aria-selected="true">
@@ -139,17 +139,17 @@
           <h3 class="proto-panel__title">Найдите производителя</h3>
           <p class="proto-panel__hint">Выберите пример или введите название из учебного каталога.</p>
           <div class="proto-form">
-            <input type="text" class="proto-input__field" id="verifyInput" aria-label="ИНН или название бренда" placeholder="Например: 7707083893 или Сбер" autocomplete="off" />
+            <input type="text" class="proto-input__field" id="verifyInput" aria-label="ИНН или название бренда" placeholder="Сыры на Дону или 7700000001" autocomplete="off" />
             <button class="proto-btn proto-btn--primary" id="verifyBtn">Проверить</button>
             <div class="proto-suggest" id="verifySuggest" hidden></div>
           </div>
           <div class="proto-examples">
-            <span class="proto-examples__label">Примеры:</span>
-            <button class="proto-chip" data-inn="7707083893" data-name="Сбер">Сбер</button>
-            <button class="proto-chip" data-inn="7728168971" data-name="Вкусно — и точка">Вкусно — и точка</button>
-            <button class="proto-chip" data-inn="9999000007" data-name="Ивантеевская">Ивантеевская</button>
-            <button class="proto-chip" data-inn="9999000004" data-name="Павлово-Посадский">Павлово-Посадский</button>
-            <button class="proto-chip" data-inn="9999100004" data-name="Тульский">Тульский пряник</button>
+            <span class="proto-examples__label">Примеры</span>
+            <button class="proto-chip" data-inn="7700000001">Сыры на Дону</button>
+            <button class="proto-chip" data-inn="7700000002">Пекарня у Дона</button>
+            <button class="proto-chip" data-inn="9999000007">Ивантеевский трикотаж</button>
+            <button class="proto-chip" data-inn="9999000004">Узоры Посада</button>
+            <button class="proto-chip" data-inn="9999100004">Тульский пряник</button>
           </div>
         </div>
 
@@ -161,74 +161,45 @@
         </div>
       </div>
 
-      <div class="proto-steps" id="verifySteps" hidden>
-        <div class="proto-step" data-step="gis">
-          <span class="proto-step__icon">1</span>
-          <span class="proto-step__label">ГИСП. Сведения о производстве</span>
-          <span class="proto-step__status">Ожидание</span>
-        </div>
-        <div class="proto-step" data-step="fns">
-          <span class="proto-step__icon">2</span>
-          <span class="proto-step__label">ФНС - проверка ИНН и статуса юрлица</span>
-          <span class="proto-step__status">Ожидание</span>
-        </div>
-        <div class="proto-step" data-step="mark">
-          <span class="proto-step__icon">3</span>
-          <span class="proto-step__label">Честный знак - система маркировки</span>
-          <span class="proto-step__status">Ожидание</span>
-        </div>
-        <div class="proto-step" data-step="grade">
-          <span class="proto-step__icon">★</span>
-          <span class="proto-step__label">Уровень локализации</span>
-          <span class="proto-step__status">Ожидание</span>
-        </div>
-      </div>
     </div>
 
     <div class="proto-panel" id="proto-points" aria-labelledby="tab-points" role="tabpanel" hidden>
-      <div class="proto-grid">
-        <div class="proto-wallet">
-          <h3 class="proto-panel__title">Кошелёк покупателя</h3>
-          <p class="proto-panel__hint">Начислите баллы за условную покупку и посмотрите, как изменится баланс.</p>
-
-          <div class="proto-balance">
-            <div class="proto-balance__label">Ваш баланс</div>
-            <div class="proto-balance__value" id="pointsBalance" aria-live="polite">0</div>
-            <div class="proto-balance__unit">баллов</div>
+      <div class="receipt-grid">
+        <div class="receipt-ticket">
+          <h3 class="proto-panel__title">Учебный чек</h3>
+          <label for="receiptBrand">Состав покупки</label>
+          <select id="receiptBrand">
+            <option value="basket">Сыр, две буханки и пакет</option>
+          </select>
+          <div id="amountEdit" hidden>
+            <label for="purchaseAmount">Сумма в рублях</label>
+            <input type="number" inputmode="numeric" id="purchaseAmount" min="1" max="999999" step="1" value="400" required>
           </div>
-
-          <div class="proto-actions">
-            <button class="proto-btn proto-btn--primary" id="pointsEarn">
-              Покупка на 1 500 ₽
-            </button>
-            <button class="proto-btn proto-btn--secondary" id="pointsSpend">
-              Потратить 100 баллов
-            </button>
-          </div>
-
-          <div class="proto-stats">
-            <div class="proto-stat">
-              <div class="proto-stat__value" id="statEarned">0</div>
-              <div class="proto-stat__label">Заработано</div>
-            </div>
-            <div class="proto-stat">
-              <div class="proto-stat__value" id="statSpent">0</div>
-              <div class="proto-stat__label">Потрачено</div>
-            </div>
-            <div class="proto-stat">
-              <div class="proto-stat__value" id="statCashback">0 ₽</div>
-              <div class="proto-stat__label">Кешбэк</div>
-            </div>
+          <div id="receiptItems"></div>
+          <div class="receipt-total"><span id="receiptTotal"></span><strong id="receiptPoints"></strong></div>
+          <p class="receipt-rule">Баллы начисляем от 100 ₽ у одного производителя в чеке. Дробную часть отбрасываем.</p>
+          <button id="pointsEarn" class="proto-btn proto-btn--primary">Добавить чек</button>
+          <div class="receipt-actions">
+            <button id="returnBread" hidden>Вернуть одну буханку</button>
+            <button id="returnAll" hidden>Вернуть всё</button>
           </div>
         </div>
-
-        <div class="proto-feed">
-          <h3 class="proto-panel__title">Лента операций</h3>
-          <div class="proto-feed__list" id="pointsFeed">
-            <div class="proto-feed__item proto-feed__item--empty">
-              Здесь появятся ваши начисления и списания
-            </div>
+        <div class="receipt-wallet">
+          <div class="receipt-head">
+            <h3 class="proto-panel__title">Кошелёк покупателя</h3>
+            <button id="walletReset">Начать заново</button>
           </div>
+          <div class="wallet-balance">
+            <span>Доступно баллов</span>
+            <strong id="pointsBalance">0</strong>
+            <span id="pointsDebt" hidden></span>
+          </div>
+          <p id="walletMessage" role="status" aria-atomic="true"></p>
+          <button id="pointsSpend" class="proto-btn proto-btn--secondary" disabled>Заказать награду за 10 баллов</button>
+          <button id="cancelReward" class="proto-btn proto-btn--secondary" hidden>Отменить заказ награды</button>
+          <h4>История операций</h4>
+          <ol id="pointsFeed"></ol>
+          <p id="emptyFeed">Добавьте чек, чтобы увидеть первое начисление.</p>
         </div>
       </div>
     </div>
@@ -236,15 +207,15 @@
     <div class="proto-panel" id="proto-catalog" aria-labelledby="tab-catalog" role="tabpanel" hidden>
       <div class="catalog-block">
         <h3 class="proto-panel__title">Учебный каталог</h3>
-        <p class="proto-panel__hint">Найдите пример по названию, региону или отрасли. Выберите карточку, чтобы увидеть ход проверки.</p>
-        <input type="search" id="catalogSearch" aria-label="Поиск в учебном каталоге" class="catalog-search" placeholder="Поиск: название, ИНН, отрасль, регион…" autocomplete="off" />
+        <p class="proto-panel__hint">Найдите пример по названию, региону или отрасли. Откройте карточку, чтобы узнать ставку и посчитать баллы.</p>
+        <input type="search" id="catalogSearch" aria-label="Поиск в учебном каталоге" class="catalog-search" placeholder="Название, ИНН, отрасль, регион" autocomplete="off" />
         <div class="proto-filterbar" id="catalogFilter">
           <button class="proto-filter proto-filter--active" data-grade-filter="all">Все</button>
           <button class="proto-filter" data-grade-filter="gold">Золото</button>
           <button class="proto-filter" data-grade-filter="silver">Серебро</button>
           <button class="proto-filter" data-grade-filter="bronze">Бронза</button>
         </div>
-        <div class="catalog-grid" id="catalogGrid">Загрузка…</div>
+        <div class="catalog-grid" id="catalogGrid"></div>
       </div>
     </div>
   </section>
