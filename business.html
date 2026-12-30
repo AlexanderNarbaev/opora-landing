@@ -66,7 +66,7 @@
       <div>
         <span class="eyebrow">Кооперация · Учебный пример</span>
         <h2 id="shipmentHeading">Первая поставка в магазин</h2>
-        <p>Сыроварня и магазин уже договорились. Отправьте партию и укажите, сколько упаковок принял магазин.</p>
+        <p>Сыроварня и магазин уже договорились. Отправьте партию, укажите количество при приёмке и сверьте его с накладной.</p>
       </div>
       <button type="button" id="batchReset" class="action ghost" hidden>Сначала</button>
     </div>
@@ -79,6 +79,12 @@
           <div><dt>Приняли</dt><dd id="batchIn">—</dd></div>
           <div><dt>Разница</dt><dd id="batchDelta">—</dd></div>
         </dl>
+        <div class="batch-paper" id="batchSlip" hidden>
+          <div><span>Экземпляр магазина</span><span>27.12.2026</span></div>
+          <strong>Накладная № 0024</strong>
+          <div><span>Сыр · партия 1</span><b>24 уп.</b></div>
+        </div>
+        <p id="noteHistory" hidden></p>
       </div>
       <div class="batch-desk">
         <div role="status" aria-atomic="true">
@@ -92,11 +98,26 @@
           </label>
           <button type="submit" class="action" id="batchAction"></button>
         </form>
+        <button type="button" id="batchCheck" class="action" hidden>Сверить накладную</button>
+        <form id="noteForm" autocomplete="off" hidden>
+          <div class="batch-fields">
+            <label>Номер
+              <input aria-label="Номер накладной" id="noteNumber" inputmode="numeric" maxlength="8" required pattern="[0-9]{1,8}" value="0024">
+            </label>
+            <label>Упаковки
+              <input id="noteQuantity" type="number" inputmode="numeric" min="1" max="1000000" required value="24">
+            </label>
+          </div>
+          <button type="submit" class="action" id="noteCompare">Сравнить записи</button>
+        </form>
+        <button type="button" id="notePropose" class="action" hidden>Предложить исправление</button>
+        <button type="button" id="noteApprove" class="action" hidden>Согласовать 24 упаковки</button>
+        <button type="button" id="noteDecline" hidden>Оставить прежнее количество</button>
         <button type="button" id="batchCancel" hidden>Отменить от имени сыроварни</button>
       </div>
     </div>
     <noscript><p>Для интерактивного примера включите JavaScript. Если магазин принял 22 упаковки из 24, поставщик увидит расхождение и сможет подтвердить количество после сверки.</p></noscript>
-    <p class="lab-foot">Пример работает на вашем устройстве. Количество указывают сами участники. Оплату и накладные они проверяют отдельно.</p>
+    <p class="lab-foot">Пример работает на вашем устройстве. Все реквизиты учебные. Введите только данные из примера. Совпадение записей не подтверждает подлинность документа и оплату.</p>
   </section>
   <section id="value" class="reading">
     <div class="wrap block split">
