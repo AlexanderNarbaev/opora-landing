@@ -25,7 +25,7 @@
       <li><a href="citizen.html" aria-current="page">Покупателям</a></li>
       <li><a href="government.html">Регионам</a></li>
       <li><a href="investor.html">Инвесторам</a></li>
-      <li><a href="documents.html">Документы</a></li>
+      <li><a href="documents.html">Участие</a></li>
     </ul>
     <a class="action talk" href="#contact">Связаться</a>
   </div>
@@ -39,7 +39,7 @@
         <p>Проверьте, кто сделал сыр, а затем добавьте учебный чек. В кошельке видно, сколько баллов принесли продукты и что изменится при возврате.</p>
         <div class="actions">
           <a id="tryExample" href="index.html?demo=points#proto-points" class="action primary">Разобрать чек</a>
-          <a href="#docs" class="action ghost">К материалам</a>
+          <a href="#docs" class="action ghost">Как участвовать</a>
         </div>
       </div>
       <div class="sample">
@@ -70,7 +70,7 @@
   </section>
   <section id="manifest" class="band">
     <div class="wrap block split">
-      <div><span class="eyebrow">Выбор покупателя</span><h2>Что узнают другие</h2><p>В учебном примере используются вымышленные покупки. Для показа не нужны ваши чеки и контакты.</p>
+      <div><span class="eyebrow">Выбор покупателя</span><h2>Что узнают другие</h2><p>В учебном примере используются вымышленные покупки. Ваши чеки и контакты не нужны.</p>
         <a hidden href="#data-choice" id="tryData" class="text-link">Попробовать пример</a>
       </div>
       <div class="explain">
@@ -84,7 +84,7 @@
     <div>
       <span class="eyebrow">Учебный пример</span>
       <h2 id="choice-title">Баллы за данные</h2>
-      <p>Сыроварня хочет узнать, сколько покупателей вернулись за покупками в феврале. Три человека уже согласились участвовать. Решите, включать ли ваш ответ.</p>
+      <p>Сыроварня изучает повторные визиты в магазин. Здесь учитываются покупки любых товаров в разные дни февраля. Три человека уже согласились участвовать. Решите, включать ли ваш ответ.</p>
       <div class="trial-preview">
         <h3>Что можно узнать по вашим чекам</h3>
         <div class="trial-days">
@@ -108,7 +108,7 @@
         </label>
         <label>
           <input type="checkbox" id="shareTotals" autocomplete="off">
-          <span><b>Платная передача статистики</b>Разрешить учесть мой ответ в одном заказе сыроварни. За участие мне полагается 50 баллов.</span>
+          <span><b>Платная передача статистики</b>Разрешить учесть мой ответ в одном заказе сыроварни. В этом примере я получу 50 учебных баллов.</span>
         </label>
       </fieldset>
       <div class="choice-result">
@@ -134,14 +134,14 @@
   </section>
   <section class="wrap block split" id="docs">
     <div>
-      <span class="eyebrow">Библиотека проекта</span>
-      <h2>Материалы для встречи</h2>
-      <p>По названию открывается веб-версия. Кнопка PDF откроет файл для печати. В ранних материалах встречаются другие сроки и условия. Актуальный план собран на <a class="text-link" href="index.html#phase0">странице пилота</a>.</p>
+      <span class="eyebrow">Участие в пилоте</span>
+      <h2>Где вы покупаете местные продукты?</h2>
+      <p>Предложите марку или магазин для пилота. Достаточно названия и города. Присылать чек, данные карты или паспорт не нужно.</p>
     </div>
     <ul class="reading-list">
-        <li><a href="pdfs/one-pager-citizen.html">Для покупателя</a><a class="format" href="pdfs/pdf/one-pager-citizen.pdf" aria-label="PDF. Для покупателя">PDF</a></li>
-        <li><a href="pdfs/one-pager.html">Проект на одной странице</a><a class="format" href="pdfs/pdf/one-pager.pdf" aria-label="PDF. Проект на одной странице">PDF</a></li>
-        <li><a href="pdfs/concept.html">Концепция платформы</a><a class="format" href="pdfs/pdf/concept.pdf" aria-label="PDF. Концепция платформы">PDF</a></li>
+        <li><a href="business.html">Как производитель попадает на витрину</a></li>
+        <li><a href="#data-choice">Как учитывают мой ответ</a></li>
+        <li><a href="#contact">Предложить магазин</a></li>
     </ul>
   </section>
   <section id="contact" class="band">
@@ -157,7 +157,7 @@
           <a href="tel:+79994523398">+7 999 452-33-98</a>
         </address>
       </div>
-      <form class="contact__form js-mailto-form" id="contactForm">
+      <form class="contact__form js-mailto-form" id="contactForm" hidden>
           <div class="form-group">
               <label for="name" class="form-label">Имя</label>
               <input type="text" id="name" name="name" class="form-input" placeholder="Ваше имя" required autocomplete="name">
@@ -193,7 +193,7 @@
 <footer class="wrap end">
   <a href="index.html" class="wordmark"><img src="assets/logo.svg" width="30" height="34" alt="">Опора</a>
   <p>«Опора» служит рабочим названием до выбора торговой марки.</p>
-  <a href="documents.html">Материалы проекта</a>
+  <a href="documents.html">Условия пилота</a>
 </footer>
 </body>
 </html>

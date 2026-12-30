@@ -280,5 +280,6 @@
 
             window.location.href = mailto;
         });
+        form.hidden = false;
     });
 })();

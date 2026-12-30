@@ -36,8 +36,24 @@ jobs:
         env:
           JEKYLL_ENV: production
 
+      - name: Select public pages and prototype resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p public/assets/{css,images,js}
+          cd _site
+          cmp assets/css/compiled.css assets/css/pilot.css
+          for file in index.html business.html citizen.html government.html investor.html documents.html style.css robots.txt sitemap.xml assets/logo.svg assets/css/pilot.css assets/images/pilot-town.svg assets/js/{first-order,prototype,publication,shipments,site,walkthrough}.js; do
+            test -f "$file" && test -s "$file" && test ! -L "$file" || exit 1
+            cp "$file" "../public/$file"
+          done
+          if grep -Eriq 'pdfs/|demo=pitch|<dialog id="pitch"|opora\.digital|/AGENTS' ../public; then exit 1; fi
+          test "$(find ../public -type f | wc -l)" -eq 18
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
 
   deploy:
     environment:

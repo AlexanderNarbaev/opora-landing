@@ -25,7 +25,7 @@
       <li><a href="citizen.html">Покупателям</a></li>
       <li><a href="government.html">Регионам</a></li>
       <li><a href="investor.html" aria-current="page">Инвесторам</a></li>
-      <li><a href="documents.html">Документы</a></li>
+      <li><a href="documents.html">Участие</a></li>
     </ul>
     <a class="action talk" href="#contact">Связаться</a>
   </div>
@@ -38,7 +38,7 @@
         <h1>Сколько стоит <em>повторная покупка</em></h1>
         <p>Сыроварня хочет привлечь постоянных покупателей. Окупятся ли баллы, если человек вернётся за её продукцией? Предлагаем проверить это вместе с производителями и магазинами.</p>
         <div class="actions">
-          <a id="tryExample" href="index.html?demo=pitch#hero" class="action primary">Открыть презентацию</a>
+          <a id="tryExample" href="#phase0" class="action primary">Условия пилота</a>
           <a href="#repeat" class="action ghost">Посчитать на примере</a>
         </div>
       </div>
@@ -160,6 +160,7 @@
     <div class="wrap block split">
       <div><span class="eyebrow">Первый этап</span><h2>Как оценим результат</h2><p>Ищем финансирование на весь срок пилота. До старта нужно набрать команду, договориться с производителями и поставщиками данных, согласовать порядок выплат.</p></div>
       <div class="explain">
+        <div id="pilot-budget"><h3>Почему нужно больше 100 млн ₽</h3><p>В базовой смете на 18 месяцев расходы составляют 79,96 млн ₽ без оплаты работы основателя. Если заложить на неё по 1,2 млн ₽ в месяц с первого месяца, расходы вырастут на 21,6 млн ₽ до 101,56 млн ₽. При финансировании в 105 млн ₽ останется 3,44 млн ₽ резерва. Это расчётный пример. Средства пока ищем.</p></div>
         <div id="economics"><h3>Экономика одного бренда</h3><p>Сравним долю повторных покупок в группах с баллами и без них. Из дополнительной маржи вычтем расходы на баллы и привлечение покупателей. Отдельно учтём возвраты.</p></div>
         <div id="first-demand">
           <h3>Как быстро приходит первый заказ</h3>
@@ -175,38 +176,39 @@
   <section class="band" id="market">
     <div class="wrap block split">
       <div>
-        <span class="eyebrow">Прогноз на десять лет</span>
+        <span class="eyebrow">Цели на десять лет</span>
         <h2>От чего зависит расчёт</h2>
         <p>В базовом сценарии производители продолжают участвовать после пилота и финансируют баллы. Пока неизвестно, сколько брендов останется и сколько будет стоить привлечение покупателя.</p>
         <h3 id="scenarios">Если спрос окажется ниже</h3>
-        <p>В модели восемь сценариев. В базовом варианте расчётный срок окупаемости составляет пять лет. При сочетании неблагоприятных факторов в сценарии G чистая приведённая стоимость уходит в минус.</p>
-        <a class="text-link" href="pdfs/financial-model.html">Сравнить сценарии модели</a>
+        <p>В двух из восьми сценариев модели чистая приведённая стоимость отрицательна. Срок окупаемости пока не подтверждён.</p>
+        <h3>Откуда взялись ориентиры</h3>
+        <p>Оценка рынка предполагает 6,3 млн компаний и 200 тыс. ₽ расходов в год на каждую. Произведение даёт 1,26 трлн ₽. Спрос на саму платформу предстоит измерить.</p>
+        <p>При доходе 1 800 ₽ за время работы с клиентом и расходах 200 ₽ на его привлечение отношение равно 9. Если привлечение стоит 500 ₽, оно снижается до 3,6.</p>
       </div>
     <div class="model" id="metrics">
-      <h3>Расчёты для всей платформы</h3>
+      <h3>Ориентиры для всей платформы</h3>
       <dl>
         <div><dt>Бюджет за пять лет</dt><dd>от 10 до 12,5 млрд руб.</dd></div>
-        <div><dt>Чистая приведённая стоимость (NPV)</dt><dd>2,8 млрд руб.</dd></div>
-        <div><dt>Внутренняя норма доходности (IRR)</dt><dd>28%</dd></div>
-        <div><dt>Стоимость капитала (WACC)</dt><dd>20%</dd></div>
+        <div><dt>Целевая NPV за 10 лет</dt><dd>2,8 млрд руб.</dd></div>
+        <div><dt>Целевая доходность (IRR)</dt><dd>28%</dd></div>
+        <div><dt>Принятая стоимость капитала (WACC)</dt><dd>20%</dd></div>
         <div><dt>Доход от клиента к затратам на привлечение (LTV/CAC)</dt><dd>9×</dd></div>
         <div><dt>Потенциальный рынок (TAM)</dt><dd>1,26 трлн руб.</dd></div>
       </dl>
-      <p>Прогноз основан на базовом сценарии финансовой модели v4.5. Фактическая доходность пока неизвестна.</p>
+      <p>NPV и IRR остаются целями. Для проверки нужен единый прогноз денежных потоков на десять лет. Доходность не гарантирована.</p>
     </div>
     </div>
   </section>
   <section class="wrap block split" id="docs">
     <div>
-      <span class="eyebrow">Библиотека проекта</span>
-      <h2>Материалы для встречи</h2>
-      <p>По названию открывается веб-версия. Кнопка PDF откроет файл для печати. В ранних материалах встречаются другие сроки и условия. Актуальный план собран на <a class="text-link" href="index.html#phase0">странице пилота</a>.</p>
+      <span class="eyebrow">Участие в пилоте</span>
+      <h2>Что проверить до вложений</h2>
+      <p>Сначала нужны договор о финансировании, график траншей и условия доступа к данным. По итогам пилота сопоставим расходы на подключение брендов с маржой от дополнительных продаж.</p>
     </div>
     <ul class="reading-list">
-        <li><a href="pdfs/one-pager-investor.html">Для инвестора</a><a class="format" href="pdfs/pdf/one-pager-investor.pdf" aria-label="PDF. Для инвестора">PDF</a></li>
-        <li><a href="pdfs/investor-memo.html">Инвестиционный меморандум</a><a class="format" href="pdfs/pdf/investor-memo.pdf" aria-label="PDF. Инвестиционный меморандум">PDF</a></li>
-        <li><a href="pdfs/financial-model.html">Финансовая модель</a><a class="format" href="pdfs/pdf/financial-model.pdf" aria-label="PDF. Финансовая модель">PDF</a></li>
-        <li><a href="pdfs/concept.html">Концепция платформы</a><a class="format" href="pdfs/pdf/concept.pdf" aria-label="PDF. Концепция платформы">PDF</a></li>
+        <li><a href="#repeat">Как меняется маржа</a></li>
+        <li><a href="government.html">Как регион считает повторные покупки</a></li>
+        <li><a href="#contact">Обсудить финансирование</a></li>
     </ul>
   </section>
   <section id="contact" class="band">
@@ -222,7 +224,7 @@
           <a href="tel:+79994523398">+7 999 452-33-98</a>
         </address>
       </div>
-      <form class="contact__form js-mailto-form" id="contactForm">
+      <form class="contact__form js-mailto-form" id="contactForm" hidden>
           <div class="form-group">
               <label for="name" class="form-label">Имя</label>
               <input type="text" id="name" name="name" class="form-input" placeholder="Ваше имя" required autocomplete="name">
@@ -258,7 +260,7 @@
 <footer class="wrap end">
   <a href="index.html" class="wordmark"><img src="assets/logo.svg" width="30" height="34" alt="">Опора</a>
   <p>«Опора» служит рабочим названием до выбора торговой марки.</p>
-  <a href="documents.html">Материалы проекта</a>
+  <a href="documents.html">Условия пилота</a>
 </footer>
 </body>
 </html>

@@ -114,7 +114,6 @@ html:has(#issueMonth:target), html:has(#data-choice:target) { scroll-behavior: a
   }
 
 }
-html:has(#pitch[open]) { overflow: hidden; }
 @media (max-width: 1070px) {
   .pilot {
     .wrap { width: 91%; }
@@ -927,5 +926,3 @@ html:has(#pitch[open]) { overflow: hidden; }
     }
   }
 }
-
-@import 'pitch';

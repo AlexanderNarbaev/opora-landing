@@ -89,6 +89,16 @@
     if (focus || location.hash.startsWith('#proto-')) history.replaceState(null, '', '#proto-' + target)
     window.dispatchEvent(new CustomEvent('opora:tabchange', { detail: { tab: target } }))
   }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('keydown', event => {
+      const keys = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1 };
+      if (!Object.hasOwn(keys, event.key)) return;
+      event.preventDefault();
+      const target = tabs[(keys[event.key] + tabs.length) % tabs.length];
+      target.focus();
+      target.click();
+    });
+  });
   tabs.forEach(tab => tab.addEventListener('click', () => activate(tab.dataset.tab, true)))
   activate(tabs.find(tab => '#proto-' + tab.dataset.tab === location.hash)?.dataset.tab || 'verify')
 
