@@ -53,7 +53,7 @@ $rule: #cfdde6;
     p { font-size: clamp(17px, 1.38vw, 20px); line-height: 1.57; max-width: 29em; }
   }
   .town { display: block; width: 114%; max-width: none; margin: 0 -9% -9% -5%; height: auto; }
-  .eyebrow, #pitch article span {
+  .eyebrow {
     font-size: .8rem; letter-spacing: .11em; text-transform: uppercase; font-weight: 700; color: $accent;
   }
   .progress { display: inline-flex; align-items: center; gap: 11px; }
@@ -108,18 +108,7 @@ $rule: #cfdde6;
     p { max-width: 520px; }
     a:last-child { text-decoration: underline; }
   }
-  #pitch {
-    margin: auto; width: 94vw; max-width: 1280px; max-height: 94dvh; padding: clamp(20px, 4vw, 60px);
-    border: 0; border-radius: 20px; color: $ink; background: #f4fafa url('../images/pilot-town.svg') no-repeat 98% center;
-    background-size: 40% auto;
-    &::backdrop { background: rgba(13,31,64,.8); }
-    header, .pitch-controls { display: flex; align-items: center; justify-content: space-between; }
-    article { padding: 6vh 0; min-height: 49vh; width: 60%; }
-    h2 { font-size: clamp(36px, 4.4vw, 68px); }
-    p { font-size: clamp(18px, 1.8vw, 28px); margin-top: 18px; max-width: 34em; line-height: 1.38; }
-    button { border: 0; background: $ink; color: white; padding: 11px 21px; border-radius: 9px; }
-    #closePitch { background: transparent; color: $ink; padding-right: 0; }
-  }
+
 }
 html:has(#pitch[open]) { overflow: hidden; }
 @media (max-width: 1070px) {
@@ -185,12 +174,7 @@ html:has(#pitch[open]) { overflow: hidden; }
     .proto-form input { flex-basis: 100%; }
     .catalog-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
     .end { gap: 16px; }
-    #pitch {
-      background-image: none;
-      article { width: 100%; }
-      p { overflow-wrap: anywhere; }
-      h2 { font-size: clamp(26px, 7vw, 42px); }
-    }
+
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -697,3 +681,5 @@ html:has(#pitch[open]) { overflow: hidden; }
   #grades th:last-child, #grades td:last-child { text-align: right; }
   #grades .cheese-rate { background: #def6ef; color: #0a5e57; font-weight: 700; }
 }
+
+@import 'pitch';

@@ -310,15 +310,99 @@
   <a href="documents.html">Материалы проекта</a>
 </footer>
 <dialog id="pitch" aria-label="Презентация проекта">
-  <header><strong>Опора</strong><button id="closePitch" aria-label="Закрыть презентацию">Закрыть</button></header>
-  <div aria-live="polite">
-    <article><span>Идея</span><h2>Местные бренды ближе к покупателю</h2><p>Пекарня ищет магазины, готовые каждое утро брать свежий хлеб. Покупатель хочет знать, кто его испёк. На платформе можно будет найти партнёра и проверить производителя.</p></article>
-    <article hidden><span>Пример</span><h2>Хлеб из местной пекарни</h2><p>Пекарня указывает место производства. После проверки покупатель видит регион и долю локализации. За покупку по чеку он получает баллы.</p></article>
-    <article hidden><span>Участники</span><h2>Какие данные получит регион</h2><p>Центр поддержки увидит, сколько человек за месяц покупали товары одного бренда в разные дни. В сводке нет имён покупателей и сумм продаж.</p></article>
-    <article hidden><span>Цели пилота</span><h2>50 брендов и 10 000 регистраций</h2><p>За 12-18 месяцев хотим выяснить, как часто люди возвращаются к производителю и сколько ему стоит повторная покупка.</p></article>
-    <article hidden><span>Партнёрство</span><h2>Ищем партнёров для пилота</h2><p>Бюджет пилота превышает 100 млн руб. Обсудим финансирование, участие производителей и площадки в регионах.</p><p>Нарбаев Александр Ягмурович<br>alexander.narbayev@yandex.ru<br>+7 999 452-33-98</p></article>
+  <header>
+    <strong class="pitch-logo"><img src="assets/logo.svg" width="27" height="31" alt="">Опора</strong>
+    <button type="button" id="printPitch" aria-label="Печать">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1"/></svg>Печать
+    </button>
+    <button type="button" id="closePitch" aria-label="Закрыть презентацию" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+    </button>
+  </header>
+  <div class="pitch-deck" aria-live="polite" aria-atomic="true" tabindex="0" aria-label="Слайды">
+    <article class="pitch-slide pitch-start">
+      <div class="pitch-copy">
+        <span class="pitch-label">Готовим пилот</span>
+        <h2>Местные бренды <em>ближе к покупателю</em></h2>
+        <p>Сыроварня ищет магазин для сбыта. Покупатель хочет знать, где сделали сыр.</p>
+        <p>В прототипе можно проверить производителя и договориться о первой поставке.</p>
+      </div>
+      <img class="pitch-town" src="assets/images/pilot-town.svg" width="640" height="516" alt="Местный производитель, покупатель и город">
+    </article>
+    <article class="pitch-slide" hidden>
+      <div class="pitch-copy">
+        <span class="pitch-label">Покупатель · Учебный пример</span>
+        <h2>Где сделали <em>этот сыр?</em></h2>
+        <p>По коду на ценнике покупатель видит, где делают сыр и прошла ли сыроварня проверку.</p>
+        <p>За покупку по чеку он получает баллы. При возврате сыра эти баллы спишутся.</p>
+      </div>
+      <figure class="pitch-ticket">
+        <figcaption>Сыры на Дону</figcaption>
+        <div class="pitch-item">
+          <svg viewBox="0 0 98 73" aria-hidden="true">
+            <path d="M7 40 62 9Q85 15 91 30L7 40Z" fill="#ffdf86" stroke="#bd6313" stroke-width="3" stroke-linejoin="round"/>
+            <path d="m7 40 84-10v27L7 66Z" fill="#f8b84d" stroke="#bd6313" stroke-width="3" stroke-linejoin="round"/>
+            <g fill="#d57a2c"><circle cx="35" cy="52" r="5"/><circle cx="76" cy="42" r="6"/><circle cx="58" cy="22" r="4"/><circle cx="57" cy="53" r="3"/></g>
+          </svg>
+          <strong>Фермерский сыр</strong>
+        </div>
+        <p>Сумма чека <b>400 ₽</b></p>
+        <p>Ставка в примере <b>5%</b></p>
+        <div class="pitch-credit">Начислено <strong>20 баллов</strong></div>
+      </figure>
+    </article>
+    <article class="pitch-slide" hidden>
+      <div class="pitch-copy">
+        <span class="pitch-label">Регион · Учебный пример</span>
+        <h2>Сколько покупателей <em>вернулись?</em></h2>
+        <p>Центр поддержки учитывает покупки у одного бренда в разные дни месяца. Два чека за один день считаются одним визитом.</p>
+        <p>В сводке нет имён покупателей и выручки магазина.</p>
+      </div>
+      <figure class="pitch-report">
+        <figcaption>Сводка за месяц</figcaption>
+        <div class="pitch-people" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <strong>2 из 4</strong>
+        <p>покупателей вернулись за товарами того же бренда</p>
+      </figure>
+    </article>
+    <article class="pitch-slide" hidden>
+      <div class="pitch-copy">
+        <span class="pitch-label">Инвестор · Цели пилота</span>
+        <h2>Сколько стоит <em>повторная покупка?</em></h2>
+        <p>Сравним, как часто возвращаются покупатели с баллами и без них. Производитель сопоставит дополнительные продажи с расходами на программу.</p>
+        <p>На пилот нужно <b>более 100 млн ₽</b>.</p>
+      </div>
+      <dl class="pitch-goals">
+        <div><dt>проверенных брендов</dt><dd>от 50</dd></div>
+        <div><dt>регистраций</dt><dd>от 10 000</dd></div>
+        <div><dt>месяцев на пилот</dt><dd>от 12 до 18</dd></div>
+      </dl>
+    </article>
+    <article class="pitch-slide" hidden>
+      <div class="pitch-copy">
+        <span class="pitch-label">Приглашение к участию</span>
+        <h2>Ищем партнёров <em>для пилота</em></h2>
+        <ul class="pitch-ask">
+          <li><b>С производителем и магазином</b> выберем товар для первой поставки.</li>
+          <li><b>С регионом</b> определим, как оценить пользу для местного бизнеса.</li>
+          <li><b>С инвестором</b> обсудим бюджет и условия следующего этапа.</li>
+        </ul>
+      </div>
+      <div class="pitch-contact">
+        <p>Основатель проекта</p>
+        <strong>Нарбаев Александр Ягмурович</strong>
+        <a href="mailto:alexander.narbayev@yandex.ru">alexander.narbayev@yandex.ru</a>
+        <a href="tel:+79994523398">+7 999 452-33-98</a>
+      </div>
+    </article>
   </div>
-  <div class="pitch-controls"><button id="previous">Назад</button><span id="counter"></span><button id="next">Далее</button></div>
+  <footer class="pitch-controls">
+    <button type="button" id="previous" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    <span id="counter"></span>
+    <button type="button" id="next" aria-label="Далее"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <div class="pitch-chapters" role="group" aria-label="Перейти к слайду"></div>
+    <button type="button" id="pitchDemo">К покупке <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button>
+  </footer>
 </dialog>
 </body>
 </html>
