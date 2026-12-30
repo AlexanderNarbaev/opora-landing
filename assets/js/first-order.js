@@ -6,6 +6,7 @@
   const paused = byId('bakerPaused')
   const next = byId('bakerNext')
   const other = byId('bakerOther')
+  const contact = byId('bakerContact')
   const reset = byId('bakerReset')
   const filters = byId('bakerSearch')
   const region = byId('bakerRegion')
@@ -52,6 +53,26 @@
       help: 'Пекарь ещё не принял заказ. В истории останется запись без чека.'
     },
     accepted: {
+      status: 'Заказ принят', role: 'Покупатель', title: 'Как забрать булочки?',
+      help: 'Предложите обменяться почтой. Адреса откроются только с согласия обоих участников и только по этому заказу.',
+      action: 'Предложить обмен', to: 'invited', alternative: 'Уже договорились', back: 'paid'
+    },
+    invited: {
+      status: 'Заказ принят', role: 'Пекарь', title: 'Открыть почту?',
+      help: 'Покупатель согласен. Обмен действует до 48 часов с его запроса. Отказ не отменит заказ.',
+      action: 'Разрешить обмен', to: 'shared', alternative: 'Отказаться от обмена', back: 'refused'
+    },
+    shared: {
+      status: 'Заказ принят', role: 'Покупатель', title: 'Оба участника согласились',
+      help: 'Уточните место и время. Адрес вымышленный. Отзыв не удалит сохранённые копии.',
+      action: 'Договорились', to: 'paid', alternative: 'Отозвать согласие', back: 'refused'
+    },
+    refused: {
+      status: 'Заказ принят', role: 'Пекарь', title: 'Обмен закрыт',
+      help: 'Почта скрыта, заказ на 400 ₽ сохранился. Предположим, вы договорились о выдаче лично, а покупатель уже забрал и оплатил булочки.',
+      action: 'Запросить чек', to: 'lost', check: true
+    },
+    paid: {
       status: 'Заказ принят', role: 'Пекарь', title: 'Покупатель забрал булочки',
       help: 'Предположим, покупатель уже заплатил вам напрямую. Теперь можно запросить чек.',
       action: 'Запросить чек', to: 'lost', check: true
@@ -98,6 +119,9 @@
       : stage === 'open' && fromSearch && !published
         ? 'Карточка снята с показа. Заказ сохранился. Пекарь может принять его на прежних условиях.'
         : step.help
+    paused.closest('label').hidden = ['accepted', 'invited', 'shared'].includes(stage)
+    contact.hidden = stage !== 'shared'
+    contact.textContent = contact.hidden ? '' : 'Почта пекаря · pekar@example.test'
     other.hidden = !step.alternative
     other.textContent = step.alternative || ''
     next.hidden = !step.action
@@ -113,6 +137,8 @@
     const space = window.innerHeight - 112
     if (controls.offsetHeight <= space) {
       controls.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+    } else if (target.getBoundingClientRect().bottom - controls.getBoundingClientRect().top <= space) {
+      window.scrollBy({ top: controls.getBoundingClientRect().top - 92, behavior: 'instant' })
     } else if (target.getBoundingClientRect().bottom - title.getBoundingClientRect().top <= space) {
       window.scrollBy({ top: title.getBoundingClientRect().top - 92, behavior: 'instant' })
     } else {

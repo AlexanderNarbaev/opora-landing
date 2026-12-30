@@ -693,6 +693,10 @@ html:has(#pitch[open]) { overflow: hidden; }
   .baker-control {
     &, button { scroll-margin-block: 92px 20px; }
     #bakerTask { text-wrap: balance; }
+    #bakerContact {
+      background: #e7faf6; color: $ink; padding: 10px 14px; font-weight: 700;
+      border-radius: 10px; overflow-wrap: anywhere; margin-block: 12px;
+    }
     .baker-role { color: #86f2d6; font-weight: 700; }
     h3 { margin: 10px 0; font-size: clamp(23px, 2.1vw, 32px); }
     p { color: #ebf6ff; line-height: 1.45; }
@@ -706,6 +710,12 @@ html:has(#pitch[open]) { overflow: hidden; }
         min-width: 0; width: 100%; font: inherit; background: #fff; color: $ink; min-height: 44px;
       }
       @media (max-width: 1100px) { grid-template-columns: 1fr; gap: 0; }
+    }
+    label[hidden] + .baker-buttons { margin-top: 12px; }
+    @media (max-height: 480px) {
+      h3 { margin: 4px 0; }
+      #bakerContact { font-size: .94rem; padding: 8px 10px; }
+      #bakerContact:not([hidden]) ~ .baker-buttons { gap: 5px 10px; }
     }
     #bakerWithdraw { color: #ffe6af; margin: 4px 16px 0 0; }
     .baker-buttons { display: flex; flex-wrap: wrap; gap: 8px 18px; }
