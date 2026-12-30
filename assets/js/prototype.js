@@ -198,7 +198,7 @@
   // Apply the threshold once per producer, after adding up its lines.
   for (const brand of catalog) selector.add(new Option(brand.name, brand.inn))
   const feed = byId('pointsFeed')
-  let posted, returned, breadReturned, reward
+  let posted, returned, breadReturned, reward, mismatch
   const mixed = () => selector.value === 'basket'
   function receipt() {
     const rows = mixed()
@@ -223,18 +223,25 @@
     byId('amountEdit').hidden = mixed()
     byId('receiptItems').replaceChildren(...lines.map(row => {
       const line = node('div', null, 'receipt-line')
+      if (mismatch && row.name === 'Пекарня у Дона') {
+        line.classList.add('receipt-line--issue')
+        row.label = 'Буханка № 2 · в чеке указан сыр'
+      }
       line.append(node('strong', row.name), node('span', row.amount + ' ₽'), node('small', row.label),
-        node('small', row.rate ? row.rate + '% · +' + row.points : '0'))
+        node('small', mismatch ? '—' : row.rate ? row.rate + '% · +' + row.points : '0'))
       return line
     }))
     byId('receiptTotal').textContent = returned ? 'Покупка возвращена' : 'Итого ' + sum(lines, 'amount') + ' ₽'
-    byId('receiptPoints').textContent = '+' + points
+    byId('receiptPoints').textContent = mismatch ? '0' : '+' + points
+    byId('receiptMismatch').hidden = !mixed() || posted || mismatch
+    byId('receiptIssue').hidden = !mismatch
     byId('pointsBalance').textContent = String(Math.max(0, net))
     byId('pointsDebt').hidden = net >= 0
     byId('pointsDebt').textContent = net < 0 ? 'Долг в баллах · ' + -net : ''
     byId('pointsEarn').disabled = invalid
     byId('pointsEarn').hidden = returned || breadReturned
-    byId('pointsEarn').textContent = posted ? 'Проверить повторно' : 'Добавить чек'
+    byId('pointsEarn').textContent = mismatch ? 'Проверить исправленный чек'
+      : posted ? 'Проверить повторно' : 'Добавить чек'
     byId('returnBread').hidden = !posted || !mixed() || returned || breadReturned
     byId('returnAll').hidden = !posted || returned
     byId('returnAll').textContent = breadReturned ? 'Вернуть остаток' : 'Вернуть всё'
@@ -252,7 +259,7 @@
     if (innerWidth <= 840) byId('walletMessage').scrollIntoView({ block: 'nearest' })
   }
   function reset() {
-    posted = returned = breadReturned = reward = false
+    posted = returned = breadReturned = reward = mismatch = false
     feed.replaceChildren()
     render(mixed() ? 'У сыроварни и пекарни ставка 5%. За пакет баллы не начисляем.'
       : 'Измените сумму покупки и проверьте, сколько баллов даст этот производитель.')
@@ -263,9 +270,19 @@
     reset()
     selector.focus()
   }
+  byId('receiptMismatch').onclick = () => {
+    if (posted || !mixed()) return
+    mismatch = true
+    render('В чеке ошибка. Баланс не изменился.')
+    byId('pointsEarn').focus({ preventScroll: true })
+    byId('pointsEarn').scrollIntoView({ block: 'nearest', behavior: 'instant' })
+  }
   byId('pointsEarn').onclick = () => {
     if (posted) return render('Этот чек уже учтён. Баланс остался прежним.')
+    const corrected = mismatch
+    mismatch = false
     posted = true
+    if (corrected) return record('Покупка', earned(), 'Касса исправила номер. За сыр начислено 20 баллов, за хлеб ещё 6.')
     record('Покупка', earned(), earned() >= 10 ? 'Можно заказать награду за 10 баллов или вернуть товар.'
       : 'Для заказа награды нужно не меньше 10 баллов.')
   }
@@ -296,6 +313,18 @@
   reset()
 
   const demo = new URLSearchParams(location.search).get('demo')
+  if (demo === 'mismatch') {
+    activate('points', true)
+    byId('receiptMismatch').click()
+    // A fragment can move the page after the first layout.
+    window.addEventListener('load', () => requestAnimationFrame(() => {
+      if (mismatch && !byId('proto-points').hidden) {
+        const button = byId('pointsEarn')
+        if (document.activeElement === document.body) button.focus({ preventScroll: true })
+        button.scrollIntoView({ block: 'end', behavior: 'instant' })
+      }
+    }), { once: true })
+  }
   if (demo === 'points') { activate('points', true); byId('pointsEarn').click() }
   if (demo === 'catalog') activate('catalog', true)
   if (['verify-sber', 'verify-cheese', 'verify-ivanteev'].includes(demo)) {

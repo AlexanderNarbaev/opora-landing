@@ -178,8 +178,13 @@
           <div id="receiptItems"></div>
           <div class="receipt-total"><span id="receiptTotal"></span><strong id="receiptPoints"></strong></div>
           <p class="receipt-rule">Баллы начисляем от 100 ₽ у одного производителя в чеке. Дробную часть отбрасываем.</p>
+          <div id="receiptIssue" class="receipt-issue" role="status" hidden>
+            <strong>Чек не прошёл проверку</strong>
+            <p>Вместо второй буханки в чеке указан сыр. Касса прислала исправление. Проверьте чек ещё раз, чтобы получить баллы.</p>
+          </div>
           <button id="pointsEarn" class="proto-btn proto-btn--primary">Добавить чек</button>
           <div class="receipt-actions">
+            <button id="receiptMismatch">Показать ошибку в чеке</button>
             <button id="returnBread" hidden>Вернуть одну буханку</button>
             <button id="returnAll" hidden>Вернуть всё</button>
           </div>
