@@ -240,10 +240,31 @@
             <button id="bakerOther" type="button" hidden></button>
           </div>
           <button type="button" id="bakerWithdraw" hidden>Снять с показа</button>
+          <details id="bakerDiscovery" hidden>
+            <summary>Где познакомились пекарь и покупатель?</summary>
+            <p>В примере вы играете за обоих. В кабинете каждый видит только свой ответ и может пропустить вопрос.</p>
+            <div class="baker-search">
+              <label>Покупатель
+                <select id="bakerBuyer" autocomplete="off">
+                  <option value="NONE">Без ответа</option>
+                  <option value="HERE">На площадке</option>
+                  <option value="ELSEWHERE">В другом месте</option>
+                </select>
+              </label>
+              <label>Пекарь
+                <select id="bakerSeller" autocomplete="off">
+                  <option value="NONE">Без ответа</option>
+                  <option value="HERE">На площадке</option>
+                  <option value="ELSEWHERE">В другом месте</option>
+                </select>
+              </label>
+            </div>
+            <p id="bakerAnswers" aria-live="polite" aria-atomic="true"></p>
+          </details>
           <button id="bakerReset" type="button">Сначала</button>
         </div>
       </div>
-      <p class="lab-foot">Деньги не списываются. Заказ и чек остаются в этой вкладке. Сведения в ФНС не передаются.</p>
+      <p class="lab-foot">Деньги не списываются. Заказ, чек и ответы остаются в этой вкладке. Сведения в ФНС не передаются.</p>
       <div id="orderScreen"></div>
       <noscript><p>После сбоя пекарь находит чек по номеру заказа. Поиск доступен и при приостановке профиля. Второй чек не возникает.</p></noscript>
     </div>

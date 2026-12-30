@@ -10,6 +10,10 @@
   const clock = byId('bakerClock')
   const hours = byId('bakerHours')
   const result = byId('bakerResult')
+  const discovery = byId('bakerDiscovery')
+  const buyer = byId('bakerBuyer')
+  const seller = byId('bakerSeller')
+  const answers = byId('bakerAnswers')
   const reset = byId('bakerReset')
   const filters = byId('bakerSearch')
   const region = byId('bakerRegion')
@@ -119,7 +123,28 @@
   }
   hours.addEventListener('change', updateTiming)
 
+  function updateDiscovery() {
+    discovery.hidden = stage !== 'issued'
+    if (stage === 'draft' || stage === 'cancelled') {
+      buyer.value = seller.value = 'NONE'
+      answers.textContent = ''
+      discovery.open = false
+    }
+    if (discovery.hidden) return
+    if (buyer.value === 'NONE' || seller.value === 'NONE') {
+      answers.textContent = 'Пока нет двух ответов. По заказу нельзя судить, где люди познакомились.'
+    } else if (buyer.value !== seller.value) {
+      answers.textContent = 'Ответы различаются. Такую пару учитываем отдельно.'
+    } else if (buyer.value === 'HERE') {
+      answers.textContent = 'Оба указали площадку. Даже если покупатель вернётся, пару учтём один раз.'
+    } else {
+      answers.textContent = 'Оба указали другое место. Они знали друг друга до заказа на площадке.'
+    }
+  }
+  discovery.addEventListener('change', updateDiscovery)
+
   function render(blocked = false) {
+    updateDiscovery()
     updateTiming()
     const step = steps[stage]
     const counted = stage === 'issued' || stage === 'confirm'
