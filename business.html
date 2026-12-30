@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="assets/css/pilot.css">
   <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/shipments.js"></script>
+  <script defer src="assets/js/publication.js"></script>
   <script defer src="assets/js/first-order.js"></script>
 </head>
 <body class="pilot audience-page">
@@ -43,7 +44,10 @@
           <a id="tryExample" href="index.html?demo=verify-cheese#proto-verify" class="action primary">Открыть карточку</a>
           <a href="#delivery" class="action ghost">Сверить поставку</a>
         </div>
-        <a href="#self-employed" class="text-link" id="tryOrder">Заказ самозанятому</a>
+        <div class="business-trials">
+          <a href="#value" class="text-link" id="tryShelf">Товар на витрине</a>
+          <a href="#self-employed" class="text-link" id="tryOrder">Заказ самозанятому</a>
+        </div>
       </div>
       <div class="sample">
         <span>Пример из учебного реестра</span>
@@ -96,11 +100,55 @@
   </section>
   <section id="value" class="reading">
     <div class="wrap block split">
-      <div><span class="eyebrow">Витрина</span><h2>Что увидит покупатель</h2><p>В заявке производитель указал 85%. Учебный реестр подтвердил 75%. В карточку попадает подтверждённое значение.</p></div>
+      <div>
+        <span class="eyebrow">Витрина · Учебный пример</span>
+        <h2>Что увидит покупатель</h2>
+        <p>Сыроварня заявила, что 85% производства приходится на Россию. Учебный реестр подтвердил 75%. Эту долю увидят покупатели.</p>
+        <div id="publication" hidden>
+          <div class="card-top"><span id="cardNumber">Карточка № 01</span><span id="cardVersion">Версия 0</span></div>
+          <div class="card-item">
+            <svg viewBox="0 0 76 70" width="76" height="70" aria-hidden="true" focusable="false">
+              <rect width="76" height="70" rx="15" fill="#e2f5ef"/>
+              <ellipse cx="38" cy="51" rx="29" ry="7" fill="#baded8"/>
+              <path d="M11 36 49 14Q66 18 66 32L11 41Z" fill="#ffe2a1"/>
+              <path d="M11 36 66 32V49L11 55Z" fill="#efac43"/>
+              <path d="M11 36 49 14Q66 18 66 32V49L11 55ZM11 36 66 32" stroke="#182f60" stroke-width="2" stroke-linejoin="round" fill="none"/>
+              <g fill="#b86929"><circle cx="30" cy="44" r="3"/><circle cx="44" cy="47" r="2.5"/><circle cx="55" cy="40" r="4"/></g>
+              <g fill="#ecab44"><ellipse cx="38" cy="29" rx="4" ry="2"/><ellipse cx="51" cy="23" rx="5" ry="3"/></g>
+            </svg>
+            <div><h3>Фермерский сыр</h3><p>Сыры на Дону</p></div>
+          </div>
+          <div role="status" aria-atomic="true">
+            <strong id="cardState"></strong>
+            <p id="cardNote"></p>
+            <div id="buyerView" hidden>
+              <span>В поиске покупателя</span>
+              <b>400 ₽</b><span>75% в России · 20 баллов за покупку</span>
+            </div>
+          </div>
+          <div class="card-choices">
+            <button type="button" class="action primary" id="cardAction">Одобрить</button>
+            <button type="button" class="action ghost" id="cardReject">Отклонить</button>
+            <button type="button" id="cardReset" hidden>Сначала</button>
+          </div>
+        </div>
+      </div>
       <div class="explain">
         <div id="application"><h3>Заявка по приглашению</h3><p>Представитель указывает ИНН и категорию продукции. Проверяющий сверяет сведения с реестром. Если доли различаются, в кабинете видны оба значения.</p></div>
-        <div id="grades"><h3>Как связаны доля и баллы</h3><p>В прототипе доля от 30% даёт бронзовый уровень и ставку 3%. При доле от 50% у бренда серебряный уровень со ставкой 5%, от 80% он получает золотой уровень и ставку 7%. Эти уровни показывают происхождение товара. О его качестве покупатели судят сами.</p></div>
-        <div id="shelf"><h3>На полке магазина</h3><p>После одобрения товара магазин может распечатать ценник с QR-кодом. Покупатель откроет паспорт товара и карточку производителя без регистрации.</p></div>
+        <div id="grades">
+          <h3>Как связаны доля и баллы</h3>
+          <p>Бренд получает уровень по доле производства в России. О качестве товара покупатели судят сами.</p>
+          <table aria-label="Ставки в учебном примере">
+            <thead><tr><th scope="col">Доля</th><th scope="col">Уровень</th><th scope="col">Баллы</th></tr></thead>
+            <tbody>
+              <tr><td>от 30%</td><td>Бронза</td><td>3%</td></tr>
+              <tr class="cheese-rate"><td>от 50%</td><td>Серебро</td><td>5%</td></tr>
+              <tr><td>от 80%</td><td>Золото</td><td>7%</td></tr>
+            </tbody>
+          </table>
+          <p>У сыроварни 75%. За сыр стоимостью 400 ₽ покупатель получит 20 баллов.</p>
+        </div>
+        <div id="shelf"><h3>На полке магазина</h3><p>После одобрения товара администратор может распечатать ценник с QR-кодом для магазина. Покупатель откроет паспорт товара и карточку производителя без регистрации.</p></div>
       </div>
     </div>
   </section>

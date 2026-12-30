@@ -658,3 +658,42 @@ html:has(#pitch[open]) { overflow: hidden; }
     .baker-control .action { width: 100%; }
   }
 }
+
+.pilot.audience-page {
+  .business-trials { display: flex; gap: 8px 22px; flex-wrap: wrap; margin-top: 18px; }
+  .business-trials a { padding: 7px 0; font-weight: 600; }
+  #publication {
+    margin-top: 24px; padding: clamp(16px, 2vw, 28px);
+    border: 1px solid #becfdb; border-radius: 20px; background: white;
+    overflow-wrap: anywhere; box-shadow: 0 12px 28px rgba($ink, .06);
+    .card-top, .card-item, .card-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .card-top { justify-content: space-between; font-weight: 600; font-size: .86rem; color: $muted; }
+    .card-item { padding: 18px 0; margin-bottom: 18px; border-bottom: 1px solid $rule; }
+    h3 { margin: 0 0 4px; }
+    p { margin: 0; font-size: 1rem; line-height: 1.45; }
+    #cardState { display: block; margin-bottom: 5px; color: #076961; }
+    #buyerView {
+      background: $ink; color: white; display: grid; gap: 3px;
+      padding: 14px 18px; margin-top: 14px; border-radius: 12px; font-size: .95rem;
+      b { color: #86ecd6; font-size: 1.6rem; }
+    }
+    .card-choices { margin-top: 18px; gap: 10px; }
+    .action { min-height: 46px; font-size: 1rem; padding: 8px 14px; }
+    #cardReset { min-height: 44px; color: $muted; border: none; background: none; text-decoration: underline; }
+    @media (max-width: 560px) {
+      svg { width: 54px; height: auto; }
+      .card-item > div { flex: 1; min-width: 0; }
+      h3 { font-size: 1.08rem; }
+      button { flex-grow: 1; }
+    }
+  }
+}
+
+.pilot.audience-page {
+  #publication button { scroll-margin-bottom: 20px; }
+  #grades table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+  #grades th, #grades td { text-align: left; padding: 9px clamp(6px, 1vw, 14px); border-bottom: 1px solid $rule; }
+  #grades th { color: $muted; font-size: .95rem; }
+  #grades th:last-child, #grades td:last-child { text-align: right; }
+  #grades .cheese-rate { background: #def6ef; color: #0a5e57; font-weight: 700; }
+}
