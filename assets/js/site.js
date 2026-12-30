@@ -51,13 +51,18 @@
     if (trial) {
         var share = document.getElementById('shareTotals');
         var credit = document.getElementById('trialCredit');
+        var revoke = document.getElementById('trialRevoke');
         var credited = false;
         function showTrial() {
             credit.disabled = !share.checked || credited;
+            credit.hidden = credited;
+            share.disabled = credited && !share.checked;
+            revoke.hidden = !credited || !share.checked;
+            document.getElementById('trialStatement').hidden = !credited;
             document.getElementById('trialBalance').textContent = credited ? '50 баллов' : '0 баллов';
             document.getElementById('trialNote').textContent = credited
-                ? (share.checked ? 'Заказ уже учтён. Попробуйте отозвать разрешение.' : 'Разрешение отозвано. Начисленные баллы остались.')
-                : (share.checked ? 'Теперь можно проверить расчёт.' : 'Для расчёта включите платную передачу статистики.');
+                ? (share.checked ? 'Попробуйте отозвать разрешение. Сводка уже у сыроварни.' : 'Разрешение отозвано. Начисленные баллы остались.')
+                : (share.checked ? 'В каждой группе по два участника. Теперь можно проверить расчёт.' : 'Для расчёта включите платную передачу статистики.');
         }
         function resetTrial() {
             trial.querySelectorAll('input').forEach(function (input) { input.checked = false; });
@@ -69,8 +74,29 @@
             if (!share.checked || credited) return;
             credited = true;
             showTrial();
+            focusResult();
         });
-        document.getElementById('trialReset').addEventListener('click', resetTrial);
+        revoke.addEventListener('click', function () {
+            share.checked = false;
+            showTrial();
+            focusResult();
+        });
+        function focusResult() {
+            const result = document.getElementById('trialBalance');
+            result.focus({ preventScroll: true });
+            const start = result.parentElement.getBoundingClientRect().top;
+            const top = nav.getBoundingClientRect().bottom + 12;
+            if (start < top || result.parentElement.getBoundingClientRect().bottom > innerHeight) {
+                window.scrollBy({ top: start - top, behavior: 'instant' });
+            }
+        }
+        document.getElementById('trialReset').addEventListener('click', function () {
+            resetTrial();
+            trial.querySelector('input').focus({ preventScroll: true });
+            const target = trial.querySelector('fieldset');
+            const top = nav.getBoundingClientRect().bottom + 12;
+            window.scrollBy({ top: target.getBoundingClientRect().top - top, behavior: 'instant' });
+        });
         window.addEventListener('pageshow', resetTrial);
         trial.hidden = false;
         document.getElementById('tryData').hidden = false;
