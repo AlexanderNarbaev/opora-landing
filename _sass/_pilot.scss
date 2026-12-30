@@ -200,6 +200,7 @@ html:has(#pitch[open]) { overflow: hidden; }
 .pilot {
   .lab-intro p { max-width: 780px; }
   #walkthrough { margin-top: 32px; }
+  @media (max-width: 768px) { #walkthrough { scroll-margin-top: 24px; } }
   .lab-toolbar, .lab-toolbar [role=group], #restartDemo, .lab-identity, #demoRows div {
     display: flex; align-items: center;
   }
