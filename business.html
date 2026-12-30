@@ -199,6 +199,16 @@
             <div><dt>Номер чека</dt><dd id="bakerReceipt"></dd></div>
             <div><dt>В выручке пекаря</dt><dd id="bakerRevenue"></dd></div>
           </dl>
+          <div class="baker-clock" id="bakerClock" hidden>
+            <label for="bakerHours">Когда пришёл первый заказ?</label>
+            <select id="bakerHours" autocomplete="off">
+              <option value="36">Через 36 часов</option>
+              <option value="48">Ровно через 48 часов</option>
+              <option value="60">Через 60 часов</option>
+            </select>
+            <div id="bakerResult" aria-live="polite"></div>
+            <small>Считаем 48 часов с проверки профиля. Отмена чека не меняет дату заказа.</small>
+          </div>
           <span class="baker-caption">Учебные данные</span>
         </div>
         <div class="baker-control">

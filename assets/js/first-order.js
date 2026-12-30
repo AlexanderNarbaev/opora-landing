@@ -7,6 +7,9 @@
   const next = byId('bakerNext')
   const other = byId('bakerOther')
   const contact = byId('bakerContact')
+  const clock = byId('bakerClock')
+  const hours = byId('bakerHours')
+  const result = byId('bakerResult')
   const reset = byId('bakerReset')
   const filters = byId('bakerSearch')
   const region = byId('bakerRegion')
@@ -102,13 +105,28 @@
   let published = false
   let fromSearch = false
   const browsing = () => ['search', 'empty', 'found'].includes(stage)
+  function updateTiming() {
+    clock.hidden = browsing() || ['draft', 'direct', 'hidden'].includes(stage)
+    if (clock.hidden) {
+      result.textContent = ''
+      return
+    }
+    const origin = fromSearch ? 'По карточке' : 'По коду'
+    const term = Number(hours.value) <= 48 ? 'в срок' : 'позже срока'
+    const receipt = stage === 'cancelled' ? 'Чек отменён'
+      : stage === 'issued' || stage === 'confirm' ? 'Чек действует' : 'Чек пока не подтверждён'
+    result.textContent = origin + ' · ' + term + '. ' + receipt + '.'
+  }
+  hours.addEventListener('change', updateTiming)
+
   function render(blocked = false) {
+    updateTiming()
     const step = steps[stage]
     const counted = stage === 'issued' || stage === 'confirm'
     filters.hidden = stage !== 'search' && stage !== 'empty'
     withdraw.hidden = !published || !(browsing() || stage === 'open')
     byId('bakerCaption').textContent = browsing() || stage === 'draft' || stage === 'hidden'
-      ? 'Предложение пекаря' : 'Заказ № 01 · ' + (fromSearch ? 'Из поиска' : 'По коду')
+      ? 'Предложение пекаря' : 'Учебный заказ № 01 · ' + (fromSearch ? 'Из поиска' : 'По коду')
     byId('bakerStatus').textContent = step.status
     byId('bakerReceipt').textContent = counted || stage === 'cancelled' ? 'LOCAL-400' : '—'
     byId('bakerRevenue').textContent = counted ? '400 ₽' : '0 ₽'
@@ -135,7 +153,12 @@
     const controls = target.closest('.baker-control')
     const title = byId('bakerTask')
     const space = window.innerHeight - 112
-    if (controls.offsetHeight <= space) {
+    if (window.innerWidth > 820 && panel.offsetHeight <= space) {
+      const box = panel.getBoundingClientRect()
+      if (box.top < 88 || box.bottom > innerHeight - 16) {
+        window.scrollBy({ top: box.top - 92, behavior: 'instant' })
+      }
+    } else if (controls.offsetHeight <= space) {
       controls.scrollIntoView({ block: 'nearest', behavior: 'instant' })
     } else if (target.getBoundingClientRect().bottom - controls.getBoundingClientRect().top <= space) {
       window.scrollBy({ top: controls.getBoundingClientRect().top - 92, behavior: 'instant' })
@@ -176,6 +199,7 @@
   reset.addEventListener('click', () => {
     stage = 'draft'
     fromSearch = published = false
+    hours.value = '36'
     region.value = '61'
     product.value = 'BUN'
     paused.checked = false
