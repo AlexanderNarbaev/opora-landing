@@ -129,6 +129,74 @@
         restart();
     }
 
+    const issues = document.getElementById('issueMonth');
+    if (issues) {
+        const next = document.getElementById('issueNext');
+        const both = document.getElementById('issueBoth');
+        const restart = document.getElementById('issueRestart');
+        const steps = {
+            pending: {
+                amounts: [4, 0, 2, 0, 0], title: 'Две выдачи ждут сверки',
+                help: 'По четырём выдачам касса подтвердила списание 40 баллов. Запросите ответ по оставшимся двум или посмотрите пример без расхождений.',
+                action: 'Получить ответ кассы', to: 'voided'
+            },
+            voided: {
+                amounts: [5, 0, 0, 0, 1], title: 'Касса отменила одну операцию',
+                help: 'По пятой выдаче всё сошлось. По шестой у покупателя по-прежнему списаны 10 баллов. Уточните, получил ли он награду.',
+                action: 'Открыть обращение', to: 'claim'
+            },
+            claim: {
+                amounts: [5, 0, 0, 1, 0], title: 'Покупатель не получил награду',
+                help: 'Сотрудник магазина подтвердил, что подарок остался на стойке. Администратор проверил отмену на кассе и списание со счёта.',
+                action: 'Вернуть 10 баллов', to: 'refunded'
+            },
+            refunded: {
+                amounts: [5, 1, 0, 0, 0], title: '10 баллов вернулись на счёт',
+                help: 'Касса подтвердила пять выдач на 50 баллов. Шестая осталась в истории с отметкой о возврате. Повторно вернуть баллы по ней нельзя.'
+            },
+            complete: {
+                amounts: [6, 0, 0, 0, 0], title: 'Все шесть выдач подтверждены',
+                help: 'На кассе и в истории списаний по 60 баллов. Открытых обращений нет. Если покупатель позже сообщит о проблеме, отчёт за этот месяц изменится.'
+            }
+        };
+        let current;
+        function show(key, moveFocus = true) {
+            current = steps[key];
+            const marks = issues.querySelectorAll('.issue-strip i');
+            let index = 0;
+            issues.querySelectorAll('tbody tr').forEach((row, n) => {
+                const count = current.amounts[n];
+                row.cells[1].textContent = count;
+                row.cells[2].textContent = count * 10;
+                row.classList.toggle('in-use', count > 0);
+                for (let i = 0; i < count; i++) marks[index++].dataset.group = n;
+            });
+            document.getElementById('issueStep').textContent = current.title;
+            document.getElementById('issueHelp').textContent = current.help;
+            both.hidden = key !== 'pending';
+            restart.hidden = key === 'pending';
+            next.hidden = !current.action;
+            next.textContent = current.action || '';
+            if (moveFocus) {
+                const focus = next.hidden ? restart : next;
+                focus.focus({ preventScroll: true });
+                const panel = issues.querySelector('.issue-case');
+                const top = nav.getBoundingClientRect().bottom + 12;
+                const target = panel.offsetHeight + top + 14 <= innerHeight ? panel : focus;
+                const box = target.getBoundingClientRect();
+                if (box.top < top || box.bottom > innerHeight - 12) {
+                    window.scrollBy({ top: box.top - top, behavior: 'instant' });
+                }
+            }
+        }
+        next.addEventListener('click', () => { if (current.to) show(current.to); });
+        both.addEventListener('click', () => show('complete'));
+        restart.addEventListener('click', () => show('pending'));
+        show('pending', false);
+        issues.hidden = false;
+        document.getElementById('goIssues').hidden = false;
+    }
+
     /* ---- Smooth scroll for same-page anchor links ---- */
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
         a.addEventListener('click', function (e) {
@@ -138,7 +206,7 @@
             if (target) {
                 e.preventDefault();
                 var offset = nav ? nav.offsetHeight + 12 : 12;
-                if (target === example) target.focus({ preventScroll: true });
+                if (target === example || target === issues) target.focus({ preventScroll: true });
                 if (a.id === 'openDemo' && !document.querySelector('#walkthrough').hidden) {
                     target = document.querySelector('#walkthrough');
                     target.querySelector('button[aria-pressed="true"]').focus({ preventScroll: true });

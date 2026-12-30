@@ -112,6 +112,43 @@
       <p>Все числа вымышлены. Пример не входит в финансовую модель проекта. В пилоте предстоит проверить, какую роль сыграли баллы, а какую сыграли цены, ассортимент и другие акции.</p>
     </details>
     <div id="studyScreen"></div>
+    <a class="text-link" id="goIssues" href="#issueMonth" hidden>Сверить выдачи за месяц</a>
+  </section>
+  <section class="band" id="issueMonth" tabindex="-1" aria-labelledby="issueHeading" hidden>
+    <div class="wrap block">
+      <span class="eyebrow">Магазин · Учебный пример</span>
+      <h2 id="issueHeading">Сколько выдач подтвердила касса?</h2>
+      <p>За месяц сотрудники отметили шесть выдач по 10 баллов. Посмотрите, что изменится, если касса отменит одну операцию.</p>
+      <div class="issue-board">
+        <div class="issue-ledger">
+          <table>
+            <caption>Сверка за месяц</caption>
+            <thead><tr><th scope="col">Результат</th><th scope="col">Выдачи</th><th scope="col">Баллы</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Касса подтвердила</th><td></td><td></td></tr>
+              <tr><th scope="row">Баллы вернули</th><td></td><td></td></tr>
+              <tr><th scope="row">Ждём кассу</th><td></td><td></td></tr>
+              <tr><th scope="row">Есть обращение</th><td></td><td></td></tr>
+              <tr><th scope="row">Требуют проверки</th><td></td><td></td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Все выдачи</th><td>6</td><td>60</td></tr></tfoot>
+          </table>
+        </div>
+        <div class="issue-case">
+          <div class="issue-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div role="status" aria-atomic="true">
+            <h3 id="issueStep"></h3>
+            <p id="issueHelp"></p>
+          </div>
+          <div class="issue-buttons">
+            <button type="button" id="issueNext"></button>
+            <button type="button" id="issueBoth">Пример без отмены</button>
+            <button type="button" id="issueRestart" hidden>Начать сверку заново</button>
+          </div>
+        </div>
+      </div>
+      <p class="lab-foot">Каждую выдачу учитываем один раз. Сверка показывает движение баллов. Условия расчётов в рублях магазин и платформа определят в договоре.</p>
+    </div>
   </section>
   <section id="phase0" class="reading">
     <div class="wrap block split">
