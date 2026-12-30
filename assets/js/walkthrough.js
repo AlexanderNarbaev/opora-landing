@@ -12,13 +12,75 @@
   const paths = ['brand', 'buyer', 'buyer', 'brand', 'brand', 'region', 'buyer', 'buyer']
   const names = { brand: 'К производителю', buyer: 'К покупателю', region: 'К отчёту региона' }
 
+  const panel = bind('regionStep')
+  const choose = bind('regionChoose')
+  const options = bind('regionOptions')
+  const save = bind('regionSave')
+  const result = bind('regionResult')
+  const choices = [...options.querySelectorAll('input')]
+  const decisions = new Map()
+
+  function showInView(target) {
+    const margin = document.querySelector('#nav').getBoundingClientRect().bottom + 12
+    const space = innerHeight - margin - 12
+    const sheet = bind('demoSheet').getBoundingClientRect()
+    const block = target.getBoundingClientRect()
+    const end = Math.max(block.bottom, advance.getBoundingClientRect().bottom)
+    let start = block.top
+    const tabs = root.getBoundingClientRect().top
+    if (target === choose && stage === 5 && block.bottom - sheet.top <= space) {
+      start = sheet.bottom - tabs <= space ? tabs : sheet.top
+    } else if (sheet.height <= space) start = sheet.top - (space - sheet.height) / 2
+    else if (end - block.top <= space) start = Math.max(sheet.top, end - space)
+    window.scrollBy({ top: start - margin, behavior: 'instant' })
+  }
+
+  function showDecision() {
+    const edition = stage === 9 ? 2 : 1
+    const current = decisions.get(edition)
+    const stale = stage === 7 || stage === 8
+    panel.hidden = role !== 'region' || stage < 5 || (stale && !current)
+    choose.hidden = stale || Boolean(current)
+    options.hidden = true
+    save.disabled = true
+    choices.forEach(input => { input.checked = false })
+    bind('regionExpand').hidden = edition === 2
+    result.hidden = !current
+    result.classList.toggle('outdated', stale)
+    bind('regionStatus').textContent = stale ? 'Решение требует пересмотра' : 'Выбор по версии ' + edition
+    bind('regionProposal').textContent = current || ''
+  }
+
+  choose.addEventListener('click', () => {
+    choose.hidden = true
+    options.hidden = false
+    choices[0].focus({ preventScroll: true })
+    showInView(options)
+  })
+  options.addEventListener('change', () => { save.disabled = !options.querySelector('input:checked') })
+  bind('regionCancel').addEventListener('click', () => {
+    showDecision()
+    choose.focus({ preventScroll: true })
+    showInView(choose)
+  })
+  save.addEventListener('click', () => {
+    const selected = options.querySelector('input:checked')
+    if (!selected || panel.hidden || options.hidden || selected.closest('[hidden]')) return
+    decisions.set(stage === 9 ? 2 : 1, selected.parentElement.textContent.trim())
+    render()
+    result.focus({ preventScroll: true })
+    showInView(result)
+  })
+
   function guideFor(role, stage) {
     if (role === 'region') {
       if (stage < 5) return ['Когда появится отчёт', 'Центр поддержки увидит общие показатели после закрытия месяца. В отчёте нет имён покупателей и сумм чеков.']
-      if (stage === 7) return ['В отчёте есть расхождение', 'После возврата прежнюю разбивку нужно проверить. Пока видны итоги закрытого месяца. Координатор поручил сотрудникам сверить оба отчёта с чеками.', 'Показать пересчёт']
+      if (stage === 7) return ['В отчёте есть расхождение', 'Цифры пока прежние. После возврата координатор поручил сверить оба отчёта с чеками.', 'Показать пересчёт']
       if (stage === 8) return ['Сводка на проверке', 'Отчёт производителя уже исправлен. Для региона автор подготовил сводку без разбивки. Пока второй сотрудник сверяет расчёт, здесь остаются прежние цифры.', 'Показать решение']
-      if (stage === 9) return ['Исправленный отчёт', 'После возврата в одной группе осталось слишком мало покупателей. В новой версии видны только общие итоги.', 'Пройти ещё раз']
-      return ['Кто вернулся за покупкой', 'Двое из четырёх покупателей снова выбрали тот же бренд. Два чека за один день мы бы посчитали за одну покупку. Посмотрите, что изменит возврат.', 'Перейти к возврату']
+      if (stage === 9 && decisions.has(2)) return ['Новый выбор региона', 'Вы приняли решение по исправленной сводке. Разбивка по визитам осталась скрытой.', 'Пройти ещё раз']
+      if (stage === 9) return ['Исправленный отчёт', 'После возврата в одной группе осталось слишком мало покупателей. Теперь видны только общие итоги. Для этой версии выберите следующий шаг заново.', 'Пройти ещё раз']
+      if (decisions.has(1)) return ['Что изменит возврат', 'Вы записали предложение для коллег. Проверьте, можно ли на него опираться, если покупатель вернёт товар.', 'Перейти к возврату']
+      return ['Кто вернулся за покупкой', 'Двое из четырёх покупателей снова выбрали тот же бренд. Выберите, что предложить коллегам. Затем посмотрите, как возврат изменит отчёт.', 'Перейти к возврату']
     }
     if (role === 'brand') {
       if (!stage) return ['Проверить сыроварню', 'Сверьте ИНН производителя и категорию товара с учебным реестром. Если они совпадут, покупатель увидит карточку сыра.', 'Сверить с реестром']
@@ -69,6 +131,7 @@
       return row
     }))
 
+    showDecision()
     const guide = guideFor(role, stage)
     const step = stage + 1
     bind('demoIndex').textContent = 'Шаг ' + step + ' из ' + bind('demoProgress').max
@@ -79,6 +142,7 @@
   }
 
   function restart() {
+    decisions.clear()
     role = 'brand'
     stage = 0
     render()
@@ -103,6 +167,7 @@
       role = paths[stage]
     }
     render()
+    if (!panel.hidden) showInView(result.hidden ? choose : result)
   })
   reset.addEventListener('click', restart)
   restart()
@@ -110,6 +175,9 @@
     stage = 5
     role = 'region'
     render()
+    window.addEventListener('load', () => {
+      if (location.hash === '#walkthrough' && stage === 5) showInView(choose)
+    }, { once: true })
   }
   root.hidden = false
 })()

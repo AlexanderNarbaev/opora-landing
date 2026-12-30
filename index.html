@@ -90,6 +90,20 @@
             <div><span id="demoLabel"></span><h3 id="demoName"></h3></div>
           </div>
           <dl id="demoRows"></dl>
+          <div id="regionStep" hidden>
+            <button id="regionChoose" type="button">Выбрать следующий шаг</button>
+            <fieldset id="regionOptions" hidden>
+              <legend>Что предложить коллегам?</legend>
+              <label><input name="regionChoice" type="radio">Сравнить с группой без баллов</label>
+              <label><input name="regionChoice" type="radio">Дождаться следующего месяца</label>
+              <label id="regionExpand"><input name="regionChoice" type="radio">Обсудить набор производителей</label>
+              <button id="regionSave" type="button" disabled>Подтвердить выбор</button>
+              <button id="regionCancel" type="button">Назад</button>
+            </fieldset>
+            <div id="regionResult" tabindex="-1" role="status" hidden>
+              <strong id="regionStatus"></strong><span id="regionProposal"></span>
+            </div>
+          </div>
         </div>
         <div class="lab-guide">
           <span class="lab-index" id="demoIndex"></span>
