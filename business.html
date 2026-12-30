@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="assets/css/pilot.css">
   <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/shipments.js"></script>
+  <script defer src="assets/js/first-order.js"></script>
 </head>
 <body class="pilot audience-page">
 <a class="skip-link" href="#main-content">Перейти к содержанию</a>
@@ -42,6 +43,7 @@
           <a id="tryExample" href="index.html?demo=verify-cheese#proto-verify" class="action primary">Открыть карточку</a>
           <a href="#delivery" class="action ghost">Сверить поставку</a>
         </div>
+        <a href="#self-employed" class="text-link" id="tryOrder">Заказ самозанятому</a>
       </div>
       <div class="sample">
         <span>Пример из учебного реестра</span>
@@ -107,9 +109,45 @@
       <div><span class="eyebrow">Совместная работа</span><h2>Как договориться о поставке</h2><p>В <a class="text-link" href="index.html#solution">примере с тремя кабинетами</a> магазин предлагает знакомство после повторной покупки.</p></div>
       <div class="explain">
         <div id="cooperation"><h3>Контакты по согласию</h3><p>После согласия обеих сторон участники видят адреса для связи. Любая сторона может отозвать согласие, и платформа скроет адреса.</p></div>
-        <div id="self-employed"><h3>Первый заказ самозанятому</h3><p>На стенде заказчик и исполнитель подтверждают заказ. Статус самозанятого и ответ кассы воспроизводят учебные сервисы.</p></div>
+        <div><h3>Заказ напрямую</h3><p>Самозанятый может передать покупателю код профиля и принять заказ без магазина. <a class="text-link" href="#self-employed">Попробовать за пекаря</a></p></div>
         <div id="terms"><h3>Что обсудить до старта</h3><p>Нужны образец карточки, перечень товаров и ответственный за проверку. Сроки, комиссию и расходы на баллы стороны согласуют до начала пилота.</p></div>
       </div>
+    </div>
+  </section>
+  <section class="band" id="self-employed" aria-labelledby="orderHeading">
+    <div class="wrap block">
+      <span class="eyebrow">Самозанятые · Учебный пример</span>
+      <h2 id="orderHeading" tabindex="-1">Первый заказ пекарю</h2>
+      <p>Закажите булочки и найдите чек после обрыва связи. Попробуйте приостановить профиль пекаря.</p>
+      <div id="firstOrder" hidden>
+        <div class="baker-paper">
+          <span class="baker-caption">Заказ № 01</span>
+          <h3>Булочки с корицей</h3>
+          <div class="baker-items"><span>10 шт. × 40 ₽</span><strong>400 ₽</strong></div>
+          <dl>
+            <div><dt>Заказ</dt><dd id="bakerStatus"></dd></div>
+            <div><dt>Номер чека</dt><dd id="bakerReceipt"></dd></div>
+            <div><dt>В выручке пекаря</dt><dd id="bakerRevenue"></dd></div>
+          </dl>
+          <span class="baker-caption">Учебные данные</span>
+        </div>
+        <div class="baker-control">
+          <div role="status" aria-atomic="true">
+            <span class="baker-role" id="bakerRole"></span>
+            <h3 id="bakerTask"></h3>
+            <p id="bakerHelp"></p>
+          </div>
+          <label><input type="checkbox" id="bakerPaused" autocomplete="off">Приостановить профиль пекаря</label>
+          <div class="baker-buttons">
+            <button class="action" id="bakerNext" type="button"></button>
+            <button id="bakerOther" type="button" hidden></button>
+          </div>
+          <button id="bakerReset" type="button">Сначала</button>
+        </div>
+      </div>
+      <p class="lab-foot">Деньги не списываются. Заказ и чек остаются в этой вкладке. Сведения в ФНС не передаются.</p>
+      <div id="orderScreen"></div>
+      <noscript><p>После сбоя пекарь находит чек по номеру заказа. Поиск доступен и при приостановке профиля. Второй чек не возникает.</p></noscript>
     </div>
   </section>
   <section class="wrap block split" id="docs">
