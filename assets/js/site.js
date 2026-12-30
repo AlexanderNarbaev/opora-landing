@@ -83,6 +83,7 @@
         const buyers = byId('repeatBuyers');
         const returns = byId('repeatReturns');
         const cost = byId('repeatCost');
+        const comparison = byId('comparisonGroup');
         const format = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
         const rubles = value => format.format(value) + ' ₽';
         const signed = value => (value < 0 ? '−' : value > 0 ? '+' : '') + format.format(Math.abs(value));
@@ -90,7 +91,13 @@
         function compare() {
             returns.max = buyers.value;
             const kept = buyers.valueAsNumber - returns.valueAsNumber;
-            const extra = kept - 20;
+            const [repeats, size] = comparison.value.split('/').map(Number);
+            const baseline = 100 * repeats / size;
+            const extra = kept - baseline;
+            byId('baselineMeter').value = baseline;
+            byId('baselinePercent').textContent = format.format(baseline) + '%';
+            byId('keptPercent').textContent = format.format(kept) + '%';
+            byId('groupDifference').textContent = signed(extra) + ' п. п.';
             const margin = extra * 120;
             const spent = cost.valueAsNumber;
             byId('buyersLabel').textContent = buyers.value;
@@ -108,6 +115,7 @@
         }
 
         function restart() {
+            comparison.selectedIndex = 0;
             buyers.value = buyers.defaultValue;
             returns.max = buyers.value;
             returns.value = returns.defaultValue;

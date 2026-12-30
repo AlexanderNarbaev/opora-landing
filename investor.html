@@ -57,10 +57,10 @@
   <section class="wrap block" id="repeat" aria-labelledby="repeatHeading" tabindex="-1">
     <span class="eyebrow">Сыроварня · Учебный расчёт</span>
     <h2 id="repeatHeading">Окупились ли баллы?</h2>
-    <p>Сравним две группы по 100 покупателей. Без баллов за сыром вернулись 20 человек. С каждой повторной покупки сыроварне остаётся 120 ₽ до расходов на программу.</p>
+    <p>В группе с баллами 100 покупателей. Меняйте условия в обеих группах. Каждая повторная покупка приносит сыроварне 120 ₽ до расходов на программу.</p>
     <div class="repeat-grid" hidden>
       <div class="repeat-controls">
-        <h3>Группа с баллами</h3>
+        <h3>С баллами · 100 покупателей</h3>
         <label for="repeatBuyers">Купили второй раз <b id="buyersLabel" aria-hidden="true"></b></label>
         <input id="repeatBuyers" type="range" min="0" max="100" value="32">
         <label for="repeatReturns">Из них вернули товар <b id="returnsLabel" aria-hidden="true"></b></label>
@@ -73,28 +73,45 @@
           <b class="repeat-total" aria-hidden="true">Итог <span id="quickNet"></span></b>
         </div>
       </div>
-      <div class="repeat-board" aria-live="polite" aria-atomic="true">
-        <h3>Вторые покупки после возвратов</h3>
-        <div class="repeat-line">Без баллов <b>20</b></div>
-        <progress aria-hidden="true" max="100" value="20"></progress>
-        <div class="repeat-line">С баллами <b id="keptCount"></b></div>
+      <div class="repeat-board">
+        <h3>Вернулись за покупкой</h3>
+        <div class="repeat-line control-line">
+          <label for="comparisonGroup">Без баллов</label>
+          <select id="comparisonGroup">
+            <option value="20/100">20 из 100</option>
+            <option value="20/200">20 из 200</option>
+            <option value="40/200">40 из 200</option>
+            <option value="60/200">60 из 200</option>
+            <option value="80/200">80 из 200</option>
+          </select>
+          <b id="baselinePercent"></b>
+        </div>
+        <progress aria-hidden="true" max="100" id="baselineMeter"></progress>
+        <div class="repeat-line treatment-line">
+          <span>С баллами</span>
+          <span><span id="keptCount"></span> из 100</span>
+          <b id="keptPercent"></b>
+        </div>
         <progress aria-hidden="true" max="100" id="keptMeter"></progress>
-        <dl>
-          <div><dt>Разница в покупках</dt><dd id="extraCount"></dd></div>
+        <dl aria-live="polite" aria-atomic="true">
+          <div><dt>Разница долей</dt><dd id="groupDifference"></dd></div>
+          <div><dt>Разница на 100 человек</dt><dd id="extraCount"></dd></div>
           <div><dt>За дополнительную покупку</dt><dd id="unitCost"></dd></div>
           <div><dt>Разница в марже</dt><dd id="marginDelta"></dd></div>
         </dl>
         <p>Разница после расходов</p>
-        <strong id="brandNet"></strong>
+        <strong id="brandNet" aria-live="polite"></strong>
       </div>
     </div>
     <noscript><p>Если из 32 повторных покупок две вернули, остаётся 30. Это на десять больше, чем в группе без баллов. При расходах 1 000 ₽ каждая дополнительная покупка стоит 100 ₽.</p></noscript>
     <details>
       <summary>Откуда взялись суммы</summary>
       <p>За месяц каждый покупатель может купить сыр второй раз в другой день. Полный возврат исключает покупку из расчёта. В группе без баллов мы уже учли возвраты.</p>
-      <p>Умножаем разницу в покупках на 120 ₽ и вычитаем расходы на всю группу. Чтобы узнать цену дополнительной покупки, делим расходы на прирост числа покупок. Если прироста нет, делить нельзя.</p>
+      <p>Выберите «40 из 200» без баллов. Это 20%. В группе с баллами вторую покупку сделали 30 из 100 человек, или 30%. Разница в 10 процентных пунктов даёт 10 дополнительных покупок на каждые 100 человек при тех же условиях.</p>
+      <p>Считаем маржу для группы из 100 человек. Каждая покупка даёт 120 ₽. Из разницы в марже вычитаем расходы на программу. Чтобы узнать цену дополнительной покупки, делим расходы на прирост числа покупок. Если прироста нет, делить нельзя.</p>
       <p>Все числа вымышлены. Пример не входит в финансовую модель проекта. В пилоте предстоит проверить, какую роль сыграли баллы, а какую сыграли цены, ассортимент и другие акции.</p>
     </details>
+    <div id="studyScreen"></div>
   </section>
   <section id="phase0" class="reading">
     <div class="wrap block split">

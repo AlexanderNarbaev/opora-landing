@@ -592,6 +592,26 @@ html:has(#pitch[open]) { overflow: hidden; }
   #repeatReset { min-height: 44px; margin-top: 8px; border: 0; background: none; padding: 0; font-weight: 600; }
   .repeat-board {
     color: white; background: $ink; border-radius: 22px;
+    .repeat-line {
+      display: grid; align-items: center; grid-template-columns: 1fr minmax(120px, 38%) 3.3em;
+      b { text-align: right; }
+      label { margin: 0; color: white; }
+      span:nth-child(2) { padding-left: 12px; }
+    }
+    #comparisonGroup {
+      width: 100%; min-height: 44px; border: 1px solid #92aed7; background: #264677;
+      font-weight: 600; color: white; padding: 6px 8px; border-radius: 9px; cursor: pointer;
+    }
+    #comparisonGroup:hover { border-color: white; }
+    #comparisonGroup:focus-visible { outline-color: #86f2d6; }
+    #groupDifference { color: #bcefe8; }
+    @media (max-width: 500px) {
+      .repeat-line {
+        grid-template-columns: 1fr auto; gap: 6px;
+        :first-child { grid-column: 1 / -1; }
+        span:nth-child(2) { padding-left: 0; }
+      }
+    }
     progress {
       display: block; width: 100%; height: 10px; margin: 6px 0 14px;
       border: none; border-radius: 6px; overflow: hidden; background: #435b83; appearance: none;
@@ -616,7 +636,9 @@ html:has(#pitch[open]) { overflow: hidden; }
     .repeat-grid { margin-top: 16px; }
     .repeat-controls, .repeat-board { padding: 23px 28px; }
     h3 { margin-bottom: 10px; }
-    .repeat-board dl { margin: 14px 0 10px; }
+    .repeat-board h3 { margin-bottom: 6px; }
+    .repeat-board progress { margin: 4px 0 8px; }
+    .repeat-board dl { margin: 10px 0 8px; }
     .repeat-board dl div { padding: 5px 0; }
     #costHelp { font-size: .93rem; }
   }
