@@ -216,6 +216,16 @@
           <p id="walletMessage" role="status" aria-atomic="true"></p>
           <button id="pointsSpend" class="proto-btn proto-btn--secondary" disabled>Заказать награду за 10 баллов</button>
           <button id="cancelReward" class="proto-btn proto-btn--secondary" hidden>Отменить заказ награды</button>
+          <section class="reward-desk" id="rewardDesk" aria-labelledby="rewardTitle" hidden>
+            <div class="receipt-head"><strong id="rewardTitle">Заявка № 17</strong><span id="rewardRole"></span></div>
+            <p id="rewardNote" tabindex="-1" role="status" aria-atomic="true"></p>
+            <button id="issueReward" class="proto-btn proto-btn--primary" hidden>Показать сбой при выдаче</button>
+            <button id="checkReward" class="proto-btn proto-btn--primary" hidden>Проверить заявку № 17</button>
+            <button id="voidReward" class="proto-btn proto-btn--secondary" hidden>Отменить операцию на кассе</button>
+            <button id="claimReward" class="proto-btn proto-btn--primary" hidden>Сообщить, что награду не получил</button>
+            <button id="confirmClaim" class="proto-btn proto-btn--primary" hidden>Подтвердить обращение</button>
+            <button id="refundReward" class="proto-btn proto-btn--primary" hidden>Вернуть 10 баллов</button>
+          </section>
           <h4>История операций</h4>
           <ol id="pointsFeed"></ol>
           <p id="emptyFeed">Добавьте чек, чтобы увидеть первое начисление.</p>

@@ -3,6 +3,9 @@ $accent: #077b72;
 $muted: #405673;
 $rule: #cfdde6;
 
+// Keep the browser's initial fragment scroll from overriding the focused action.
+html:has(#proto-points:target) { scroll-behavior: auto; }
+
 .pilot {
   overflow-x: clip;
   main { padding-top: 0; }
@@ -377,6 +380,18 @@ html:has(#pitch[open]) { overflow: hidden; }
     h4 { margin: 24px 0 10px; }
     .proto-btn { width: 100%; }
     .proto-btn:disabled { background: #e9eff5; color: $muted; border-color: transparent; opacity: 1; cursor: default; }
+  }
+  .reward-desk {
+    margin-top: 16px; padding: 16px; border: 1px solid #b8d9d6; border-radius: 14px;
+    background: #f0faf8; scroll-margin-block: 96px 32px;
+    .receipt-head { align-items: center; gap: 6px; }
+    .receipt-head span {
+      color: #075e58; background: #d9efea; border-radius: 6px;
+      font-weight: 650; font-size: .85rem; padding: 3px 8px;
+    }
+    p { scroll-margin-block: 96px 32px; margin: 10px 0 0; font-size: .97rem; line-height: 1.5; color: $ink; }
+    .proto-btn { margin: 12px 0 0; min-height: 44px; white-space: normal; scroll-margin-block: 96px 32px; }
+    &[data-step="lost"] { border-color: #dbbf90; background: #fff6e8; }
   }
   #pointsEarn { width: 100%; }
   .receipt-head { gap: 0 16px; }

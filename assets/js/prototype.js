@@ -199,6 +199,40 @@
   for (const brand of catalog) selector.add(new Option(brand.name, brand.inn))
   const feed = byId('pointsFeed')
   let posted, returned, breadReturned, reward, mismatch
+  const stages = {
+    pending: ['Магазин', 'Покупатель показал номер заказа. Что увидит сотрудник, если связь пропадёт при выдаче?', 'issueReward'],
+    lost: ['Магазин', 'Связь прервалась. Прежде чем отдать подарок, проверьте тот же номер.', 'checkReward'],
+    recorded: ['Магазин', 'Магазин уже отметил выдачу в 14:35. Повторно не выдавайте награду. В этом примере покупатель ушёл без подарка.', 'checkReward', 'voidReward'],
+    voided: ['Покупатель', 'Касса отменила операцию. Для возврата баллов сообщите магазину, что произошло.', 'claimReward'],
+    open: ['Магазин', 'Покупатель не получил подарок. Сотрудник проверил выдачу и нашёл подарок у стойки.', 'confirmClaim'],
+    confirmed: ['Администратор', 'Магазин подтвердил обращение. Касса отменила операцию. Администратор проверил списание по заявке № 17.', 'refundReward'],
+    refunded: ['Покупатель', 'Администратор вернул 10 баллов. Заявка закрыта. Проверьте остаток и историю операций.']
+  }
+  const desk = byId('rewardDesk')
+  function renderDesk() {
+    desk.hidden = !reward
+    desk.dataset.step = reward
+    const [role = '', note = '', ...actions] = stages[reward] || []
+    byId('checkReward').textContent = reward === 'recorded' ? 'Проверить ещё раз' : 'Проверить заявку № 17'
+    byId('rewardRole').textContent = role
+    byId('rewardNote').textContent = note
+    for (const button of desk.querySelectorAll('button')) button.hidden = !actions.includes(button.id)
+  }
+  function focusDesk() {
+    const button = desk.querySelector('button:not([hidden])')
+    const target = button || byId('rewardNote')
+    target.focus({ preventScroll: true })
+    desk.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+    target.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+  }
+  function nextStep(from, to) {
+    if (reward !== from && !(reward === 'recorded' && to === 'recorded')) return
+    reward = to
+    if (from === 'pending') byId('walletMessage').textContent = 'За подарок списали 10 баллов. Проверка номера не меняет остаток.'
+    renderDesk()
+    byId('cancelReward').hidden = true
+    focusDesk()
+  }
   const mixed = () => selector.value === 'basket'
   function receipt() {
     const rows = mixed()
@@ -217,7 +251,7 @@
   function render(message) {
     const lines = receipt()
     const points = sum(lines, 'points')
-    const net = earned() - (reward ? 10 : 0)
+    const net = earned() - (reward && reward !== 'refunded' ? 10 : 0)
     const invalid = !mixed() && !price.validity.valid
     selector.disabled = price.disabled = posted
     byId('amountEdit').hidden = mixed()
@@ -245,9 +279,10 @@
     byId('returnBread').hidden = !posted || !mixed() || returned || breadReturned
     byId('returnAll').hidden = !posted || returned
     byId('returnAll').textContent = breadReturned ? 'Вернуть остаток' : 'Вернуть всё'
-    byId('pointsSpend').hidden = reward
+    byId('pointsSpend').hidden = Boolean(reward)
     byId('pointsSpend').disabled = net < 10
-    byId('cancelReward').hidden = !reward
+    byId('cancelReward').hidden = reward !== 'pending'
+    renderDesk()
     byId('walletMessage').textContent = invalid ? 'Введите целое число от 1 до 999 999 ₽.' : message
     byId('emptyFeed').hidden = Boolean(feed.children.length)
   }
@@ -259,7 +294,8 @@
     if (innerWidth <= 840) byId('walletMessage').scrollIntoView({ block: 'nearest' })
   }
   function reset() {
-    posted = returned = breadReturned = reward = mismatch = false
+    posted = returned = breadReturned = mismatch = false
+    reward = ''
     feed.replaceChildren()
     render(mixed() ? 'У сыроварни и пекарни ставка 5%. За пакет баллы не начисляем.'
       : 'Измените сумму покупки и проверьте, сколько баллов даст этот производитель.')
@@ -287,14 +323,27 @@
       : 'Для заказа награды нужно не меньше 10 баллов.')
   }
   byId('pointsSpend').onclick = () => {
-    if (reward || earned() < 10) return
-    reward = true
-    record('Заказ награды', -10, 'Награда готова к выдаче. Заказ ещё можно отменить.')
+    if (reward || earned() < 10 || returned) return
+    reward = 'pending'
+    record('Заказ награды', -10, 'Заказали подарок за 10 баллов. До выдачи заказ можно отменить.')
+    focusDesk()
   }
   byId('cancelReward').onclick = () => {
-    if (!reward) return
-    reward = false
+    if (reward !== 'pending') return
+    reward = ''
     record('Отмена заказа', 10, earned() ? 'Баллы вернулись на счёт.' : 'Возвращённые баллы погасили долг.')
+  }
+  byId('issueReward').onclick = () => nextStep('pending', 'lost')
+  byId('checkReward').onclick = () => nextStep('lost', 'recorded')
+  byId('voidReward').onclick = () => nextStep('recorded', 'voided')
+  byId('claimReward').onclick = () => nextStep('voided', 'open')
+  byId('confirmClaim').onclick = () => nextStep('open', 'confirmed')
+  byId('refundReward').onclick = () => {
+    if (reward !== 'confirmed') return
+    reward = 'refunded'
+    record('Возврат по заявке № 17', 10, earned() >= 10 ? 'Все 10 баллов снова доступны.'
+      : earned() ? 'Часть баллов погасила долг. Остаток снова доступен.' : 'Все 10 баллов пошли на погашение долга.')
+    focusDesk()
   }
   byId('returnBread').onclick = () => {
     if (!posted || !mixed() || returned || breadReturned) return
@@ -306,9 +355,10 @@
     if (!posted || returned) return
     const before = earned()
     returned = true
-    record(breadReturned ? 'Возврат остатка' : 'Возврат покупки', -before, reward
-      ? 'Баллы за покупку списаны. Отмените заказ награды, чтобы погасить долг.'
-      : 'Возврат завершён. Для другого расчёта нажмите «Начать заново».')
+    const message = reward === 'pending' ? 'Баллы за покупку списаны. Отмените заказ награды, чтобы погасить долг.'
+      : reward && reward !== 'refunded' ? 'Баллы за покупку списаны. Долг в 10 баллов сохранится до возврата баллов или следующего начисления.'
+        : 'Возврат завершён. Для другого расчёта нажмите «Начать заново».'
+    record(breadReturned ? 'Возврат остатка' : 'Возврат покупки', -before, message)
   }
   reset()
 
@@ -326,6 +376,15 @@
     }), { once: true })
   }
   if (demo === 'points') { activate('points', true); byId('pointsEarn').click() }
+  if (demo === 'reward') {
+    activate('points', true)
+    byId('pointsEarn').click()
+    byId('pointsSpend').click()
+    window.addEventListener('load', () => requestAnimationFrame(() => {
+      if (reward === 'pending' && !byId('proto-points').hidden &&
+        [document.body, byId('issueReward'), byId('proto-points')].includes(document.activeElement)) focusDesk()
+    }), { once: true })
+  }
   if (demo === 'catalog') activate('catalog', true)
   if (['verify-sber', 'verify-cheese', 'verify-ivanteev'].includes(demo)) {
     activate('verify', true)
