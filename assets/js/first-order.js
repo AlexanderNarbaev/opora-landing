@@ -1,4 +1,4 @@
-// Offline demonstration. Only the order state and the profile switch live in this tab.
+// Offline exercise. The offer and order exist in this tab only.
 (() => {
   'use strict'
   const byId = id => document.getElementById(id)
@@ -7,8 +7,37 @@
   const next = byId('bakerNext')
   const other = byId('bakerOther')
   const reset = byId('bakerReset')
+  const filters = byId('bakerSearch')
+  const region = byId('bakerRegion')
+  const product = byId('bakerProduct')
+  const withdraw = byId('bakerWithdraw')
   const steps = {
     draft: {
+      status: 'Черновик', role: 'Пекарь', title: 'Предложите партию булочек',
+      help: 'Участники увидят десять булочек за 400 ₽ в регионе 61. ИНН и код профиля останутся скрытыми.',
+      action: 'Опубликовать на 7 дней', to: 'search', check: true,
+      alternative: 'Заказать по коду', back: 'direct'
+    },
+    search: {
+      status: 'В поиске', role: 'Покупатель', title: 'Найдите выпечку в своём регионе',
+      help: 'Пекарь опубликовал предложение. Попробуйте найти его без кода профиля.',
+      action: 'Найти предложения', to: 'found'
+    },
+    empty: {
+      status: 'В поиске', role: 'Покупатель', title: 'Ничего не нашли',
+      help: 'Сейчас по этим условиям предложений нет. Проверьте регион и товар или повторите поиск позже.',
+      action: 'Найти предложения', to: 'found'
+    },
+    found: {
+      status: 'В поиске', role: 'Покупатель', title: 'Булочки · 10 шт. за 400 ₽',
+      help: 'Пекарь из Ростовской области. Цена за всю партию.',
+      action: 'Заказать партию', to: 'open', check: true, alternative: 'Изменить поиск', back: 'search'
+    },
+    hidden: {
+      status: 'Показ прекращён', role: 'Пекарь', title: 'Предложение снято',
+      help: 'Новые заказы по этой карточке больше не принимаются. Для другой цены нужно новое предложение.'
+    },
+    direct: {
       status: 'Черновик', role: 'Покупатель', title: 'Отправьте заказ',
       help: 'Пекарь передал вам код профиля. Сервис проверит, может ли он принять новый заказ.',
       action: 'Отправить заказ', to: 'open', check: true
@@ -49,9 +78,16 @@
   }
 
   let stage = 'draft'
+  let published = false
+  let fromSearch = false
+  const browsing = () => ['search', 'empty', 'found'].includes(stage)
   function render(blocked = false) {
     const step = steps[stage]
     const counted = stage === 'issued' || stage === 'confirm'
+    filters.hidden = stage !== 'search' && stage !== 'empty'
+    withdraw.hidden = !published || !(browsing() || stage === 'open')
+    byId('bakerCaption').textContent = browsing() || stage === 'draft' || stage === 'hidden'
+      ? 'Предложение пекаря' : 'Заказ № 01 · ' + (fromSearch ? 'Из поиска' : 'По коду')
     byId('bakerStatus').textContent = step.status
     byId('bakerReceipt').textContent = counted || stage === 'cancelled' ? 'LOCAL-400' : '—'
     byId('bakerRevenue').textContent = counted ? '400 ₽' : '0 ₽'
@@ -59,32 +95,65 @@
     byId('bakerTask').textContent = blocked ? 'Действие недоступно' : step.title
     byId('bakerHelp').textContent = blocked
       ? 'Профиль приостановлен. Снимите отметку и повторите действие. Покупатель не увидит причину отказа.'
-      : step.help
+      : stage === 'open' && fromSearch && !published
+        ? 'Карточка снята с показа. Заказ сохранился. Пекарь может принять его на прежних условиях.'
+        : step.help
     other.hidden = !step.alternative
     other.textContent = step.alternative || ''
     next.hidden = !step.action
     next.textContent = step.action || ''
   }
 
-  next.addEventListener('click', () => {
-    const step = steps[stage]
-    if (paused.checked && step.check) return render(true)
-    stage = step.to
-    render()
-    if (next.hidden) reset.focus({ preventScroll: true })
-  })
-  other.addEventListener('click', () => {
-    stage = steps[stage].back
-    render()
+  function advance(blocked = false) {
+    render(blocked)
     const target = next.hidden ? reset : next
     target.focus({ preventScroll: true })
+    const controls = target.closest('.baker-control')
+    const title = byId('bakerTask')
+    const space = window.innerHeight - 112
+    if (controls.offsetHeight <= space) {
+      controls.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+    } else if (target.getBoundingClientRect().bottom - title.getBoundingClientRect().top <= space) {
+      window.scrollBy({ top: title.getBoundingClientRect().top - 92, behavior: 'instant' })
+    } else {
+      target.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+    }
+  }
+
+  next.addEventListener('click', () => {
+    const step = steps[stage]
+    if (!step.to) return
+    if (paused.checked && step.check) return advance(true)
+    if (stage === 'draft') published = true
+    if (stage === 'found') fromSearch = true
+    const matches = !paused.checked && region.value === '61' && product.value === 'BUN'
+    stage = step.to === 'found' && !matches ? 'empty' : step.to
+    advance()
+  })
+  other.addEventListener('click', () => {
+    if (!steps[stage].back) return
+    stage = steps[stage].back
+    advance()
+  })
+  filters.addEventListener('change', () => {
+    if (!browsing()) return
+    stage = 'search'
+    render()
+  })
+  withdraw.addEventListener('click', () => {
+    if (withdraw.hidden) return
+    published = false
+    if (browsing()) stage = 'hidden'
+    advance()
   })
   paused.addEventListener('change', () => render())
   reset.addEventListener('click', () => {
     stage = 'draft'
+    fromSearch = published = false
+    region.value = '61'
+    product.value = 'BUN'
     paused.checked = false
-    render()
-    next.focus({ preventScroll: true })
+    advance()
   })
   paused.checked = false
   render()
