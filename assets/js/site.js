@@ -142,12 +142,17 @@
             },
             voided: {
                 amounts: [5, 0, 0, 0, 1], title: 'Касса отменила одну операцию',
-                help: 'По пятой выдаче всё сошлось. По шестой у покупателя по-прежнему списаны 10 баллов. Уточните, получил ли он награду.',
+                help: 'Магазин отметил шесть выдач, а касса подтвердила пять. Найдите заявку, по которой у покупателя списали 10 баллов и пока не вернули.',
+                action: 'Найти расхождение', to: 'found'
+            },
+            found: {
+                amounts: [5, 0, 0, 0, 1], title: 'Уточните, выдали ли сыр',
+                help: 'Касса отменила операцию в 14:37. Покупатель может сообщить о проблеме из истории обменов.',
                 action: 'Открыть обращение', to: 'claim'
             },
             claim: {
                 amounts: [5, 0, 0, 1, 0], title: 'Покупатель не получил награду',
-                help: 'Сотрудник магазина подтвердил, что подарок остался на стойке. Администратор проверил отмену на кассе и списание со счёта.',
+                help: 'Сотрудник подтвердил, что набор остался на стойке. Администратор сверил списание и отмену на кассе.',
                 action: 'Вернуть 10 баллов', to: 'refunded'
             },
             refunded: {
@@ -172,6 +177,7 @@
                 for (let i = 0; i < count; i++) marks[index++].dataset.group = n;
             });
             document.getElementById('issueStep').textContent = current.title;
+            document.getElementById('issueEntry').hidden = key !== 'found' && key !== 'claim';
             document.getElementById('issueHelp').textContent = current.help;
             both.hidden = key !== 'pending';
             restart.hidden = key === 'pending';
