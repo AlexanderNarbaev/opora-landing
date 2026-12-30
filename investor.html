@@ -39,7 +39,7 @@
         <p>Сыроварня хочет привлечь постоянных покупателей. Окупятся ли баллы, если человек вернётся за её продукцией? Предлагаем проверить это вместе с производителями и магазинами.</p>
         <div class="actions">
           <a id="tryExample" href="index.html?demo=pitch#hero" class="action primary">Открыть презентацию</a>
-          <a href="#docs" class="action ghost">К материалам</a>
+          <a href="#repeat" class="action ghost">Посчитать на примере</a>
         </div>
       </div>
       <div class="sample">
@@ -53,6 +53,48 @@
         </dl>
       </div>
     </div>
+  </section>
+  <section class="wrap block" id="repeat" aria-labelledby="repeatHeading" tabindex="-1">
+    <span class="eyebrow">Сыроварня · Учебный расчёт</span>
+    <h2 id="repeatHeading">Окупились ли баллы?</h2>
+    <p>Сравним две группы по 100 покупателей. Без баллов за сыром вернулись 20 человек. С каждой повторной покупки сыроварне остаётся 120 ₽ до расходов на программу.</p>
+    <div class="repeat-grid" hidden>
+      <div class="repeat-controls">
+        <h3>Группа с баллами</h3>
+        <label for="repeatBuyers">Купили второй раз <b id="buyersLabel" aria-hidden="true"></b></label>
+        <input id="repeatBuyers" type="range" min="0" max="100" value="32">
+        <label for="repeatReturns">Из них вернули товар <b id="returnsLabel" aria-hidden="true"></b></label>
+        <input id="repeatReturns" type="range" min="0" max="32" value="2">
+        <label for="repeatCost">Баллы и привлечение <b id="costLabel" aria-hidden="true"></b></label>
+        <input id="repeatCost" type="range" min="0" max="6000" step="100" value="1000" aria-describedby="costHelp">
+        <p id="costHelp">Укажите расходы на всю группу с учётом возвратов. При изменении числа покупок сумма останется прежней.</p>
+        <div class="repeat-actions">
+          <button id="repeatReset" type="button" class="text-link">Сначала</button>
+          <b class="repeat-total" aria-hidden="true">Итог <span id="quickNet"></span></b>
+        </div>
+      </div>
+      <div class="repeat-board" aria-live="polite" aria-atomic="true">
+        <h3>Вторые покупки после возвратов</h3>
+        <div class="repeat-line">Без баллов <b>20</b></div>
+        <progress aria-hidden="true" max="100" value="20"></progress>
+        <div class="repeat-line">С баллами <b id="keptCount"></b></div>
+        <progress aria-hidden="true" max="100" id="keptMeter"></progress>
+        <dl>
+          <div><dt>Разница в покупках</dt><dd id="extraCount"></dd></div>
+          <div><dt>За дополнительную покупку</dt><dd id="unitCost"></dd></div>
+          <div><dt>Разница в марже</dt><dd id="marginDelta"></dd></div>
+        </dl>
+        <p>Разница после расходов</p>
+        <strong id="brandNet"></strong>
+      </div>
+    </div>
+    <noscript><p>Если из 32 повторных покупок две вернули, остаётся 30. Это на десять больше, чем в группе без баллов. При расходах 1 000 ₽ каждая дополнительная покупка стоит 100 ₽.</p></noscript>
+    <details>
+      <summary>Откуда взялись суммы</summary>
+      <p>За месяц каждый покупатель может купить сыр второй раз в другой день. Полный возврат исключает покупку из расчёта. В группе без баллов мы уже учли возвраты.</p>
+      <p>Умножаем разницу в покупках на 120 ₽ и вычитаем расходы на всю группу. Чтобы узнать цену дополнительной покупки, делим расходы на прирост числа покупок. Если прироста нет, делить нельзя.</p>
+      <p>Все числа вымышлены. Пример не входит в финансовую модель проекта. В пилоте предстоит проверить, какую роль сыграли баллы, а какую сыграли цены, ассортимент и другие акции.</p>
+    </details>
   </section>
   <section id="phase0" class="reading">
     <div class="wrap block split">

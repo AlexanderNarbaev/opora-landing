@@ -76,6 +76,51 @@
         document.getElementById('tryData').hidden = false;
     }
 
+    // Hypothetical cohorts only. No wallet, storage or network access.
+    const example = document.getElementById('repeat');
+    if (example) {
+        const byId = id => example.querySelector('#' + id);
+        const buyers = byId('repeatBuyers');
+        const returns = byId('repeatReturns');
+        const cost = byId('repeatCost');
+        const format = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+        const rubles = value => format.format(value) + ' ₽';
+        const signed = value => (value < 0 ? '−' : value > 0 ? '+' : '') + format.format(Math.abs(value));
+
+        function compare() {
+            returns.max = buyers.value;
+            const kept = buyers.valueAsNumber - returns.valueAsNumber;
+            const extra = kept - 20;
+            const margin = extra * 120;
+            const spent = cost.valueAsNumber;
+            byId('buyersLabel').textContent = buyers.value;
+            byId('returnsLabel').textContent = returns.value;
+            byId('costLabel').textContent = rubles(spent);
+            cost.setAttribute('aria-valuetext', rubles(spent));
+            byId('keptCount').textContent = kept;
+            byId('keptMeter').value = kept;
+            byId('extraCount').textContent = signed(extra);
+            byId('unitCost').textContent = extra > 0 ? rubles(spent / extra) : 'Нет прироста';
+            byId('marginDelta').textContent = signed(margin) + ' ₽';
+            byId('brandNet').textContent = signed(margin - spent) + ' ₽';
+            byId('quickNet').textContent = byId('brandNet').textContent;
+            byId('brandNet').classList.toggle('shortfall', margin < spent);
+        }
+
+        function restart() {
+            buyers.value = buyers.defaultValue;
+            returns.max = buyers.value;
+            returns.value = returns.defaultValue;
+            cost.value = cost.defaultValue;
+            compare();
+        }
+
+        example.addEventListener('input', compare);
+        byId('repeatReset').addEventListener('click', restart);
+        example.querySelector('.repeat-grid').hidden = false;
+        restart();
+    }
+
     /* ---- Smooth scroll for same-page anchor links ---- */
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
         a.addEventListener('click', function (e) {
@@ -85,6 +130,7 @@
             if (target) {
                 e.preventDefault();
                 var offset = nav ? nav.offsetHeight + 12 : 12;
+                if (target === example) target.focus({ preventScroll: true });
                 if (a.id === 'openDemo' && !document.querySelector('#walkthrough').hidden) {
                     target = document.querySelector('#walkthrough');
                     target.querySelector('button[aria-pressed="true"]').focus({ preventScroll: true });
