@@ -140,6 +140,7 @@
     bind('demoTitle').textContent = guide[0]
     bind('demoHint').textContent = guide[1]
     advance.textContent = guide[2] || names[paths[stage]]
+    bind('introShipment').hidden = !brand || stage !== 4
   }
 
   function restart() {
@@ -172,7 +173,17 @@
   })
   reset.addEventListener('click', restart)
   restart()
-  if (new URLSearchParams(location.search).get('demo') === 'region') {
+  const start = new URLSearchParams(location.search).get('demo')
+  if (start === 'meeting') {
+    stage = 3
+    render()
+    window.addEventListener('load', () => {
+      if (location.hash !== '#walkthrough' || stage !== 3 || role !== 'brand') return
+      advance.focus({ preventScroll: true })
+      showInView(bind('demoTitle'))
+    }, { once: true })
+  }
+  if (start === 'region') {
     stage = 5
     role = 'region'
     render()

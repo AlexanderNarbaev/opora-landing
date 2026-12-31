@@ -1031,3 +1031,22 @@ html:has(#issueMonth:target), html:has(#data-choice:target) { scroll-behavior: a
     #fairPanel h3 { scroll-margin-top: 208px; }
   }
 }
+
+.pilot {
+  #introShipment {
+    display: block; width: fit-content; margin-top: 16px; padding: 6px 0;
+    color: #99f3df; font-weight: 600; text-decoration: underline; text-underline-offset: 4px;
+  }
+  .income-link { display: inline-block; margin-top: 20px; }
+  #earnings { padding-bottom: clamp(36px, 6vw, 90px); scroll-margin-top: 94px; }
+  .income-panel {
+    display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(26px, 5vw, 74px);
+    padding: clamp(20px, 4vw, 56px); background: #eaf6f3; border-radius: 24px;
+    > div { min-width: 0; }
+    h2 { font-size: clamp(30px, 3vw, 44px); }
+    h3 { margin: 0 0 8px; }
+    p { color: $muted; margin-bottom: 0; }
+    p + h3 { padding-top: 22px; margin-top: 22px; border-top: 1px solid #b5d5ce; }
+    @media (max-width: 850px) { grid-template-columns: 100%; }
+  }
+}
