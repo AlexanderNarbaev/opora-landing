@@ -8,6 +8,7 @@
   const input = byId('batchCount')
   const advance = byId('batchAction')
   const cancel = byId('batchCancel')
+  const review = byId('batchReview')
   const reset = byId('batchReset')
   const title = byId('batchTitle')
   const packs = Array.from({ length: sent }, () => document.createElement('span'))
@@ -52,7 +53,19 @@
       headline = 'Сколько упаковок приняли?'
       text = 'Сыроварня отправила 24 упаковки. Если партия не пришла, введите 0.'
       action = 'Записать приёмку'
-    } else if (stage === 'disputed') {
+    } else if (stage === 'filed') {
+      label = 'Кабинет магазина'
+      headline = 'Сыроварня открыла обращение'
+      text = 'Ваша запись отличается от данных поставщика. Проверяющий пока не видит обращение. Передать ему обе записи?'
+      action = 'Передать на разбор'
+    } else if (stage === 'review') {
+      label = 'Кабинет проверяющего'
+      headline = 'Что предложить сторонам?'
+      text = received === 0
+        ? 'Магазин не получил товар. Предложите обеим сторонам сверить время отправки и связаться с перевозчиком.'
+        : 'Расходятся записи о количестве. Предложите сторонам вместе пересчитать упаковки и сверить накладную.'
+      action = 'Сохранить рекомендацию'
+    } else if (stage === 'disputed' || stage === 'advised') {
       if (received === 0) {
         headline = 'Товар не пришёл'
       } else if (delta > 0) {
@@ -60,7 +73,13 @@
       } else {
         headline = 'Не хватает ' + format.format(-delta) + (delta === -1 || delta === -21 ? ' упаковки' : ' упаковок')
       }
-      text = 'Магазин указал другое количество. Свяжитесь с ним и сверьте данные перед подтверждением.'
+      text = 'Сверьте количество с магазином. Если договориться не удалось, можно пригласить проверяющего.'
+      if (stage === 'advised') {
+        headline = 'Рекомендация для обеих сторон'
+        text = (received === 0
+          ? 'Сверьте время отправки и свяжитесь с перевозчиком.'
+          : 'Вместе пересчитайте упаковки и сверьте накладную.') + ' Запись магазина осталась прежней. Подтвердите её после сверки.'
+      }
       action = received ? 'Подтвердить ' + quantity(received, true) : 'Подтвердить отсутствие товара'
     } else if (ended) {
       label = 'Итог поставки'
@@ -106,6 +125,8 @@
     byId('batchHelp').textContent = text
     byId('batchInput').hidden = input.disabled = !receiving
     cancel.hidden = !receiving
+    review.hidden = stage !== 'disputed' && stage !== 'filed'
+    review.textContent = stage === 'filed' ? 'Закрыть от имени сыроварни' : 'Открыть обращение'
     advance.textContent = action
     advance.hidden = ended
     if (focus) {
@@ -123,7 +144,14 @@
         return
       }
       const desk = root.getBoundingClientRect()
-      if (desk.bottom > window.innerHeight || desk.top < 82) root.scrollIntoView({ block: 'center' })
+      const margin = byId('nav').getBoundingClientRect().bottom + 12
+      const room = window.innerHeight - margin - 10
+      const totals = byId('batchSent').previousElementSibling.getBoundingClientRect().top
+      const start = desk.bottom - totals <= room ? Math.min(desk.top, totals) : desk.top
+      if (start < margin || desk.bottom > window.innerHeight) {
+        const gap = Math.max(0, room - (desk.bottom - start))
+        window.scrollBy({ top: start - margin - gap / 2, behavior: 'instant' })
+      }
     }
   }
 
@@ -134,7 +162,15 @@
       received = input.valueAsNumber
       if (!Number.isInteger(received) || received < 0 || received > 1000000) return
       stage = received === sent ? 'done' : 'disputed'
-    } else if (stage === 'disputed') stage = 'done'
+    } else if (stage === 'filed') stage = 'review'
+    else if (stage === 'review') stage = 'advised'
+    else if (stage === 'disputed' || stage === 'advised') stage = 'done'
+    show()
+  })
+  review.addEventListener('click', () => {
+    if (stage === 'disputed') stage = 'filed'
+    else if (stage === 'filed') stage = 'disputed'
+    else return
     show()
   })
   cancel.addEventListener('click', () => {
