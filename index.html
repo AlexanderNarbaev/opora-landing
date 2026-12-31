@@ -111,7 +111,7 @@
           <button type="button" class="action" id="advanceDemo"></button>
         </div>
       </div>
-      <p class="lab-foot">Учебный пример. Имена и покупки вымышлены. Все действия остаются в этой вкладке. <a href="#prototype">Каталог и расчёт баллов</a> · <a href="business.html#delivery">Сверить поставку с магазином</a></p>
+      <p class="lab-foot">Учебный пример. Имена и покупки вымышлены. Все действия остаются в этой вкладке. <a href="#proto-catalog" id="openCatalog">Каталог и расчёт баллов</a> · <a href="business.html#delivery">Сверить поставку с магазином</a></p>
     </div>
     <noscript>Сыроварня указывает, где сделан товар. Покупатель получает баллы по чеку. Региону доступны только сводные показатели.</noscript>
   </section>
@@ -234,14 +234,28 @@
 
     <div class="proto-panel" id="proto-catalog" aria-labelledby="tab-catalog" role="tabpanel" hidden>
       <div class="catalog-block">
-        <h3 class="proto-panel__title">Учебный каталог</h3>
-        <p class="proto-panel__hint">Найдите пример по названию, региону или отрасли. Откройте карточку, чтобы узнать ставку и посчитать баллы.</p>
-        <input type="search" id="catalogSearch" aria-label="Поиск в учебном каталоге" class="catalog-search" placeholder="Название, ИНН, отрасль, регион" autocomplete="off" />
-        <div class="proto-filterbar" id="catalogFilter">
-          <button class="proto-filter proto-filter--active" data-grade-filter="all">Все</button>
-          <button class="proto-filter" data-grade-filter="gold">Золото</button>
-          <button class="proto-filter" data-grade-filter="silver">Серебро</button>
-          <button class="proto-filter" data-grade-filter="bronze">Бронза</button>
+        <h3 class="proto-panel__title">Учебный каталог производителей</h3>
+        <div class="catalog-fields">
+          <label>Название, отрасль или ИНН
+            <input type="search" id="catalogSearch" class="catalog-search" placeholder="Например, сыр" autocomplete="off" maxlength="100" enterkeyhint="search" />
+          </label>
+          <label>Регион или город
+            <select id="catalogRegion" class="catalog-search">
+              <option value="">Все регионы и города</option>
+            </select>
+          </label>
+        </div>
+        <div class="catalog-tools">
+          <div class="proto-filterbar" id="catalogFilter" role="group" aria-label="Уровень и ставка баллов">
+            <button class="proto-filter proto-filter--active" data-grade-filter="all">Все уровни</button>
+            <button class="proto-filter" data-grade-filter="gold">Золото</button>
+            <button class="proto-filter" data-grade-filter="silver">Серебро</button>
+            <button class="proto-filter" data-grade-filter="bronze">Бронза</button>
+          </div>
+          <div class="catalog-summary">
+            <p id="catalogCount" role="status" aria-atomic="true"></p>
+            <button type="button" class="catalog-link" id="catalogReset">Сбросить фильтры</button>
+          </div>
         </div>
         <div class="catalog-grid" id="catalogGrid"></div>
       </div>

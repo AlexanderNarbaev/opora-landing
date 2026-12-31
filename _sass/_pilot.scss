@@ -181,6 +181,7 @@ html:has(#issueMonth:target), html:has(#data-choice:target) { scroll-behavior: a
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  html:has(#proto-catalog) { scroll-behavior: auto; }
   .pilot *, .pilot *::before, .pilot *::after { transition: none !important; animation: none !important; }
 }
 
@@ -286,11 +287,32 @@ html:has(#issueMonth:target), html:has(#data-choice:target) { scroll-behavior: a
   .proto-tab { scroll-margin-top: 98px; }
   .proto-result { display: block; padding: 0; background: none; }
   .proto-placeholder { padding: 24px; border: 1px dashed $rule; border-radius: 16px; background: #f6f9fc; }
+  #tab-catalog { scroll-margin-top: 0; }
+  @media (max-width: 768px) {
+    #tab-catalog, .catalog-block, .catalog-search { scroll-margin-top: 28px; }
+  }
+  .catalog-fields {
+    display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 12px 18px;
+    label { display: grid; gap: 5px; color: $muted; font-size: .92rem; }
+  }
   .catalog-search {
-    width: 100%; min-height: 48px; padding: 10px 15px; border: 1px solid #7d91aa; color: $ink;
+    width: 100%; min-width: 0; min-height: 48px; padding: 10px 13px; border: 1px solid #7d91aa; color: $ink;
     font: inherit; font-size: 1rem; border-radius: 10px; background: #fff;
   }
-  .proto-filterbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .catalog-tools, .catalog-summary {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 22px;
+  }
+  .catalog-tools { margin: 18px 0 12px; }
+  .catalog-summary { font-size: .9rem; }
+  #catalogCount { font-variant-numeric: tabular-nums; }
+  .catalog-link {
+    display: block; background: transparent; border: 0; color: #086e66; min-height: 44px;
+    text-decoration: underline; text-underline-offset: 3px;
+    &:disabled { opacity: 1; color: $muted; text-decoration: none; }
+    &:hover:not(:disabled) { color: $ink; }
+  }
+  .brand-card .catalog-link { margin-top: 6px; font-size: .94rem; }
+  .proto-filterbar { display: flex; flex-wrap: wrap; gap: 8px; }
   .proto-filter { border: 1px solid $rule; background: white; color: $ink; border-radius: 20px; padding: 6px 17px;
     font: inherit; font-size: .92rem; cursor: pointer; }
   .proto-btn--primary:hover, .proto-btn--secondary:not(:disabled):hover { background: #15476d; }
@@ -325,7 +347,8 @@ html:has(#issueMonth:target), html:has(#data-choice:target) { scroll-behavior: a
   .badge-gold { background: #fff1ce; color: #70400c; }
   .badge-silver { background: #e8eff8; color: $ink; }
   .badge-bronze { background: #f8e8dd; color: #783518; }
-  .catalog-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit,minmax(min(100%,270px),1fr)); max-height: 555px; overflow: auto; padding: 6px; }
+  .catalog-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill,minmax(min(100%,270px),1fr)); max-height: 555px; overflow: auto; padding: 8px; }
+  .catalog-empty { grid-column: 1 / -1; padding: 18px; background: #f4f8fc; font-style: normal; border-radius: 14px; }
   .catalog-card {
     background: #fff; border: 1px solid $rule; transition: background-color .15s, border-color .15s;
     &:hover { background: #f1faf8; }
@@ -335,6 +358,10 @@ html:has(#issueMonth:target), html:has(#data-choice:target) { scroll-behavior: a
     &:hover { border-color: $accent; }
   }
   .catalog-card__head { margin-bottom: 6px; justify-content: space-between; }
+  .catalog-card__action {
+    color: #086e66; font-size: .9rem; font-weight: 650; margin-top: auto; padding-top: 8px;
+    &::after { content: ''; display: inline-block; width: 7px; height: 7px; border: solid currentColor; border-width: 2px 2px 0 0; margin: 0 0 1px 9px; transform: rotate(45deg); }
+  }
   .receipt-grid { align-items: start; button { white-space: normal; overflow-wrap: anywhere; } }
   .receipt-ticket {
     border: 1px solid $rule; border-radius: 18px; padding: clamp(16px, 2.5vw, 30px); background: #fff;
@@ -407,9 +434,17 @@ html:has(#issueMonth:target), html:has(#data-choice:target) { scroll-behavior: a
     .receipt-grid, .proto-grid { grid-template-columns: minmax(0,1fr); }
     #walletMessage { min-height: 0; }
   }
+  @media (max-width: 720px) {
+    .catalog-fields { grid-template-columns: minmax(0, 1fr); }
+    .catalog-summary { width: 100%; column-gap: 8px; }
+    .proto-filterbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+    .proto-filter { padding: 4px; }
+  }
   @media (max-width: 520px) {
     .proto-panel { padding: 12px 0; border: none; box-shadow: none; }
-    .proto-filterbar { gap: 4px; }
+    .catalog-tools { margin: 14px 0 2px; }
+    .catalog-summary { font-size: .84rem; }
+    .proto-filter:focus-visible { outline-offset: 1px; }
     .proto-filter { padding: 4px 8px; font-size: .825rem; }
     .proto-result, .brand-card, .receipt-wallet { scroll-margin-top: 90px; }
     .proto-btn { padding: 12px; font-size: .96rem; }

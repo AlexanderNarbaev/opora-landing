@@ -100,7 +100,13 @@
     });
   });
   tabs.forEach(tab => tab.addEventListener('click', () => activate(tab.dataset.tab, true)))
-  activate(tabs.find(tab => '#proto-' + tab.dataset.tab === location.hash)?.dataset.tab || 'verify')
+  byId('openCatalog').onclick = () => activate('catalog', true)
+  const linkedTab = () => tabs.find(tab => '#proto-' + tab.dataset.tab === location.hash)
+  activate(linkedTab()?.dataset.tab || 'verify')
+  window.addEventListener('hashchange', () => {
+    const tab = linkedTab()
+    if (tab) activate(tab.dataset.tab, true)
+  })
 
   const input = byId('verifyInput')
   const result = byId('verifyResult')
@@ -109,13 +115,14 @@
   const price = byId('purchaseAmount')
   const normalized = text => text.trim().toLowerCase().replaceAll('ё', 'е')
   const matches = (brand, query) => [brand.inn, brand.name].some(value => normalized(value).includes(query))
-  const badge = brand => node('span', brand.label + ' · ' + brand.rate + '%', 'badge badge-' + brand.grade)
+  const rateLabel = grade => grade.label + ' · ' + grade.rate + '%'
+  const badge = brand => node('span', rateLabel(brand), 'badge badge-' + brand.grade)
   function info(label, value) {
     const row = node('div', null, 'brand-card__row')
     row.append(node('span', label, 'brand-card__label'), node('span', value, 'brand-card__value'))
     return row
   }
-  function showBrand(brand) {
+  function showBrand(brand, source) {
     suggestions.hidden = true
     input.value = brand.name
     const card = node('div', null, 'brand-card')
@@ -131,8 +138,23 @@
     }
     card.append(header, info('Учебный ИНН', brand.inn), info('Регион', brand.region),
       info('Отрасль', brand.category), node('p', 'ИНН и вид продукции совпали в учебном реестре.'), calculate)
+    if (source) {
+      const back = node('button', 'Вернуться в каталог', 'catalog-link')
+      back.onclick = () => {
+        activate('catalog', true)
+        const target = source.isConnected ? source : search
+        target.focus({ preventScroll: true })
+        target.scrollIntoView({ block: 'center' })
+      }
+      card.append(back)
+    }
     result.replaceChildren(card)
-    if (innerWidth <= 840) card.scrollIntoView({ block: 'nearest' })
+    if (source) {
+      const name = card.querySelector('.brand-card__name')
+      name.tabIndex = -1
+      name.focus({ preventScroll: true })
+      card.scrollIntoView({ block: 'center' })
+    } else if (innerWidth <= 840) card.scrollIntoView({ block: 'nearest' })
   }
   function verify() {
     suggestions.hidden = true
@@ -174,7 +196,12 @@
   })
 
   const search = byId('catalogSearch')
+  const region = byId('catalogRegion')
+  const clear = byId('catalogReset')
+  const grid = byId('catalogGrid')
   const filters = document.querySelectorAll('[data-grade-filter]')
+  const places = [...new Set(catalog.map(b => b.region))].sort((a, b) => a.localeCompare(b, 'ru'))
+  for (const place of places) region.add(new Option(place, place))
   let grade = 'all'
   function renderCatalog() {
     filters.forEach(filter => {
@@ -182,27 +209,51 @@
       filter.classList.toggle('proto-filter--active', active)
       filter.setAttribute('aria-pressed', String(active))
     })
-    const query = normalized(search.value)
-    const list = catalog.filter(b => (grade === 'all' || b.grade === grade) &&
-      (matches(b, query) || normalized(b.category + ' ' + b.region).includes(query)))
-    const grid = byId('catalogGrid')
+    const words = normalized(search.value).split(/\s+/).filter(Boolean)
+    const list = catalog.filter(b => {
+      if (grade !== 'all' && b.grade !== grade) return false
+      if (region.value && b.region !== region.value) return false
+      const text = normalized([b.inn, b.name, b.category, b.region].join(' '))
+      return words.every(word => text.includes(word))
+    })
+    clear.disabled = !search.value && !region.value && grade === 'all'
+    byId('catalogCount').textContent = list.length ? 'Найдено ' + list.length + ' из ' + catalog.length : 'Нет совпадений'
     grid.replaceChildren(...list.map(brand => {
       const card = node('button', null, 'catalog-card')
       card.dataset.inn = brand.inn
       card.dataset.grade = brand.grade
       const head = node('span', null, 'catalog-card__head')
       head.append(node('strong', brand.name), badge(brand))
-      card.append(head, node('span', brand.category), node('span', brand.region), node('small', 'Учебный ИНН ' + brand.inn))
+      card.append(head, node('span', brand.category), node('span', brand.region),
+        node('small', 'Учебный ИНН ' + brand.inn), node('span', 'Проверить бренд', 'catalog-card__action'))
       card.onclick = () => {
         activate('verify', true)
-        showBrand(brand)
+        showBrand(brand, card)
       }
       return card
     }))
-    if (!list.length) grid.append(node('p', 'Нет совпадений. Измените запрос или выберите другой уровень.', 'catalog-empty'))
+    if (!list.length) grid.append(node('p', 'Измените запрос или сбросьте фильтры, чтобы увидеть всех производителей.', 'catalog-empty'))
+    grid.scrollTop = 0
   }
-  for (const filter of filters) filter.onclick = () => { grade = filter.dataset.gradeFilter; renderCatalog() }
+  for (const filter of filters) {
+    const value = filter.dataset.gradeFilter
+    if (value !== 'all') filter.textContent = rateLabel(grades[value])
+    filter.onclick = () => { grade = value; renderCatalog() }
+  }
   search.oninput = renderCatalog
+  search.onkeydown = event => {
+    if (event.key !== 'Enter' || event.isComposing) return
+    event.preventDefault()
+    grid.querySelector('button')?.focus()
+  }
+  region.onchange = renderCatalog
+  clear.onclick = () => {
+    search.value = ''
+    region.value = ''
+    grade = 'all'
+    renderCatalog()
+    search.focus()
+  }
   renderCatalog()
 
   // Apply the threshold once per producer, after adding up its lines.
