@@ -1050,3 +1050,42 @@ html:has(#issueMonth:target), html:has(#data-choice:target) { scroll-behavior: a
     @media (max-width: 850px) { grid-template-columns: 100%; }
   }
 }
+
+.pilot #offers {
+  background: #f2f8f8;
+  scroll-margin-top: 82px;
+  .split { align-items: center; }
+  p + p { margin-top: 16px; }
+  .offer-board {
+    padding: clamp(18px, 3vw, 36px);
+    background: white;
+    border: 1px solid $rule;
+    border-radius: 22px;
+    box-shadow: 0 16px 46px rgba(24,47,96,.05);
+    font-variant-numeric: tabular-nums;
+  }
+  .offer-top, [data-offer], #offerNext {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .offer-top {
+    margin-bottom: 16px;
+    h3 { margin: 0; }
+    span { color: $muted; font-size: .93rem; }
+  }
+  [data-offer] {
+    border-top: 1px solid $rule;
+    padding: 18px 0;
+    strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; font-size: 1.4rem; }
+    strong span { font-size: 1rem; font-weight: 500; color: $muted; }
+    &.chosen::after { content: 'Выбрано'; color: #075f56; background: #d9f7ef; padding: 5px 13px; font-size: .9rem; font-weight: 600; border-radius: 99px; }
+  }
+  #offerResult { border-top: 1px solid $rule; padding-top: 17px; }
+  .chosen ~ #offerResult { font-weight: 650; color: $ink; }
+  #offerNext { margin-top: 12px; p { flex-basis: 100%; } }
+  .action { min-height: 46px; padding: 8px 18px; }
+  @media (max-width: 560px) { .action { width: 100%; } }
+}

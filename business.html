@@ -47,6 +47,7 @@
         <div class="business-trials">
           <a id="tryExample" href="index.html?demo=verify-cheese#proto-verify" class="text-link">Открыть карточку</a>
           <a href="#value" class="text-link" id="tryShelf">Товар на витрине</a>
+          <a href="#offers" class="text-link">Сравнить отклики</a>
           <a href="#self-employed" class="text-link" id="tryOrder">Заказ самозанятому</a>
         </div>
       </div>
@@ -172,6 +173,33 @@
           <p>У сыроварни 75%. За сыр стоимостью 400 ₽ покупатель получит 20 баллов.</p>
         </div>
         <div id="shelf"><h3>На полке магазина</h3><p>После одобрения товара администратор может распечатать ценник с QR-кодом для магазина. Покупатель откроет паспорт товара и карточку производителя без регистрации.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="offers" aria-labelledby="offersTitle" class="band">
+    <div class="wrap block split">
+      <div>
+        <span class="eyebrow">Заказ на производство · Пример</span>
+        <h2 id="offersTitle">Кому доверить заказ?</h2>
+        <p>Магазину нужны 24 упаковки булочек с маком. Две пекарни назвали цену за всю партию. Одна готова испечь быстрее, у другой дешевле.</p>
+        <p>Как закупщик вы видите оба отклика. У каждой пекарни в кабинете только своё предложение и решение магазина.</p>
+      </div>
+      <div class="offer-board">
+        <div class="offer-top"><h3>Отклики поставщиков</h3><span>Ростов</span></div>
+        <div data-offer="fast">
+          <div><span>«Пекарня»</span><strong>2 400,05 ₽ <span>3 дня</span></strong></div>
+          <button type="button" hidden class="action ghost" aria-label="Выбрать «Пекарню»">Выбрать</button>
+        </div>
+        <div data-offer="low">
+          <div><span>«Сдоба»</span><strong>2 390,00 ₽ <span>5 дней</span></strong></div>
+          <button type="button" hidden class="action ghost" aria-label="Выбрать «Сдобу»">Выбрать</button>
+        </div>
+        <p role="status" aria-atomic="true" id="offerResult">Выбор в этом примере останется на странице. Заявка в пекарню не уйдёт.</p>
+        <div id="offerNext" hidden>
+          <p>Обменяться почтой можно, если обе стороны согласны. Условия договора предстоит обсудить отдельно.</p>
+          <a class="text-link" href="index.html?demo=meeting#walkthrough">Как проходит знакомство с сыроварней</a>
+          <button type="button" class="action ghost">Сравнить снова</button>
+        </div>
       </div>
     </div>
   </section>

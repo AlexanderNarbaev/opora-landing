@@ -219,3 +219,38 @@
   demo.hidden = reset.hidden = false
   show(false)
 })()
+
+// This public example never transmits a choice or records consent.
+;(() => {
+  'use strict'
+  const board = document.querySelector('#offers .offer-board')
+  if (!board) return
+  const rows = [...board.querySelectorAll('[data-offer]')]
+  const result = board.querySelector('#offerResult')
+  const next = board.querySelector('#offerNext')
+  const initial = result.textContent
+  let previous
+  for (const row of rows) {
+    const button = row.querySelector('button')
+    button.hidden = false
+    button.addEventListener('click', () => {
+      previous = button
+      for (const item of rows) item.querySelector('button').hidden = true
+      row.classList.add('chosen')
+      result.textContent = row.dataset.offer === 'fast'
+        ? 'Вы выбрали поставщика «Пекарня». Партия будет готова на 2 дня раньше и обойдётся на 10,05 ₽ дороже.'
+        : 'Вы выбрали поставщика «Сдоба». Партия обойдётся на 10,05 ₽ дешевле и будет готова на 2 дня позже.'
+      next.hidden = false
+      next.querySelector('a').focus()
+    })
+  }
+  next.querySelector('button').addEventListener('click', () => {
+    next.hidden = true
+    result.textContent = initial
+    for (const row of rows) {
+      row.classList.remove('chosen')
+      row.querySelector('button').hidden = false
+    }
+    previous.focus()
+  })
+})()
