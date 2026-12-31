@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="assets/css/pilot.css">
   <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/fair.js"></script>
 </head>
 <body class="pilot audience-page">
 <a class="skip-link" href="#main-content">Перейти к содержанию</a>
@@ -39,7 +40,7 @@
         <p>Центру поддержки бизнеса важно знать, помогла ли программа производителю найти постоянных покупателей. Посмотрите, что регион увидит после закрытия месяца и как возврат изменит отчёт.</p>
         <div class="actions">
           <a id="tryExample" href="index.html?demo=region#walkthrough" class="action primary">Открыть сводку</a>
-          <a href="#docs" class="action ghost">Как участвовать</a>
+          <a href="#fair" class="action ghost">Задать вопрос о ярмарке</a>
         </div>
       </div>
       <div class="sample">
@@ -62,6 +63,47 @@
         <div id="pilot-metrics"><h3>Если товар вернули</h3><p>Выберите следующий шаг в учебной сводке. После возврата сотрудник увидит, что решение нужно пересмотреть. После проверки в учебном отчёте останутся два бренда и четыре покупателя. Разбивку скроют, чтобы по разнице между версиями нельзя было узнать размер малой группы.</p></div>
         <div id="framework"><h3>Ограничить доступ</h3><p>Сотруднику региона нужен действующий допуск. В сводке нет имён и отдельных чеков. До старта нужно согласовать минимальный размер группы и правила публикации исправлений.</p></div>
       </div>
+    </div>
+  </section>
+  <section id="fair" aria-labelledby="fairTitle">
+    <div class="wrap block fair-grid">
+      <div class="fair-intro">
+        <span class="eyebrow">Учебный пример · Вопрос региону</span>
+        <h2 id="fairTitle">Как попасть на районную ярмарку</h2>
+        <p>Пекарня хочет продать хлеб на площади. Житель района собирается привезти мёд со своей пасеки. У каждого свой вопрос к центру поддержки.</p>
+        <div class="fair-poster">
+          <div><span>Приём заявок</span><strong>С 1 по 15 мая</strong></div>
+          <svg viewBox="0 0 204 120" fill="none" aria-hidden="true">
+            <circle cx="164" cy="32" r="25" fill="#ffd087"/>
+            <path d="M1 114Q35 52 87 96Q132 55 201 99V119H1Z" fill="#99d6c4"/>
+            <path d="M40 22H136V119H40Z" fill="#264370"/>
+            <path d="M47 45H129V93H47Z" fill="#fff5d8"/>
+            <path d="M24 45L42 12H134L152 45V49a8 8 0 01-16 0 8 8 0 01-16 0 8 8 0 01-16 0 8 8 0 01-16 0 8 8 0 01-16 0 8 8 0 01-16 0 8 8 0 01-16 0 8 8 0 01-16 0Z" fill="#fff"/>
+            <path d="M24 45L42 12H54L40 45V49a8 8 0 01-16 0ZM56 45L65 12H77L72 45V49a8 8 0 01-16 0ZM88 45V12H100L104 45V49a8 8 0 01-16 0ZM120 45L111 12H123L136 45V49a8 8 0 01-16 0Z" fill="#db7043"/>
+            <rect x="33" y="89" width="110" height="31" rx="2" fill="#107f72"/>
+            <path d="M45 100H132M45 110H132" stroke="#82cdb7" stroke-width="2"/>
+            <path d="M54 88C50 73 65 67 73 67Q96 66 96 88Z" fill="#e7a345"/>
+            <path d="M64 71L69 78M74 68L79 75M84 70L89 77" stroke="#fff5d8" stroke-width="3"/>
+            <rect x="103" y="69" width="19" height="19" rx="4" fill="#c57422"/>
+            <path d="M102 68H123M103 78H122" stroke="#ffcf6d" stroke-width="5"/>
+            <path d="M174 116V72M174 98L161 86M174 102L188 89" stroke="#046458" stroke-width="4" stroke-linecap="round"/>
+            <path d="M164 104H184L181 120H167Z" fill="#dd7349"/>
+          </svg>
+        </div>
+      </div>
+      <div class="fair-desk" id="fairDesk" hidden>
+        <div class="fair-roles" role="group" aria-label="Чей кабинет открыть">
+          <button type="button" data-fair-role="bakery">Пекарня</button>
+          <button type="button" data-fair-role="resident">Житель</button>
+          <button type="button" data-fair-role="office">Центр поддержки</button>
+        </div>
+        <div id="fairPanel"></div>
+        <div class="fair-note">
+          <p>Вопросы остаются в этой вкладке. Место на ярмарке подтверждает организатор.</p>
+          <button type="button" id="fairReset">Начать заново</button>
+        </div>
+      </div>
+      <noscript>В кабинете участника можно спросить об условиях и документах. Сотрудник видит тему вопроса без имени автора. Ответ получает тот, кто задал вопрос.</noscript>
     </div>
   </section>
   <section id="phase0" class="band">
