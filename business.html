@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Производителям и магазинам | Опора</title>
-  <meta name="description" content="Магазин ищет местный сыр. Посмотрите, как сыроварня получает предложение, знакомится с закупщиком и сверяет первую партию с магазином.">
+  <meta name="description" content="Сравните предложения пекарен, выберите поставщика и сверьте две партии с заказом магазина. Узнайте, как покупатель находит местные товары.">
   <meta name="theme-color" content="#182f60">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Производителям и магазинам | Опора">
-  <meta property="og:description" content="Магазин ищет местный сыр. Посмотрите, как сыроварня получает предложение, знакомится с закупщиком и сверяет первую партию с магазином.">
+  <meta property="og:description" content="Сравните предложения пекарен, выберите поставщика и сверьте две партии с заказом магазина. Узнайте, как покупатель находит местные товары.">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="assets/css/pilot.css">
@@ -39,7 +39,7 @@
       <div>
         <span class="eyebrow progress">Бизнесу · Готовим пилот</span>
         <h1>Как договориться <em>о первой поставке</em></h1>
-        <p>Магазин ищет местный сыр. Посмотрите, как сыроварня получает предложение, знакомится с закупщиком и сверяет первую партию с магазином.</p>
+        <p>Сравните предложения пекарен, выберите поставщика и сверьте две партии с заказом магазина. Узнайте, как покупатель находит местные товары.</p>
         <div class="actions">
           <a href="index.html?demo=meeting#walkthrough" class="action primary">Познакомиться с магазином</a>
           <a href="#delivery" class="action ghost">Сверить поставку</a>
@@ -198,7 +198,19 @@
         <div id="offerNext" hidden>
           <p>Обменяться почтой можно, если обе стороны согласны. Условия договора предстоит обсудить отдельно.</p>
           <a class="text-link" href="index.html?demo=meeting#walkthrough">Как проходит знакомство с сыроварней</a>
-          <button type="button" class="action ghost">Сравнить снова</button>
+          <button type="button" class="action primary" id="offerStart">Сверить поставку</button>
+          <section id="offerLedger" aria-labelledby="offerStage" hidden>
+            <span class="eyebrow" id="offerSupplier"></span>
+            <h3 tabindex="-1" id="offerStage"></h3>
+            <p id="offerUpdate"></p>
+            <progress value="0" max="24" aria-label="Принято упаковок"></progress>
+            <dl>
+              <div><dt>Принято</dt><dd id="offerIn">0</dd></div>
+              <div><dt>Осталось поставить</dt><dd id="offerLeft">24</dd></div>
+            </dl>
+            <div id="offerActions"></div>
+          </section>
+          <button type="button" id="offerReset" class="action ghost">Сравнить снова</button>
         </div>
       </div>
     </div>

@@ -229,7 +229,51 @@
   const result = board.querySelector('#offerResult')
   const next = board.querySelector('#offerNext')
   const initial = result.textContent
+  const start = next.querySelector('#offerStart')
+  const ledger = next.querySelector('#offerLedger')
+  const progress = ledger.querySelector('progress')
+  const total = progress.max
+  const first = 16
+  const stage = ledger.querySelector('#offerStage')
+  const actions = ledger.querySelector('#offerActions')
   let previous
+
+  function show(title, details, accepted, choices = []) {
+    stage.textContent = title
+    ledger.querySelector('#offerUpdate').textContent = details
+    progress.value = accepted
+    ledger.querySelector('#offerIn').textContent = accepted
+    ledger.querySelector('#offerLeft').textContent = total - accepted
+    actions.replaceChildren()
+    for (const [label, act] of choices) {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'action ghost'
+      button.textContent = label
+      button.addEventListener('click', act)
+      actions.append(button)
+    }
+    stage.focus()
+  }
+
+  function confirmed(count) {
+    const rest = total - count
+    show('Вторая партия', 'Магазин и пекарня сверили первую партию. Оставшиеся упаковки приехали второй партией. Их столько, сколько указано в накладной.', count, [
+      [`Принять ещё ${rest}`, () => show('Заказ выполнен', `Магазин принял все ${total} упаковки. В первой партии было ${count}, во второй ${rest}. Пекарня видит тот же итог.`, total)],
+    ])
+  }
+
+  start.addEventListener('click', () => {
+    start.hidden = true
+    ledger.hidden = false
+    ledger.querySelector('#offerSupplier').textContent = previous.closest('[data-offer]').querySelector('span').textContent + ' · Заказ на ' + total + ' уп.'
+    show('Первая партия', 'В примере стороны уже договорились о поставке. В накладной 16 упаковок. Сколько пришло в магазин?', 0, [
+      ['Принять 16', () => confirmed(first)],
+      ['Принять 14', () => show('Не хватает двух упаковок', 'Магазин насчитал 14 из 16. Теперь вы в роли поставщика. До сверки эта партия не входит в итог.', 0, [
+        ['Подтвердить 14 упаковок', () => confirmed(14)],
+      ])],
+    ])
+  })
   for (const row of rows) {
     const button = row.querySelector('button')
     button.hidden = false
@@ -238,14 +282,16 @@
       for (const item of rows) item.querySelector('button').hidden = true
       row.classList.add('chosen')
       result.textContent = row.dataset.offer === 'fast'
-        ? 'Вы выбрали поставщика «Пекарня». Партия будет готова на 2 дня раньше и обойдётся на 10,05 ₽ дороже.'
-        : 'Вы выбрали поставщика «Сдоба». Партия обойдётся на 10,05 ₽ дешевле и будет готова на 2 дня позже.'
+        ? 'Вы выбрали поставщика «Пекарня». Весь заказ обойдётся на 10,05 ₽ дороже. Булочки испекут на 2 дня раньше.'
+        : 'Вы выбрали поставщика «Сдоба». Весь заказ обойдётся на 10,05 ₽ дешевле. Булочки испекут на 2 дня позже.'
       next.hidden = false
-      next.querySelector('a').focus()
+      start.focus()
     })
   }
-  next.querySelector('button').addEventListener('click', () => {
+  next.querySelector('#offerReset').addEventListener('click', () => {
     next.hidden = true
+    ledger.hidden = true
+    start.hidden = false
     result.textContent = initial
     for (const row of rows) {
       row.classList.remove('chosen')
