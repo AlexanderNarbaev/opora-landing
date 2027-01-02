@@ -229,6 +229,9 @@
         document.getElementById('goIssues').hidden = false;
     }
 
+    var demoLink = document.querySelector('a[data-demo-href]');
+    if (demoLink) demoLink.href = demoLink.dataset.demoHref;
+
     /* ---- Smooth scroll for same-page anchor links ---- */
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
         a.addEventListener('click', function (e) {
